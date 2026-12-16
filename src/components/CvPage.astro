@@ -18,7 +18,7 @@ const btn = 'lift rounded-md border border-zinc-300 dark:border-zinc-700 px-3 py
 <Base cv={cv}>
   <div class="relative isolate overflow-x-clip">
   <BgArt id="bgp" class="absolute inset-x-0 top-0 -z-10 hidden h-[640px] w-full [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] sm:block" />
-  <main class="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-20">
+  <main id="top" class="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-20">
     <nav class="no-print mb-6 flex flex-wrap items-center justify-end gap-2 sm:mb-10" aria-label="Tools">
       <a class={btn} href={cv.ui.langHref} hreflang={cv.lang === 'vi' ? 'en' : 'vi'}>{cv.ui.switchLang}</a>
       <button id="theme" class={btn} type="button" aria-label="Toggle theme">◐</button>
@@ -159,6 +159,26 @@ const btn = 'lift rounded-md border border-zinc-300 dark:border-zinc-700 px-3 py
       </ul>
       <p class="reveal mt-5 rounded-md border-l-4 border-accent bg-zinc-50 p-4 text-sm italic text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400">{cv.note}</p>
     </section>
+    <footer class="no-print reveal relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1e2a5a] to-teal-700 p-6 text-white sm:p-8">
+      <BgArt id="bgf" class="absolute inset-0 h-full w-full opacity-40" />
+      <div class="relative">
+        <h2 class="text-2xl font-extrabold sm:text-3xl">{cv.ui.contact}</h2>
+        <p class="mt-1 text-white/80">{cv.contact.address}</p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a class="lift rounded-full bg-white px-5 py-2.5 font-semibold text-[#1e2a5a]" href={`mailto:${cv.contact.email}`}>{cv.contact.email}</a>
+          <a class="lift rounded-full border border-white/40 px-5 py-2.5 font-semibold" href={`tel:${cv.contact.phone.replace(/\s/g, '')}`}>{cv.contact.phone}</a>
+        </div>
+        <ul class="mt-5 flex flex-wrap gap-3" aria-label="Social">
+          {cv.socials.map((so) => (
+            <li><a class="lift inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 hover:bg-white/30" href={so.href} target="_blank" rel="me noopener" aria-label={so.label} title={so.label}><SocialIcon network={so.network} class="h-5 w-5" /></a></li>
+          ))}
+        </ul>
+        <div class="mt-6 flex items-center justify-between border-t border-white/20 pt-4 text-sm text-white/70">
+          <span>© {new Date().getFullYear()} {cv.name}</span>
+          <a class="hover:text-white" href="#top">↑</a>
+        </div>
+      </div>
+    </footer>
   </main>
   </div>
 
