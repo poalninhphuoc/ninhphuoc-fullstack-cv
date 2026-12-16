@@ -2,6 +2,7 @@
 import type { CvData } from '../data/types';
 import Base from '../layouts/Base.astro';
 import BgArt from './BgArt.astro';
+import OrbitArt from './OrbitArt.astro';
 import SocialIcon from './SocialIcon.astro';
 interface Props { cv: CvData }
 const { cv } = Astro.props;
@@ -24,6 +25,7 @@ const btn = 'lift rounded-md border border-zinc-300 dark:border-zinc-700 px-3 py
       <section class="rise relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-amber-50 via-rose-50 to-teal-100 p-5 pb-6 dark:from-zinc-900 dark:via-zinc-900 dark:to-teal-950">
         <BgArt id="bgm" class="absolute inset-0 -z-10 h-full w-full" />
         <div class="relative flex h-40 items-center justify-center">
+          <OrbitArt class="absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 text-[#1e2a5a]/70 dark:text-teal-300/70" />
           <div class="flex h-32 w-32 items-center justify-center rounded-full bg-white/70 text-4xl font-bold text-[#1e2a5a] ring-8 ring-white/60 dark:bg-zinc-800 dark:text-white dark:ring-zinc-700/60">NP</div>
           <span class="absolute left-0 top-6 rounded-2xl bg-white/80 px-3 py-2 text-sm font-semibold leading-tight text-[#1e2a5a] shadow-sm dark:bg-zinc-800/90 dark:text-white">{cv.ui.chip}</span>
         </div>
@@ -68,8 +70,13 @@ const btn = 'lift rounded-md border border-zinc-300 dark:border-zinc-700 px-3 py
     </div>
 
     <header class="rise mb-12 hidden sm:block">
-      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{cv.name.toUpperCase()}</h1>
-      <p class="mt-2 text-lg font-medium text-accent dark:text-blue-400" data-type>{cv.title}</p>
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{cv.name.toUpperCase()}</h1>
+          <p class="mt-2 text-lg font-medium text-accent dark:text-blue-400" data-type>{cv.title}</p>
+        </div>
+        <OrbitArt class="-my-6 h-36 w-36 shrink-0 text-accent/70 dark:text-blue-300/70" />
+      </div>
       <p class="mt-4 border-l-4 border-accent pl-4 text-zinc-600 dark:text-zinc-400">{cv.summary}</p>
       <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-zinc-600 dark:text-zinc-400">
         <li><a class="hover:underline" href={`mailto:${cv.contact.email}`}>{cv.contact.email}</a></li>
@@ -150,6 +157,7 @@ const btn = 'lift rounded-md border border-zinc-300 dark:border-zinc-700 px-3 py
   <script>
     const root = document.documentElement;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) document.querySelectorAll('svg').forEach((v) => v.pauseAnimations?.());
 
     // theme toggle with a short colour transition
     document.getElementById('theme')?.addEventListener('click', () => {
