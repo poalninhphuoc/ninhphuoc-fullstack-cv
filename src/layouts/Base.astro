@@ -10,6 +10,7 @@ const title = `${cv.name} — ${cv.title}`;
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'Person', name: cv.name, jobTitle: cv.title,
   url, email: cv.contact.email, telephone: cv.contact.phone,
+  sameAs: cv.socials.map((s) => s.href),
 };
 ---
 <!doctype html>
@@ -30,6 +31,7 @@ const jsonLd = {
     <meta name="color-scheme" content="light dark" />
     <script is:inline>
       (function () {
+        document.documentElement.classList.add('js');
         var t = localStorage.getItem('theme');
         var dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.classList.toggle('dark', dark);

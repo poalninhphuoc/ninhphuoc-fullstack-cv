@@ -5,6 +5,7 @@ export interface CvData {
   summary: string;
   contact: { email: string; phone: string; address: string };
   products: { label: string; host: string }[];
+  socials: { network: 'facebook' | 'x' | 'github'; label: string; href: string }[];
   ui: {
     experience: string; skills: string; projects: string; contact: string; others: string;
     downloadCv: string; print: string; switchLang: string; langHref: string;

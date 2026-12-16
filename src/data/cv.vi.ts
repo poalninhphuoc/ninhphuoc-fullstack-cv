@@ -10,6 +10,13 @@ export const cv: CvData = {
   products: [
     { label: 'Sản phẩm demo', host: 'pntechdev.cv' },
   ],
+  socials: [
+    { network: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/phuocninh203' },
+    { network: 'x', label: 'X · PhuocNinh203', href: 'https://x.com/PhuocNinh203' },
+    { network: 'github', label: 'GitHub · PoalNinh', href: 'https://github.com/PoalNinh' },
+    { network: 'github', label: 'GitHub · ninhpoal', href: 'https://github.com/ninhpoal' },
+    { network: 'github', label: 'GitHub · poalninhphuoc', href: 'https://github.com/poalninhphuoc' },
+  ],
   ui: {
     experience: 'Kinh nghiệm làm việc', skills: 'Kỹ năng chuyên môn', projects: 'Dự án tiêu biểu', contact: 'Liên hệ', others: 'Một số dự án khác',
     downloadCv: 'Tải CV (PDF)', print: 'In', switchLang: 'English', langHref: '/en/',
