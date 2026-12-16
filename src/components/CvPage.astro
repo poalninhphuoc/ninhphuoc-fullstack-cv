@@ -1,0 +1,143 @@
+---
+import type { CvData } from '../data/types';
+import Base from '../layouts/Base.astro';
+interface Props { cv: CvData }
+const { cv } = Astro.props;
+const h2 = 'text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-4';
+const btn = 'rounded-md border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors';
+---
+<Base cv={cv}>
+  <main class="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-20">
+    <nav class="no-print mb-6 flex flex-wrap items-center justify-end gap-2 sm:mb-10" aria-label="Tools">
+      <a class={btn} href={cv.ui.langHref} hreflang={cv.lang === 'vi' ? 'en' : 'vi'}>{cv.ui.switchLang}</a>
+      <button id="theme" class={btn} type="button" aria-label="Toggle theme">◐</button>
+      <button id="print" class={btn} type="button">{cv.ui.print}</button>
+      <a class={`${btn} hidden sm:inline-block bg-accent !border-accent text-white hover:!bg-blue-700`} href={cv.pdf} download>{cv.ui.downloadCv}</a>
+    </nav>
+
+    <!-- Mobile hero (link-in-bio style) -->
+    <div class="sm:hidden">
+      <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-50 via-rose-50 to-teal-100 p-5 pb-6 dark:from-zinc-900 dark:via-zinc-900 dark:to-teal-950">
+        <div class="relative flex h-40 items-center justify-center">
+          <div class="flex h-32 w-32 items-center justify-center rounded-full bg-white/70 text-4xl font-bold text-[#1e2a5a] ring-8 ring-white/60 dark:bg-zinc-800 dark:text-white dark:ring-zinc-700/60">NP</div>
+          <span class="absolute left-0 top-6 rounded-2xl bg-white/80 px-3 py-2 text-sm font-semibold leading-tight text-[#1e2a5a] shadow-sm dark:bg-zinc-800/90 dark:text-white">{cv.ui.chip}</span>
+        </div>
+        <nav class="absolute right-3 top-6 flex flex-col items-center gap-4 rounded-full bg-[#1e2a5a] px-3 py-4 text-white shadow-lg" aria-label={cv.ui.contact}>
+          <a href={`mailto:${cv.contact.email}`} aria-label="Email"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+          <a href={`tel:${cv.contact.phone.replace(/\s/g, '')}`} aria-label="Tel"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
+          {cv.products.map((p) => (
+            <a href={`https://${p.host}`} target="_blank" rel="noopener" aria-label={p.host}><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a>
+          ))}
+        </nav>
+        <h1 class="mt-3 text-4xl font-extrabold tracking-tight text-[#1e2a5a] dark:text-white">{cv.name}</h1>
+        <p class="mt-1 text-zinc-500 dark:text-zinc-400">{cv.title}</p>
+        <p class="mt-3 text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-300">{cv.summary.split('. ')[0]}.</p>
+        <div class="no-print mt-5 flex gap-3">
+          <a href={`mailto:${cv.contact.email}`} class="flex-1 rounded-full bg-[#1e2a5a] px-5 py-3 text-center font-semibold text-white">{cv.ui.contactCta} →</a>
+          <a href={cv.pdf} download class="rounded-full bg-white px-5 py-3 font-semibold text-[#1e2a5a] shadow-sm dark:bg-zinc-800 dark:text-white">PDF</a>
+        </div>
+      </section>
+
+      <div class="mt-3 grid grid-cols-3 gap-2">
+        {cv.ui.stats.map((st) => (
+          <div class="rounded-2xl border border-zinc-200 bg-white/70 p-3 dark:border-zinc-800 dark:bg-zinc-900">
+            <div class="text-xl font-extrabold text-[#1e2a5a] dark:text-white">{st.value}</div>
+            <div class="mt-0.5 text-[11px] leading-tight text-zinc-500">{st.label}</div>
+          </div>
+        ))}
+      </div>
+
+      <div class="no-print mt-3 grid grid-cols-3 gap-2">
+        <a href="#proj" class="col-span-3 flex h-36 flex-col justify-end rounded-3xl bg-gradient-to-br from-[#1e2a5a] to-teal-700 p-5 text-white">
+          <span class="text-2xl font-extrabold leading-tight">{cv.ui.tiles.featured}</span>
+          <span class="mt-1 text-sm text-white/80">{cv.ui.tiles.featuredSub}</span>
+        </a>
+        <a href="#exp" class="rounded-2xl border border-zinc-200 bg-white/70 p-3 text-sm font-semibold dark:border-zinc-800 dark:bg-zinc-900">{cv.ui.tiles.exp}</a>
+        <a href="#skills" class="rounded-2xl border border-zinc-200 bg-white/70 p-3 text-sm font-semibold dark:border-zinc-800 dark:bg-zinc-900">{cv.ui.tiles.skills}</a>
+        <a href="#others" class="rounded-2xl border border-zinc-200 bg-white/70 p-3 text-sm font-semibold dark:border-zinc-800 dark:bg-zinc-900">{cv.ui.tiles.others}</a>
+      </div>
+      <div class="mb-12"></div>
+    </div>
+
+    <header class="mb-12 hidden sm:block">
+      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{cv.name.toUpperCase()}</h1>
+      <p class="mt-2 text-lg font-medium text-accent dark:text-blue-400">{cv.title}</p>
+      <p class="mt-4 border-l-4 border-accent pl-4 text-zinc-600 dark:text-zinc-400">{cv.summary}</p>
+      <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-zinc-600 dark:text-zinc-400">
+        <li><a class="hover:underline" href={`mailto:${cv.contact.email}`}>{cv.contact.email}</a></li>
+        <li><a class="hover:underline" href={`tel:${cv.contact.phone.replace(/\s/g, '')}`}>{cv.contact.phone}</a></li>
+        <li>{cv.contact.address}</li>
+        {cv.products.map((p) => (
+          <li>{p.label}: <a class="text-accent hover:underline dark:text-blue-400" href={`https://${p.host}`} rel="noopener" target="_blank">{p.host}</a></li>
+        ))}
+      </ul>
+    </header>
+
+    <section class="mb-12" aria-labelledby="exp">
+      <h2 id="exp" class={h2}>{cv.ui.experience}</h2>
+      <div class="space-y-6">
+        {cv.experience.map((e) => (
+          <article>
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+              <h3 class="font-semibold">{e.role}</h3>
+              <span class="text-sm font-medium text-accent dark:text-blue-400">{e.period}</span>
+            </div>
+            <p class="text-sm italic text-zinc-500">{e.company}</p>
+            <ul class="mt-2 list-disc space-y-1 pl-5 text-zinc-600 dark:text-zinc-400">
+              {e.points.map((p) => <li>{p}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-12" aria-labelledby="skills">
+      <h2 id="skills" class={h2}>{cv.ui.skills}</h2>
+      <dl class="space-y-3">
+        {cv.skills.map((s) => (
+          <div class="flex flex-col gap-1 sm:flex-row sm:gap-4">
+            <dt class="font-medium sm:w-48 sm:shrink-0">{s.group}</dt>
+            <dd class="flex flex-wrap gap-2">
+              {s.items.map((i) => <span class="rounded bg-zinc-100 px-2 py-0.5 text-sm dark:bg-zinc-800">{i}</span>)}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="mb-12" aria-labelledby="proj">
+      <h2 id="proj" class={h2}>{cv.ui.projects}</h2>
+      <div class="divide-y divide-dashed divide-zinc-200 dark:divide-zinc-800">
+        {cv.projects.map((p) => (
+          <article class="py-5 first:pt-0">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+              <h3 class="font-semibold">{p.name}</h3>
+              <span class="text-sm font-medium text-accent dark:text-blue-400">{p.period}</span>
+            </div>
+            <p class="text-sm italic text-zinc-500">{p.org}</p>
+            {p.tech && <p class="mt-1 text-sm text-teal-700 dark:text-teal-400">{p.tech}</p>}
+            <ul class="mt-2 list-disc space-y-1 pl-5 text-zinc-600 dark:text-zinc-400">
+              {p.points.map((x) => <li>{x}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-12" aria-labelledby="others">
+      <h2 id="others" class={h2}>{cv.ui.others}</h2>
+      <ul class="list-disc space-y-1 pl-5 text-zinc-600 dark:text-zinc-400">
+        {cv.otherProjects.map((o) => <li>{o}</li>)}
+      </ul>
+      <p class="mt-5 rounded-md border-l-4 border-accent bg-zinc-50 p-4 text-sm italic text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400">{cv.note}</p>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('theme')?.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    });
+    document.getElementById('print')?.addEventListener('click', () => window.print());
+  </script>
+</Base>

@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+import type { CvData } from '../data/types';
+interface Props { cv: CvData }
+const { cv } = Astro.props;
+const site = Astro.site!;
+const path = cv.lang === 'vi' ? '/' : '/en/';
+const url = new URL(path, site).href;
+const title = `${cv.name} — ${cv.title}`;
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Person', name: cv.name, jobTitle: cv.title,
+  url, email: cv.contact.email, telephone: cv.contact.phone,
+};
+---
+<!doctype html>
+<html lang={cv.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={cv.ui.metaDescription} />
+    <link rel="canonical" href={url} />
+    <link rel="alternate" hreflang="vi" href={new URL('/', site).href} />
+    <link rel="alternate" hreflang="en" href={new URL('/en/', site).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={cv.ui.metaDescription} />
+    <meta property="og:url" content={url} />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      (function () {
+        var t = localStorage.getItem('theme');
+        var dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

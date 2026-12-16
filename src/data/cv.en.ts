@@ -1,0 +1,102 @@
+import type { CvData } from './types';
+
+export const cv: CvData = {
+  lang: 'en',
+  name: 'Ninh Phuoc',
+  title: 'Full-stack & Mobile Developer · R&D · RPA Automation',
+  summary:
+    'Over 4 years building business management software, from telecom ERP, GIS maps and field apps to an AI-powered real-estate valuation platform. Beyond product development, I research new technology and bring it into real features (R&D). Used to owning the whole product lifecycle: requirements analysis, database design, web/mobile development, deployment and operations.',
+  contact: { email: 'ninhphuoc203@gmail.com', phone: '0326 132 124', address: 'District 12, Ho Chi Minh City' },
+  products: [
+    { label: 'Live product', host: 'pntechdev.cv' },
+    { label: 'Demo product', host: 'crm.toolapp.name.vn' },
+  ],
+  ui: {
+    experience: 'Work experience', skills: 'Skills', projects: 'Featured projects', contact: 'Contact', others: 'Other projects',
+    downloadCv: 'Download CV (PDF)', print: 'Print', switchLang: 'Tiếng Việt', langHref: '/',
+    chip: 'Full-stack Developer', contactCta: 'Contact me',
+    stats: [{ value: '4+', label: 'Years of experience' }, { value: '9', label: 'Featured projects' }, { value: '2', label: 'Stores: Google Play & App Store' }],
+    tiles: { featured: 'Featured projects', featuredSub: 'Telecom ERP, GIS, AI, RPA.', exp: 'Experience', skills: 'Skills', others: 'Other projects' },
+    metaDescription: 'Online CV of Ninh Phuoc — Full-stack & Mobile Developer, R&D, RPA automation: experience, skills and projects.',
+  },
+  experience: [
+    { role: 'Full-stack Developer & R&D', company: 'NZ Trading and Services Co., Ltd', period: '07/2025 – Present', points: [
+      'Designed and built the full NZ ERP and NZ OPS systems (API, admin web, field app) for 50–300 staff. Mobile apps are published on Google Play and the App Store.',
+      'Research and development (R&D): trying new technology, evaluating it and bringing it into the product.',
+      'Also building the DatNgop.com platform for AV Vietnam Valuation.' ] },
+    { role: 'R&D Tech Lead | Full-stack Developer', company: 'WOWS Group JSC', period: '12/2023 – 06/2025', points: [
+      'Led the R&D team researching new technology, designing architecture and building systems for the group and B2B partners.',
+      'Built HR, finance, English-center, cross-department task and reporting systems.' ] },
+    { role: 'Enterprise Digital Transformation Officer', company: 'ATZ Trading and Services JSC (now NZ, still supporting part-time)', period: '02/2022 – 01/2024', points: [
+      'Surveyed operations and built Low-code, RPA and scripting solutions to digitize manual processes.',
+      'Rolled out to 100–300 field construction staff, cutting administrative processing time by 70%.' ] },
+  ],
+  skills: [
+    { group: 'Full-stack Web & Mobile', items: ['Next.js', 'React 19', 'TypeScript', 'NestJS', 'Prisma', 'PostgreSQL', 'MongoDB', 'Tailwind · Shadcn UI', 'React Native · Expo'] },
+    { group: 'Maps & GIS', items: ['MapLibre GL', 'GeoJSON / KML', 'React Flow'] },
+    { group: 'Research & AI (R&D)', items: ['MCP Server', 'Claude API', 'Experimenting with new tech'] },
+    { group: 'Automation & RPA', items: ['UiPath', 'Google Apps Script', 'Telegram / Zalo Bot'] },
+    { group: 'Data & Low-code', items: ['Looker Studio', 'Recharts', 'AppSheet', 'Google Workspace'] },
+  ],
+  projects: [
+    { name: 'NZ OPS · Telecom operations management', org: 'NZ Trading and Services Co., Ltd · 50–300 users', period: '08/2026 – Present',
+      tech: 'NestJS · Prisma · PostgreSQL · Next.js 16 · MapLibre GL · React Flow · Expo SDK 54', points: [
+      'Designed and built the full API + admin web + field app (3 separate projects sharing one API contract).',
+      'Fiber-optic infrastructure on a digital map; visual splice/core diagrams; warehouse management (in – out – stock).',
+      'Role-based permissions; every data change is logged.',
+      'Field app published on Google Play and the App Store.' ] },
+    { name: 'NZ ERP · Telecom ERP system (Web + Mobile)', org: 'NZ Trading and Services Co., Ltd · 50–300 users', period: '07/2025 – Present',
+      tech: 'Next.js 16 · React 19 · TypeScript · PostgreSQL · Prisma · MapLibre GL · React Flow · Expo SDK 54 · TanStack Query', points: [
+      'Fiber-optic construction project management; warehouse control (in – out – stock, equipment borrow/issue requests).',
+      'Digitized and located cable routes on a GIS map (GeoJSON/KML); splice diagrams drawn automatically with React Flow.',
+      'Automatic piece-rate pay, allowances and penalties for crews (cable pulling, splicing) based on accepted work volume.',
+      'Field engineer app: cable-pulling reports with photos and GPS; face-photo + location attendance; Offline Queue that syncs (Cloudinary, MinIO) when back online.',
+      'Attendance, leave, warehouse, and AuditLog across the whole API.',
+      'Mobile apps published on Google Play and the App Store.' ] },
+    { name: 'DatNgop.com · AI valuation and distressed real-estate search', org: 'Built for AV Vietnam Valuation Services Co., Ltd · 1,000+ users and customers', period: '2026 – Present',
+      tech: '3,079+ valuation records · 14k+ state land-price streets · 55k+ land-price locations · 63 old and 34 new provinces', points: [
+      'Automatic AI asset valuation; state land-price lookup; price-per-m² map; distressed property search by real location.',
+      'Built an MCP server for Claude: state price lookup, comparable-asset checks, listing intake into a review queue. Scoped, expiring API keys; every call is logged.' ] },
+    { name: 'WOWS Group management system', org: 'WOWS Group JSC · R&D Tech Lead', period: '12/2023 – 06/2025', points: [
+      'HR administration: recruitment, e-contracts, annual leave, social insurance setup, automatic personal income tax.',
+      'Finance & revenue (partner Song Than): revenue recognition, cost control, financial reports.',
+      'LEA English Center management: students, classes, teachers, online tuition.',
+      'Cross-department task assignment with automatic KPIs; reporting hub for CRM, quotes, cash flow and HR.' ] },
+    { name: 'Digital transformation & construction management', org: 'ATZ Trading and Services JSC · Solo Developer (survey to handover)', period: '02/2022 – 01/2024',
+      tech: 'AppSheet · Google Apps Script · Google Sheets · Zalo/Telegram Webhook', points: [
+      'Centralized construction management, daily reports, real-time chatbot alerts.',
+      'Payroll Engine: dynamic pay by productivity, seniority and skill grade, removing manual errors.',
+      'Mobile attendance, leave, advances and internal cash-flow control.',
+      'Rolled out to 100–300 field staff, cutting administrative processing time by 70%.' ] },
+    { name: 'Business process automation (RPA Bot)', org: 'ATZ Trading and Services JSC · Solo Developer', period: '01/2023 – 01/2024',
+      tech: 'UiPath Studio · UI Automation · AutoCAD API · Excel Automation · Regex', points: [
+      'Automated as-built dossiers: data retrieval, aggregation and a complete PDF package.',
+      'FPT Mobimap integration: collects acceptance info and pushes data to the system automatically.',
+      'Reads AutoCAD drawings and extracts metadata and technical specs into Excel.',
+      'Runs reliably 24/7, saving thousands of manual hours and shortening acceptance time.' ] },
+    { name: 'Valuation project management & control', org: 'AV Vietnam Valuation Services Co., Ltd · Solo Developer', period: '03/2024 – 06/2024',
+      tech: 'AppSheet · Google Apps Script · Google Drive API · Looker Studio · Telegram Bot API', points: [
+      'Moved personal Excel data into a central cloud database with instant progress tracking.',
+      'Automatic compliance checker filters violations and calculation errors before saving.',
+      'Auto-generates PDF/Word contracts on approval; weekly/monthly revenue reports via Telegram; Looker Studio dashboard.' ] },
+    { name: 'Interior business management', org: 'NANA VN Co., Ltd · Solo Developer', period: '08/2024 – 12/2024',
+      tech: 'ReactJS · Next.js · AppSheet · Google Apps Script · Telegram Bot · Looker Studio', points: [
+      'Digitized construction contracts, wood-furniture production progress and per-item income/expense.',
+      'Filter that detects unit-price deviations in Excel estimates before quoting customers.',
+      'Auto-exports contracts, sends periodic reports via Telegram; BI for profit-margin analysis.' ] },
+    { name: 'Enterprise ERP & CRM/HRM System (demo)', org: 'Personal project · crm.toolapp.name.vn', period: '01/2025 – Present',
+      tech: 'Next.js 16 · TypeScript · MongoDB · TanStack Query/Table · JWT · PWA · Cloudinary · Recharts', points: [
+      'Internal system with CRM, HRM (GPS attendance), warehouse, finance; dynamic org chart using React Flow + Dagre.',
+      'Matrix RBAC from UI to API middleware; large data tables with filtering, pagination, Excel import/export.' ] },
+  ],
+  otherProjects: [
+    'Warehouse and inventory system for the Mỳ cay Yagami chain, deployed at Rạch Sỏi, Mỹ Phước, Ô Môn, Cao Lãnh and Cái Tắc branches.',
+    'Customer-care CRM for Tan Loan Trading Co., Ltd, the 16th official Honda Vietnam dealer (Honda Ôtô Đắk Lắk – Buôn Ma Thuột).',
+    'Production management for HGPT Steel (hgptsteel.com).',
+    'Document and audit-file management for IVC Audit Co., Ltd (Hanoi).',
+    'Bình Minh project (Hải Phòng): warehouse, forklift and related operations.',
+    'Data analytics for In Đức Thành (inducthanh.vn), Hanoi.',
+  ],
+  note: 'Besides the projects above, I have worked on projects for Viettel and FPT customers. Due to confidentiality they are not listed here; I am happy to discuss them within permitted limits in an interview.',
+  pdf: '/cv-ninh-phuoc-en.pdf',
+};
