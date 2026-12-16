@@ -21,6 +21,7 @@ export const cv: CvData = {
     chip: 'Full-stack Developer', contactCta: 'Liên hệ',
     stats: [{ value: '4+', label: 'Năm kinh nghiệm' }, { value: '9', label: 'Dự án tiêu biểu' }, { value: '2', label: 'Nền tảng: Google Play & App Store' }],
     tiles: { featured: 'Dự án nổi bật', featuredSub: 'ERP viễn thông, GIS, AI, RPA.', exp: 'Kinh nghiệm', skills: 'Kỹ năng', others: 'Dự án khác' },
+    lanes: { erp: 'ERP & Full-stack', low: 'Low-code & Chatbot', rpa: 'RPA' },
     metaDescription: 'CV trực tuyến của Ninh Phước — Full-stack & Mobile Developer, R&D, tự động hóa RPA: kinh nghiệm, kỹ năng và dự án.',
   },
   experience: [
@@ -43,13 +44,13 @@ export const cv: CvData = {
     { group: 'Dữ liệu & Low-code', items: ['Looker Studio', 'Recharts', 'AppSheet', 'Google Workspace'] },
   ],
   projects: [
-    { name: 'NZ OPS · Quản lý vận hành viễn thông', org: 'Công ty TNHH Thương mại và Dịch vụ NZ · 50 – 300 nhân sự sử dụng', period: '08/2026 – Nay',
+    { name: 'NZ OPS · Quản lý vận hành viễn thông', lane: 'erp', org: 'Công ty TNHH Thương mại và Dịch vụ NZ · 50 – 300 nhân sự sử dụng', period: '08/2026 – Nay',
       tech: 'NestJS · Prisma · PostgreSQL · Next.js 16 · MapLibre GL · React Flow · Expo SDK 54', points: [
       'Thiết kế và phát triển trọn bộ API + Web quản trị + App hiện trường (3 dự án tách rời, thống nhất hợp đồng API).',
       'Quản lý hạ tầng cáp quang trên bản đồ số; sơ đồ core hàn nối trực quan; quản lý kho vật tư (nhập – xuất – tồn).',
       'Phân quyền theo vai trò, ghi nhật ký toàn bộ thao tác thay đổi dữ liệu.',
       'App hiện trường đã phát hành trên Google Play và App Store.' ] },
-    { name: 'NZ ERP · Hệ thống ERP viễn thông (Web + Mobile)', org: 'Công ty TNHH Thương mại và Dịch vụ NZ · 50 – 300 nhân sự sử dụng', period: '07/2025 – Nay',
+    { name: 'NZ ERP · Hệ thống ERP viễn thông (Web + Mobile)', lane: 'erp', org: 'Công ty TNHH Thương mại và Dịch vụ NZ · 50 – 300 nhân sự sử dụng', period: '07/2025 – Nay',
       tech: 'Next.js 16 · React 19 · TypeScript · PostgreSQL · Prisma · MapLibre GL · React Flow · Expo SDK 54 · TanStack Query', points: [
       'Quản lý dự án thi công cáp quang; kiểm soát kho vật tư (nhập – xuất – tồn, đề xuất mượn/cấp thiết bị).',
       'Số hóa và định vị tuyến cáp trên bản đồ GIS (GeoJSON/KML); tự động vẽ sơ đồ hàn nối bằng React Flow.',
@@ -57,34 +58,34 @@ export const cv: CvData = {
       'App kỹ sư hiện trường: báo cáo kéo cáp kèm ảnh và GPS; chấm công bằng ảnh khuôn mặt + định vị; Offline Queue tự đồng bộ (Cloudinary, MinIO) khi có mạng lại.',
       'Chấm công, nghỉ phép, quản lý kho, AuditLog toàn bộ API.',
       'App mobile đã phát hành trên Google Play và App Store.' ] },
-    { name: 'Hệ thống quản trị tập đoàn WOWS', org: 'Công ty Cổ phần Tập đoàn WOWS · R&D Tech Lead', period: '12/2023 – 06/2025', points: [
+    { name: 'Hệ thống quản trị tập đoàn WOWS', lane: 'erp', org: 'Công ty Cổ phần Tập đoàn WOWS · R&D Tech Lead', period: '12/2023 – 06/2025', points: [
       'Quản lý Hành chính Nhân sự: tuyển dụng, hợp đồng lao động điện tử, theo dõi phép năm, cấu hình BHXH, tự tính thuế TNCN.',
       'Quản trị Tài chính & Doanh thu (đối tác Sóng Thần): ghi nhận doanh thu, kiểm soát chi phí, báo cáo tài chính.',
       'Quản lý Trung tâm Anh ngữ LEA: học viên, xếp lớp, giáo viên, học phí trực tuyến.',
       'Giao việc & Phối hợp liên phòng ban với KPIs tự động; trung tâm báo cáo CRM, báo giá, dòng tiền, nhân sự.' ] },
-    { name: 'Giải pháp Chuyển đổi số & Quản lý thi công', org: 'Công ty Cổ phần Thương mại Dịch vụ ATZ · Solo Developer (từ khảo sát đến bàn giao)', period: '02/2022 – 01/2024',
+    { name: 'Giải pháp Chuyển đổi số & Quản lý thi công', lane: 'low', org: 'Công ty Cổ phần Thương mại Dịch vụ ATZ · Solo Developer (từ khảo sát đến bàn giao)', period: '02/2022 – 01/2024',
       tech: 'AppSheet · Google Apps Script · Google Sheets · Zalo/Telegram Webhook', points: [
       'Quản lý thi công tập trung, báo cáo hằng ngày, cảnh báo thời gian thực qua Chatbot.',
       'Payroll Engine: tính lương động theo năng suất, thâm niên và bậc kỹ thuật, loại bỏ sai sót thủ công.',
       'Chấm công di động, nghỉ phép, tạm ứng và kiểm soát dòng tiền nội bộ.',
       'Triển khai cho 100 – 300 nhân sự thi công hiện trường, giảm 70% thời gian xử lý thủ tục hành chính.' ] },
-    { name: 'Tự động hóa quy trình doanh nghiệp (RPA Bot)', org: 'Công ty Cổ phần Thương mại Dịch vụ ATZ · Solo Developer', period: '01/2023 – 01/2024',
+    { name: 'Tự động hóa quy trình doanh nghiệp (RPA Bot)', lane: 'rpa', org: 'Công ty Cổ phần Thương mại Dịch vụ ATZ · Solo Developer', period: '01/2023 – 01/2024',
       tech: 'UiPath Studio · UI Automation · AutoCAD API · Excel Automation · Regex', points: [
       'Tự động hóa hồ sơ hoàn công: truy xuất dữ liệu, tổng hợp và xuất bộ hồ sơ PDF hoàn chỉnh.',
       'Tích hợp FPT Mobimap: tự thu thập thông tin nghiệm thu và đẩy dữ liệu lên hệ thống.',
       'Đọc bản vẽ AutoCAD, bóc tách metadata và thông số kỹ thuật ra bảng Excel.',
       'Chạy ổn định 24/7, tiết kiệm hàng nghìn giờ làm việc thủ công, rút ngắn thời gian nghiệm thu.' ] },
-    { name: 'Quản lý dự án Thẩm định giá & Kiểm soát', org: 'Công ty TNHH Dịch vụ Thẩm định giá AV Việt Nam · Solo Developer', period: '03/2024 – 06/2024',
+    { name: 'Quản lý dự án Thẩm định giá & Kiểm soát', lane: 'low', org: 'Công ty TNHH Dịch vụ Thẩm định giá AV Việt Nam · Solo Developer', period: '03/2024 – 06/2024',
       tech: 'AppSheet · Google Apps Script · Google Drive API · Looker Studio · Telegram Bot API', points: [
       'Số hóa dữ liệu từ Excel cá nhân lên CSDL đám mây tập trung, theo dõi tiến độ tức thời.',
       'Bộ kiểm tra tuân thủ tự động lọc lỗi vi phạm, lỗi tính toán trước khi lưu.',
       'Tự sinh hợp đồng PDF/Word khi duyệt dự án; báo cáo doanh thu tuần/tháng qua Telegram; dashboard Looker Studio.' ] },
-    { name: 'Quản lý Nội thất', org: 'Công ty TNHH NANA VN · Solo Developer', period: '08/2024 – 12/2024',
+    { name: 'Quản lý Nội thất', lane: 'low', org: 'Công ty TNHH NANA VN · Solo Developer', period: '08/2024 – 12/2024',
       tech: 'ReactJS · Next.js · AppSheet · Google Apps Script · Telegram Bot · Looker Studio', points: [
       'Số hóa chuỗi hợp đồng thi công, tiến độ sản xuất đồ gỗ, thu chi từng hạng mục.',
       'Bộ lọc phát hiện sai lệch đơn giá trong dự toán Excel trước khi báo giá khách hàng.',
       'Tự xuất hợp đồng, gửi báo cáo định kỳ qua Telegram; BI phân tích biên lợi nhuận.' ] },
-    { name: 'Enterprise ERP & CRM/HRM System (demo)', org: 'Dự án cá nhân · pntechdev.cv', period: '01/2025 – Nay',
+    { name: 'Enterprise ERP & CRM/HRM System (demo)', lane: 'erp', org: 'Dự án cá nhân · pntechdev.cv', period: '01/2025 – Nay',
       tech: 'Next.js 16 · TypeScript · MongoDB · TanStack Query/Table · JWT · PWA · Cloudinary · Recharts', points: [
       'Hệ thống nội bộ gồm CRM, HRM (chấm công GPS), kho, tài chính; sơ đồ tổ chức động bằng React Flow + Dagre.',
       'Phân quyền ma trận (RBAC) từ giao diện đến API Middleware; bảng dữ liệu lớn có lọc, phân trang, xuất/nhập Excel.' ] },

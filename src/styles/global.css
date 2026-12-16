@@ -7,6 +7,7 @@
 }
 
 html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 5rem; }
 .keep .rise, .keep .reveal { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
 body { @apply text-zinc-800 antialiased dark:text-zinc-200; background-color: #f3f3f1; }
 .dark body { background-color: #0d0f14; }
@@ -44,6 +45,8 @@ body { @apply text-zinc-800 antialiased dark:text-zinc-200; background-color: #f
   box-shadow: inset 0 0 18px rgb(255 255 255 / .7), inset -6px -8px 20px rgb(160 165 175 / .3), 0 10px 30px rgb(90 95 105 / .12);
   border: 1px solid rgb(255 255 255 / .6); }
 .dark .orb { opacity: .55; box-shadow: inset 0 0 18px rgb(255 255 255 / .25), 0 10px 30px rgb(0 0 0 / .4); border-color: rgb(255 255 255 / .2); }
+/* mobile: keep the bubbles subtle so grey text on top stays readable */
+@media (max-width: 639px) { .orb { opacity: .45; } .dark .orb { opacity: .16; } }
 .o1 { width: 150px; height: 150px; left: -40px; top: 9%; }
 .o2 { width: 90px; height: 90px; right: 6%; top: 24%; }
 .o3 { width: 210px; height: 210px; right: -70px; top: 58%; }
@@ -110,6 +113,12 @@ body { @apply text-zinc-800 antialiased dark:text-zinc-200; background-color: #f
   @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(37 99 235 / .5); } 100% { box-shadow: 0 0 0 10px rgb(37 99 235 / 0); } }
   .tl-now { animation: pulse-ring 2s ease-out infinite; }
 }
+
+/* ---------- TOC progress ---------- */
+.toc-a { transition: color .25s ease; }
+.toc-done { @apply text-zinc-600 dark:text-zinc-300; }
+.toc-on { @apply font-semibold text-[#1e2a5a] dark:text-white; }
+#toc-fill { transition: stroke-dasharray .12s linear; }
 
 /* ---------- Interaction (hover) ---------- */
 .lift { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease; }

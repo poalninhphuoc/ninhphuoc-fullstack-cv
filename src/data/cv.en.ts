@@ -21,6 +21,7 @@ export const cv: CvData = {
     chip: 'Full-stack Developer', contactCta: 'Contact me',
     stats: [{ value: '4+', label: 'Years of experience' }, { value: '9', label: 'Featured projects' }, { value: '2', label: 'Stores: Google Play & App Store' }],
     tiles: { featured: 'Featured projects', featuredSub: 'Telecom ERP, GIS, AI, RPA.', exp: 'Experience', skills: 'Skills', others: 'Other projects' },
+    lanes: { erp: 'ERP & Full-stack', low: 'Low-code & Chatbot', rpa: 'RPA' },
     metaDescription: 'Online CV of Ninh Phuoc — Full-stack & Mobile Developer, R&D, RPA automation: experience, skills and projects.',
   },
   experience: [
@@ -43,13 +44,13 @@ export const cv: CvData = {
     { group: 'Data & Low-code', items: ['Looker Studio', 'Recharts', 'AppSheet', 'Google Workspace'] },
   ],
   projects: [
-    { name: 'NZ OPS · Telecom operations management', org: 'NZ Trading and Services Co., Ltd · 50–300 users', period: '08/2026 – Present',
+    { name: 'NZ OPS · Telecom operations management', lane: 'erp', org: 'NZ Trading and Services Co., Ltd · 50–300 users', period: '08/2026 – Present',
       tech: 'NestJS · Prisma · PostgreSQL · Next.js 16 · MapLibre GL · React Flow · Expo SDK 54', points: [
       'Designed and built the full API + admin web + field app (3 separate projects sharing one API contract).',
       'Fiber-optic infrastructure on a digital map; visual splice/core diagrams; warehouse management (in – out – stock).',
       'Role-based permissions; every data change is logged.',
       'Field app published on Google Play and the App Store.' ] },
-    { name: 'NZ ERP · Telecom ERP system (Web + Mobile)', org: 'NZ Trading and Services Co., Ltd · 50–300 users', period: '07/2025 – Present',
+    { name: 'NZ ERP · Telecom ERP system (Web + Mobile)', lane: 'erp', org: 'NZ Trading and Services Co., Ltd · 50–300 users', period: '07/2025 – Present',
       tech: 'Next.js 16 · React 19 · TypeScript · PostgreSQL · Prisma · MapLibre GL · React Flow · Expo SDK 54 · TanStack Query', points: [
       'Fiber-optic construction project management; warehouse control (in – out – stock, equipment borrow/issue requests).',
       'Digitized and located cable routes on a GIS map (GeoJSON/KML); splice diagrams drawn automatically with React Flow.',
@@ -57,34 +58,34 @@ export const cv: CvData = {
       'Field engineer app: cable-pulling reports with photos and GPS; face-photo + location attendance; Offline Queue that syncs (Cloudinary, MinIO) when back online.',
       'Attendance, leave, warehouse, and AuditLog across the whole API.',
       'Mobile apps published on Google Play and the App Store.' ] },
-    { name: 'WOWS Group management system', org: 'WOWS Group JSC · R&D Tech Lead', period: '12/2023 – 06/2025', points: [
+    { name: 'WOWS Group management system', lane: 'erp', org: 'WOWS Group JSC · R&D Tech Lead', period: '12/2023 – 06/2025', points: [
       'HR administration: recruitment, e-contracts, annual leave, social insurance setup, automatic personal income tax.',
       'Finance & revenue (partner Song Than): revenue recognition, cost control, financial reports.',
       'LEA English Center management: students, classes, teachers, online tuition.',
       'Cross-department task assignment with automatic KPIs; reporting hub for CRM, quotes, cash flow and HR.' ] },
-    { name: 'Digital transformation & construction management', org: 'ATZ Trading and Services JSC · Solo Developer (survey to handover)', period: '02/2022 – 01/2024',
+    { name: 'Digital transformation & construction management', lane: 'low', org: 'ATZ Trading and Services JSC · Solo Developer (survey to handover)', period: '02/2022 – 01/2024',
       tech: 'AppSheet · Google Apps Script · Google Sheets · Zalo/Telegram Webhook', points: [
       'Centralized construction management, daily reports, real-time chatbot alerts.',
       'Payroll Engine: dynamic pay by productivity, seniority and skill grade, removing manual errors.',
       'Mobile attendance, leave, advances and internal cash-flow control.',
       'Rolled out to 100–300 field staff, cutting administrative processing time by 70%.' ] },
-    { name: 'Business process automation (RPA Bot)', org: 'ATZ Trading and Services JSC · Solo Developer', period: '01/2023 – 01/2024',
+    { name: 'Business process automation (RPA Bot)', lane: 'rpa', org: 'ATZ Trading and Services JSC · Solo Developer', period: '01/2023 – 01/2024',
       tech: 'UiPath Studio · UI Automation · AutoCAD API · Excel Automation · Regex', points: [
       'Automated as-built dossiers: data retrieval, aggregation and a complete PDF package.',
       'FPT Mobimap integration: collects acceptance info and pushes data to the system automatically.',
       'Reads AutoCAD drawings and extracts metadata and technical specs into Excel.',
       'Runs reliably 24/7, saving thousands of manual hours and shortening acceptance time.' ] },
-    { name: 'Valuation project management & control', org: 'AV Vietnam Valuation Services Co., Ltd · Solo Developer', period: '03/2024 – 06/2024',
+    { name: 'Valuation project management & control', lane: 'low', org: 'AV Vietnam Valuation Services Co., Ltd · Solo Developer', period: '03/2024 – 06/2024',
       tech: 'AppSheet · Google Apps Script · Google Drive API · Looker Studio · Telegram Bot API', points: [
       'Moved personal Excel data into a central cloud database with instant progress tracking.',
       'Automatic compliance checker filters violations and calculation errors before saving.',
       'Auto-generates PDF/Word contracts on approval; weekly/monthly revenue reports via Telegram; Looker Studio dashboard.' ] },
-    { name: 'Interior business management', org: 'NANA VN Co., Ltd · Solo Developer', period: '08/2024 – 12/2024',
+    { name: 'Interior business management', lane: 'low', org: 'NANA VN Co., Ltd · Solo Developer', period: '08/2024 – 12/2024',
       tech: 'ReactJS · Next.js · AppSheet · Google Apps Script · Telegram Bot · Looker Studio', points: [
       'Digitized construction contracts, wood-furniture production progress and per-item income/expense.',
       'Filter that detects unit-price deviations in Excel estimates before quoting customers.',
       'Auto-exports contracts, sends periodic reports via Telegram; BI for profit-margin analysis.' ] },
-    { name: 'Enterprise ERP & CRM/HRM System (demo)', org: 'Personal project · pntechdev.cv', period: '01/2025 – Present',
+    { name: 'Enterprise ERP & CRM/HRM System (demo)', lane: 'erp', org: 'Personal project · pntechdev.cv', period: '01/2025 – Present',
       tech: 'Next.js 16 · TypeScript · MongoDB · TanStack Query/Table · JWT · PWA · Cloudinary · Recharts', points: [
       'Internal system with CRM, HRM (GPS attendance), warehouse, finance; dynamic org chart using React Flow + Dagre.',
       'Matrix RBAC from UI to API middleware; large data tables with filtering, pagination, Excel import/export.' ] },

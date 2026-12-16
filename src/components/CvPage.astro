@@ -10,6 +10,27 @@ const start = (period: string) => { const [m, y] = period.split(' ')[0].split('/
 const experience = [...cv.experience].sort((a, b) => start(b.period) - start(a.period));
 const projects = [...cv.projects].sort((a, b) => start(b.period) - start(a.period));
 const isNow = (period: string) => /Nay|Present/.test(period);
+const toc = [
+  { id: 'exp', label: cv.ui.experience, l: 1 },
+  ...experience.map((e, i) => ({ id: `exp-${i}`, label: e.role, l: 2 })),
+  { id: 'skills', label: cv.ui.skills, l: 1 },
+  { id: 'proj', label: cv.ui.projects, l: 1 },
+  ...projects.map((p, i) => ({ id: `proj-${i}`, label: p.name.split(' · ')[0], l: 2 })),
+  { id: 'others', label: cv.ui.others, l: 1 },
+  { id: 'contact', label: cv.ui.contact, l: 1 },
+];
+// git-graph style lanes for projects: each lane is a "branch"; erp is the trunk
+type Lane = 'erp' | 'low' | 'rpa';
+const laneDef: Record<Lane, { x: number; color: string; parent?: Lane; merge?: boolean }> = {
+  erp: { x: 10, color: '#3b82f6' },
+  low: { x: 30, color: '#16a34a', parent: 'erp', merge: false },
+  rpa: { x: 50, color: '#a855f7', parent: 'low', merge: true },
+};
+const laneKeys = Object.keys(laneDef) as Lane[];
+const first: Partial<Record<Lane, number>> = {}, last: Partial<Record<Lane, number>> = {};
+projects.forEach((p, i) => { first[p.lane] ??= i; last[p.lane] = i; });
+const DY = 33, DB = 30, GW = 62;
+const curveDown = (x1: number, x2: number, h: number) => `M${x1} 0C${x1} ${h / 2} ${x2} ${h / 2} ${x2} ${h}`;
 const dot = 'tl-dot absolute top-[7px] h-3 w-3 rounded-full bg-accent ring-4 ring-[#f3f3f1] dark:bg-blue-400 dark:ring-[#0d0f14]';
 const h2 = 'text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-4';
 const dockSocial = cv.socials.filter((x) => x.network === 'github').slice(0, 1).concat(cv.socials.filter((x) => x.network === 'facebook').slice(0, 1));
@@ -20,6 +41,25 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
 <Base cv={cv}>
   <div class="relative isolate overflow-x-clip">
   <main id="top" class="mx-auto max-w-3xl px-4 py-6 pb-28 sm:px-6 sm:py-20 sm:pb-20">
+    <!-- Desktop table of contents: a line bends through the headings, fills as you scroll, a marker rides to the current one -->
+    <nav id="toc" class="no-print fixed top-1/2 z-20 hidden w-52 -translate-y-1/2 xl:block" style="left:calc(50% - 39rem)" aria-label={cv.lang === 'vi' ? 'Mục lục' : 'On this page'}>
+      <div class="mb-3 flex items-baseline justify-between pl-1 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+        <span>{cv.lang === 'vi' ? 'Mục lục' : 'On this page'}</span><span id="toc-pct" class="tabular-nums">0%</span>
+      </div>
+      <div class="relative">
+        <svg id="toc-svg" class="pointer-events-none absolute left-0 top-0 overflow-visible" width="24" height="10" aria-hidden="true">
+          <path id="toc-track" fill="none" stroke-width="2" stroke-linecap="round" class="stroke-zinc-300 dark:stroke-zinc-700"></path>
+          <path id="toc-fill" fill="none" stroke-width="2" stroke-linecap="round" class="stroke-accent dark:stroke-blue-400"></path>
+          <circle id="toc-dot" r="4.5" class="fill-accent stroke-[#f3f3f1] dark:fill-blue-400 dark:stroke-[#0d0f14]" stroke-width="2.5"></circle>
+        </svg>
+        <ul id="toc-list" class="relative">
+          {toc.map((t) => (
+            <li><a href={`#${t.id}`} title={t.label} data-toc={t.id} data-l={t.l} class={`toc-a flex h-[26px] items-center truncate text-[13px] text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-200 ${t.l === 2 ? 'pl-[38px]' : 'pl-[26px]'}`}>{t.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+
     <nav class="no-print fixed right-2 top-1/2 z-30 hidden -translate-y-1/2 sm:flex flex-col items-center gap-1.5 rounded-full bg-[#1e2a5a] p-1.5 shadow-xl ring-1 ring-white/20 sm:right-5" aria-label="Tools">
       <a class={rb} data-lang href={cv.ui.langHref} hreflang={cv.lang === 'vi' ? 'en' : 'vi'} title={cv.ui.switchLang} aria-label={cv.ui.switchLang}>{cv.lang === 'vi' ? 'EN' : 'VI'}</a>
       <button data-theme class={rb} type="button" title="Theme" aria-label="Toggle theme">◐</button>
@@ -125,7 +165,7 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
       <h2 id="exp" class={`reveal ${h2}`}>{cv.ui.experience}</h2>
       <div class="ml-1.5 space-y-6 border-l-2 border-zinc-200 pl-6 dark:border-zinc-800 print:pl-5">
         {experience.map((e, i) => (
-          <article class="reveal relative" style={`--d:${i * 70}ms`}>
+          <article id={`exp-${i}`} class="reveal relative" style={`--d:${i * 70}ms`}>
             <span class={`${dot} -left-[31px] print:-left-[23px] ${isNow(e.period) ? 'tl-now' : ''}`} aria-hidden="true"></span>
             <div class="flex flex-wrap items-baseline justify-between gap-x-4">
               <h3 class="font-semibold">{e.role}</h3>
@@ -156,20 +196,40 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
 
     <section class="mb-12" aria-labelledby="proj">
       <h2 id="proj" class={`reveal ${h2}`}>{cv.ui.projects}</h2>
-      <div class="ml-1.5 border-l-2 border-zinc-200 pl-6 dark:border-zinc-800 print:pl-5">
-        {projects.map((p) => (
-          <article class="card reveal relative -ml-4 rounded-xl px-4 py-5 print:ml-0 print:px-0 print:py-3">
-            <span class={`${dot} top-[27px] -left-[15px] print:top-[19px] print:-left-[23px] ${isNow(p.period) ? 'tl-now' : ''}`} aria-hidden="true"></span>
-            <div class="flex flex-wrap items-baseline justify-between gap-x-4">
-              <h3 class="font-semibold">{p.name}</h3>
-              <span class="text-sm font-medium text-accent dark:text-blue-400">{p.period}</span>
+      <ul class="reveal no-print mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400" aria-label="Branches">
+        {laneKeys.map((k) => <li class="flex items-center gap-1.5"><i class="inline-block h-2.5 w-2.5 rounded-full" style={`background:${laneDef[k].color}`}></i>{cv.ui.lanes[k]}</li>)}
+      </ul>
+      <div>
+        {projects.map((p, i) => (
+          <div class="relative pl-[62px] print:pl-0">
+            <div class="no-print pointer-events-none absolute left-0 top-0 h-full" style={`width:${GW}px`} aria-hidden="true">
+              {laneKeys.map((k) => {
+                const d = laneDef[k]; const f = first[k], l = last[k];
+                if (f === undefined || l === undefined || i < f || i > l) return null;
+                const top = i === f ? DY : 0;
+                const bottom = i === l ? (d.merge ? `${DB}px` : `calc(100% - ${DY}px)`) : '0px';
+                return (
+                  <>
+                    <i class="absolute w-[2px] rounded-full" style={`left:${d.x - 1}px;top:${top}px;bottom:${bottom};background:${d.color}`}></i>
+                    {i === f && d.parent && <svg class="absolute left-0 top-0" width={GW} height={DY} fill="none" stroke={d.color} stroke-width="2" stroke-linecap="round"><path d={curveDown(laneDef[d.parent].x, d.x, DY)} /></svg>}
+                    {i === l && d.merge && d.parent && <svg class="absolute bottom-0 left-0" width={GW} height={DB} fill="none" stroke={d.color} stroke-width="2" stroke-linecap="round"><path d={curveDown(d.x, laneDef[d.parent].x, DB)} /></svg>}
+                  </>
+                );
+              })}
+              <i class={`${isNow(p.period) ? 'tl-now' : ''} absolute h-3.5 w-3.5 rounded-full ring-4 ring-[#f3f3f1] dark:ring-[#0d0f14]`} style={`left:${laneDef[p.lane].x - 7}px;top:${DY - 7}px;background:${laneDef[p.lane].color}`}></i>
             </div>
-            <p class="text-sm italic text-zinc-500">{p.org}</p>
-            {p.tech && <p class="mt-1 text-sm text-teal-700 dark:text-teal-400">{p.tech}</p>}
-            <ul class="mt-2 list-disc space-y-1 pl-5 text-zinc-600 dark:text-zinc-400">
-              {p.points.map((x) => <li>{x}</li>)}
-            </ul>
-          </article>
+            <article id={`proj-${i}`} class="card reveal relative rounded-xl py-5 pr-4 print:px-0 print:py-3">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3 class="font-semibold">{p.name}</h3>
+                <span class="text-sm font-medium text-accent dark:text-blue-400">{p.period}</span>
+              </div>
+              <p class="text-sm italic text-zinc-500">{p.org}</p>
+              {p.tech && <p class="mt-1 text-sm text-teal-700 dark:text-teal-400">{p.tech}</p>}
+              <ul class="mt-2 list-disc space-y-1 pl-5 text-zinc-600 dark:text-zinc-400">
+                {p.points.map((x) => <li>{x}</li>)}
+              </ul>
+            </article>
+          </div>
         ))}
       </div>
     </section>
@@ -181,7 +241,7 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
       </ul>
       <p class="reveal mt-5 glass rounded-xl border-l-4 !border-l-accent p-4 text-sm italic text-zinc-600 dark:text-zinc-400">{cv.note}</p>
     </section>
-    <footer class="no-print reveal relative overflow-hidden glass rounded-3xl p-6 text-[#1e2a5a] dark:text-white sm:p-8">
+    <footer id="contact" class="no-print reveal relative overflow-hidden glass rounded-3xl p-6 text-[#1e2a5a] dark:text-white sm:p-8">
       <div class="relative">
         <h2 class="text-2xl font-extrabold sm:text-3xl">{cv.ui.contact}</h2>
         <p class="mt-1 text-zinc-600 dark:text-white/70">{cv.contact.address}</p>
@@ -206,7 +266,7 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
   <script>
     const root = document.documentElement;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const cv: { finishers: (() => void)[]; revealAll: () => void } = { finishers: [], revealAll: () => {} };
+    const cv: { finishers: (() => void)[]; revealAll: () => void; tocOff?: () => void } = { finishers: [], revealAll: () => {} };
     // global listeners are bound once; page content is re-initialised on every (client-side) page load
     document.addEventListener('click', (e) => {
       const edge = document.getElementById('edge');
@@ -297,6 +357,70 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
         });
       }
       cv.finishers = finishers; cv.revealAll = revealAll;
+
+      // table of contents progress: bent line through the headings, filled up to the scroll position
+      cv.tocOff?.(); cv.tocOff = undefined;
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('#toc [data-toc]')];
+      const track = document.getElementById('toc-track') as SVGPathElement | null;
+      const fill = document.getElementById('toc-fill') as SVGPathElement | null;
+      const dotEl = document.getElementById('toc-dot') as unknown as SVGCircleElement | null;
+      const svg = document.getElementById('toc-svg');
+      const list = document.getElementById('toc-list');
+      const pct = document.getElementById('toc-pct');
+      if (links.length && track && fill && dotEl && svg && list && pct) {
+        const targets = links.map((a) => document.getElementById(a.dataset.toc!)!);
+        let lens: number[] = [], total = 0, tops: number[] = [], active = -1;
+        const xOf = (a: HTMLElement) => (a.dataset.l === '2' ? 15 : 3);
+        const layout = () => {
+          const pts = links.map((a) => ({ x: xOf(a), y: a.offsetTop + a.offsetHeight / 2 }));
+          let d = `M${pts[0].x} ${pts[0].y}`;
+          for (let i = 1; i < pts.length; i++) {
+            const a = pts[i - 1], b = pts[i];
+            d += a.x === b.x ? `L${b.x} ${b.y}` : `L${a.x} ${a.y + 4}C${a.x} ${a.y + (b.y - a.y) * .6} ${b.x} ${a.y + (b.y - a.y) * .4} ${b.x} ${b.y - 4}L${b.x} ${b.y}`;
+          }
+          track.setAttribute('d', d); fill.setAttribute('d', d);
+          svg.setAttribute('height', String(list.offsetHeight));
+          total = track.getTotalLength();
+          // path length at each heading: y grows monotonically along the path, so bisect on y
+          lens = pts.map((p) => {
+            let lo = 0, hi = total;
+            for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (track.getPointAtLength(m).y < p.y) lo = m; else hi = m; }
+            return hi;
+          });
+          tops = targets.map((t) => t.getBoundingClientRect().top + scrollY);
+          update();
+        };
+        const update = () => {
+          const max = document.documentElement.scrollHeight - innerHeight;
+          const s = scrollY + innerHeight * .3;
+          let i = -1;
+          for (let k = 0; k < tops.length; k++) if (tops[k] <= s) i = k;
+          let P = 0;
+          if (scrollY >= max - 2) { i = tops.length - 1; P = total; }
+          else if (i >= 0 && i < tops.length - 1) P = lens[i] + Math.min(1, (s - tops[i]) / (tops[i + 1] - tops[i])) * (lens[i + 1] - lens[i]);
+          else if (i === tops.length - 1) P = lens[i];
+          fill.style.strokeDasharray = `${P} ${total + 1}`;
+          const pt = track.getPointAtLength(P);
+          dotEl.setAttribute('cx', String(pt.x)); dotEl.setAttribute('cy', String(pt.y));
+          pct.textContent = `${Math.round((P / total) * 100)}%`;
+          if (i !== active) {
+            active = i;
+            links.forEach((a, k) => {
+              a.classList.toggle('toc-on', k === i);
+              a.classList.toggle('toc-done', k < i);
+            });
+          }
+        };
+        let raf = 0;
+        const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); };
+        const ro = new ResizeObserver(layout);
+        ro.observe(document.querySelector('main')!);
+        addEventListener('scroll', onScroll, { passive: true });
+        addEventListener('resize', layout);
+        document.fonts?.ready.then(layout);
+        layout();
+        cv.tocOff = () => { removeEventListener('scroll', onScroll); removeEventListener('resize', layout); ro.disconnect(); };
+      }
     };
     document.addEventListener('astro:page-load', init);
   </script>
