@@ -3,7 +3,7 @@ import type { CvData } from './types';
 export const cv: CvData = {
   lang: 'en',
   name: 'Ninh Phuoc',
-  title: 'Full-stack & Mobile Developer · R&D · RPA Automation',
+  title: 'Full-stack · R&D & Automation',
   summary:
     'Over 4 years building business management software, from telecom ERP, GIS maps and field apps to an AI-powered real-estate valuation platform. Beyond product development, I research new technology and bring it into real features (R&D). Used to owning the whole product lifecycle: requirements analysis, database design, web/mobile development, deployment and operations.',
   contact: { email: 'ninhphuoc203@gmail.com', phone: '0326 132 124', address: 'District 12, Ho Chi Minh City' },
@@ -18,11 +18,11 @@ export const cv: CvData = {
   ui: {
     experience: 'Work experience', skills: 'Skills', projects: 'Featured projects', contact: 'Contact', others: 'Other projects',
     downloadCv: 'Download CV (PDF)', print: 'Print', switchLang: 'Tiếng Việt', langHref: '/',
-    chip: 'Full-stack Developer', contactCta: 'Contact me',
+    chip: 'Full-stack · R&D', contactCta: 'Contact me',
     stats: [{ value: '4+', label: 'Years of experience' }, { value: '9', label: 'Featured projects' }, { value: '2', label: 'Stores: Google Play & App Store' }],
     tiles: { featured: 'Featured projects', featuredSub: 'Telecom ERP, GIS, AI, RPA.', exp: 'Experience', skills: 'Skills', others: 'Other projects' },
     lanes: { erp: 'ERP & Full-stack', low: 'Low-code & Chatbot', rpa: 'RPA' },
-    metaDescription: 'Online CV of Ninh Phuoc — Full-stack & Mobile Developer, R&D, RPA automation: experience, skills and projects.',
+    metaDescription: 'Online CV of Ninh Phuoc — Full-stack · R&D & Automation: experience, skills and projects.',
   },
   experience: [
     { role: 'Full-stack Developer & R&D', company: 'NZ Trading and Services Co., Ltd', period: '07/2025 – Present', points: [

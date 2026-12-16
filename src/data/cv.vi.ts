@@ -3,7 +3,7 @@ import type { CvData } from './types';
 export const cv: CvData = {
   lang: 'vi',
   name: 'Ninh Phước',
-  title: 'Full-stack & Mobile Developer · R&D · Tự động hóa RPA',
+  title: 'Full-stack · R&D & Tự động hóa',
   summary:
     'Hơn 4 năm xây dựng phần mềm quản trị cho doanh nghiệp, từ ERP viễn thông, bản đồ GIS, ứng dụng hiện trường đến nền tảng định giá bất động sản bằng AI. Ngoài phát triển sản phẩm, tôi còn nghiên cứu và đưa công nghệ mới vào tính năng thực tế (R&D). Quen làm trọn vòng đời sản phẩm: khảo sát nghiệp vụ, thiết kế CSDL, lập trình web/mobile, triển khai và vận hành.',
   contact: { email: 'ninhphuoc203@gmail.com', phone: '0326 132 124', address: 'Quận 12, TP. Hồ Chí Minh' },
@@ -18,11 +18,11 @@ export const cv: CvData = {
   ui: {
     experience: 'Kinh nghiệm làm việc', skills: 'Kỹ năng chuyên môn', projects: 'Dự án tiêu biểu', contact: 'Liên hệ', others: 'Một số dự án khác',
     downloadCv: 'Tải CV (PDF)', print: 'In', switchLang: 'English', langHref: '/en/',
-    chip: 'Full-stack Developer', contactCta: 'Liên hệ',
+    chip: 'Full-stack · R&D', contactCta: 'Liên hệ',
     stats: [{ value: '4+', label: 'Năm kinh nghiệm' }, { value: '9', label: 'Dự án tiêu biểu' }, { value: '2', label: 'Nền tảng: Google Play & App Store' }],
     tiles: { featured: 'Dự án nổi bật', featuredSub: 'ERP viễn thông, GIS, AI, RPA.', exp: 'Kinh nghiệm', skills: 'Kỹ năng', others: 'Dự án khác' },
     lanes: { erp: 'ERP & Full-stack', low: 'Low-code & Chatbot', rpa: 'RPA' },
-    metaDescription: 'CV trực tuyến của Ninh Phước — Full-stack & Mobile Developer, R&D, tự động hóa RPA: kinh nghiệm, kỹ năng và dự án.',
+    metaDescription: 'CV trực tuyến của Ninh Phước — Full-stack · R&D & Tự động hóa: kinh nghiệm, kỹ năng và dự án.',
   },
   experience: [
     { role: 'Full-stack Developer & R&D', company: 'Công ty TNHH Thương mại và Dịch vụ NZ', period: '07/2025 – Nay', points: [
