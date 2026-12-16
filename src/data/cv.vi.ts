@@ -22,7 +22,7 @@ export const cv: CvData = {
     { role: 'Full-stack Developer & R&D', company: 'Công ty TNHH Thương mại và Dịch vụ NZ', period: '07/2025 – Nay', points: [
       'Thiết kế và phát triển trọn bộ hệ thống NZ ERP và NZ OPS (API, web quản trị, app hiện trường) cho 50 – 300 nhân sự. Các app mobile đã phát hành trên Google Play và App Store.',
       'Nghiên cứu, phát triển tính năng mới (R&D): thử nghiệm công nghệ, đánh giá và đưa vào sản phẩm.',
-      'Đồng thời thực hiện nền tảng DatNgop.com cho Thẩm định giá AV Việt Nam.' ] },
+    ] },
     { role: 'R&D Tech Lead | Full-stack Developer', company: 'Công ty Cổ phần Tập đoàn WOWS', period: '12/2023 – 06/2025', points: [
       'Dẫn dắt đội R&D nghiên cứu công nghệ mới, thiết kế kiến trúc và lập trình hệ thống cho tập đoàn và đối tác B2B.',
       'Xây dựng hệ thống nhân sự, tài chính, trung tâm anh ngữ, giao việc liên phòng ban và báo cáo.' ] },
@@ -52,10 +52,6 @@ export const cv: CvData = {
       'App kỹ sư hiện trường: báo cáo kéo cáp kèm ảnh và GPS; chấm công bằng ảnh khuôn mặt + định vị; Offline Queue tự đồng bộ (Cloudinary, MinIO) khi có mạng lại.',
       'Chấm công, nghỉ phép, quản lý kho, AuditLog toàn bộ API.',
       'App mobile đã phát hành trên Google Play và App Store.' ] },
-    { name: 'DatNgop.com · Định giá và tìm bất động sản ngộp bằng AI', org: 'Thực hiện cho Công ty TNHH Dịch vụ Thẩm định giá AV Việt Nam · hơn 1.000 người dùng và khách hàng', period: '2026 – Nay',
-      tech: '3.079+ hồ sơ định giá · 14 nghìn+ tuyến đường giá đất Nhà nước · 55 nghìn+ vị trí giá đất · 63 tỉnh cũ và 34 tỉnh mới', points: [
-      'Định giá tài sản tự động bằng AI; tra cứu bảng giá đất Nhà nước; bản đồ đơn giá/m²; tìm nhà đất ngộp theo vị trí thực.',
-      'Xây MCP server cho Claude: tra giá Nhà nước, kiểm tra tài sản so sánh, nhập tin vào hàng chờ duyệt. Khóa API giới hạn quyền, có hạn dùng, ghi nhật ký mọi lần gọi.' ] },
     { name: 'Hệ thống quản trị tập đoàn WOWS', org: 'Công ty Cổ phần Tập đoàn WOWS · R&D Tech Lead', period: '12/2023 – 06/2025', points: [
       'Quản lý Hành chính Nhân sự: tuyển dụng, hợp đồng lao động điện tử, theo dõi phép năm, cấu hình BHXH, tự tính thuế TNCN.',
       'Quản trị Tài chính & Doanh thu (đối tác Sóng Thần): ghi nhận doanh thu, kiểm soát chi phí, báo cáo tài chính.',
@@ -83,7 +79,7 @@ export const cv: CvData = {
       'Số hóa chuỗi hợp đồng thi công, tiến độ sản xuất đồ gỗ, thu chi từng hạng mục.',
       'Bộ lọc phát hiện sai lệch đơn giá trong dự toán Excel trước khi báo giá khách hàng.',
       'Tự xuất hợp đồng, gửi báo cáo định kỳ qua Telegram; BI phân tích biên lợi nhuận.' ] },
-    { name: 'Enterprise ERP & CRM/HRM System (demo)', org: 'Dự án cá nhân · crm.toolapp.name.vn', period: '01/2025 – Nay',
+    { name: 'Enterprise ERP & CRM/HRM System (demo)', org: 'Dự án cá nhân · pntechdev.cv', period: '01/2025 – Nay',
       tech: 'Next.js 16 · TypeScript · MongoDB · TanStack Query/Table · JWT · PWA · Cloudinary · Recharts', points: [
       'Hệ thống nội bộ gồm CRM, HRM (chấm công GPS), kho, tài chính; sơ đồ tổ chức động bằng React Flow + Dagre.',
       'Phân quyền ma trận (RBAC) từ giao diện đến API Middleware; bảng dữ liệu lớn có lọc, phân trang, xuất/nhập Excel.' ] },

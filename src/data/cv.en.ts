@@ -22,7 +22,7 @@ export const cv: CvData = {
     { role: 'Full-stack Developer & R&D', company: 'NZ Trading and Services Co., Ltd', period: '07/2025 – Present', points: [
       'Designed and built the full NZ ERP and NZ OPS systems (API, admin web, field app) for 50–300 staff. Mobile apps are published on Google Play and the App Store.',
       'Research and development (R&D): trying new technology, evaluating it and bringing it into the product.',
-      'Also building the DatNgop.com platform for AV Vietnam Valuation.' ] },
+    ] },
     { role: 'R&D Tech Lead | Full-stack Developer', company: 'WOWS Group JSC', period: '12/2023 – 06/2025', points: [
       'Led the R&D team researching new technology, designing architecture and building systems for the group and B2B partners.',
       'Built HR, finance, English-center, cross-department task and reporting systems.' ] },
@@ -52,10 +52,6 @@ export const cv: CvData = {
       'Field engineer app: cable-pulling reports with photos and GPS; face-photo + location attendance; Offline Queue that syncs (Cloudinary, MinIO) when back online.',
       'Attendance, leave, warehouse, and AuditLog across the whole API.',
       'Mobile apps published on Google Play and the App Store.' ] },
-    { name: 'DatNgop.com · AI valuation and distressed real-estate search', org: 'Built for AV Vietnam Valuation Services Co., Ltd · 1,000+ users and customers', period: '2026 – Present',
-      tech: '3,079+ valuation records · 14k+ state land-price streets · 55k+ land-price locations · 63 old and 34 new provinces', points: [
-      'Automatic AI asset valuation; state land-price lookup; price-per-m² map; distressed property search by real location.',
-      'Built an MCP server for Claude: state price lookup, comparable-asset checks, listing intake into a review queue. Scoped, expiring API keys; every call is logged.' ] },
     { name: 'WOWS Group management system', org: 'WOWS Group JSC · R&D Tech Lead', period: '12/2023 – 06/2025', points: [
       'HR administration: recruitment, e-contracts, annual leave, social insurance setup, automatic personal income tax.',
       'Finance & revenue (partner Song Than): revenue recognition, cost control, financial reports.',
@@ -83,7 +79,7 @@ export const cv: CvData = {
       'Digitized construction contracts, wood-furniture production progress and per-item income/expense.',
       'Filter that detects unit-price deviations in Excel estimates before quoting customers.',
       'Auto-exports contracts, sends periodic reports via Telegram; BI for profit-margin analysis.' ] },
-    { name: 'Enterprise ERP & CRM/HRM System (demo)', org: 'Personal project · crm.toolapp.name.vn', period: '01/2025 – Present',
+    { name: 'Enterprise ERP & CRM/HRM System (demo)', org: 'Personal project · pntechdev.cv', period: '01/2025 – Present',
       tech: 'Next.js 16 · TypeScript · MongoDB · TanStack Query/Table · JWT · PWA · Cloudinary · Recharts', points: [
       'Internal system with CRM, HRM (GPS attendance), warehouse, finance; dynamic org chart using React Flow + Dagre.',
       'Matrix RBAC from UI to API middleware; large data tables with filtering, pagination, Excel import/export.' ] },
