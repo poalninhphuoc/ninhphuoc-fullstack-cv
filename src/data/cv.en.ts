@@ -13,8 +13,6 @@ export const cv: CvData = {
   socials: [
     { network: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/phuocninh203' },
     { network: 'x', label: 'X · PhuocNinh203', href: 'https://x.com/PhuocNinh203' },
-    { network: 'github', label: 'GitHub · PoalNinh', href: 'https://github.com/PoalNinh' },
-    { network: 'github', label: 'GitHub · ninhpoal', href: 'https://github.com/ninhpoal' },
     { network: 'github', label: 'GitHub · poalninhphuoc', href: 'https://github.com/poalninhphuoc' },
   ],
   ui: {
