@@ -11,25 +11,23 @@ const start = (period: string) => { const [m, y] = period.split(' ')[0].split('/
 const experience = [...cv.experience].sort((a, b) => start(b.period) - start(a.period));
 const projects = [...cv.projects].sort((a, b) => start(b.period) - start(a.period));
 const isNow = (period: string) => /Nay|Present/.test(period);
-const dot = 'tl-dot absolute top-[7px] h-3 w-3 rounded-full bg-accent ring-4 ring-white dark:bg-blue-400 dark:ring-zinc-950';
+const dot = 'tl-dot absolute top-[7px] h-3 w-3 rounded-full bg-accent ring-4 ring-[#f3f3f1] dark:bg-blue-400 dark:ring-[#0d0f14]';
 const h2 = 'text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-4';
-const btn = 'lift rounded-md border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors';
+const btn = 'lift glass rounded-full px-3.5 py-1.5 text-sm transition-colors';
 ---
 <Base cv={cv}>
   <div class="relative isolate overflow-x-clip">
-  <BgArt id="bgp" class="absolute inset-x-0 top-0 -z-10 hidden h-[640px] w-full [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] sm:block" />
   <main id="top" class="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-20">
     <nav class="no-print mb-6 flex flex-wrap items-center justify-end gap-2 sm:mb-10" aria-label="Tools">
       <a class={btn} href={cv.ui.langHref} hreflang={cv.lang === 'vi' ? 'en' : 'vi'}>{cv.ui.switchLang}</a>
       <button id="theme" class={btn} type="button" aria-label="Toggle theme">◐</button>
       <button id="print" class={btn} type="button">{cv.ui.print}</button>
-      <a class={`${btn} hidden sm:inline-block bg-accent !border-accent text-white hover:!bg-blue-700`} href={cv.pdf} download>{cv.ui.downloadCv}</a>
+      <a class={`${btn} hidden sm:inline-block !bg-accent !border-accent text-white hover:!bg-blue-700`} href={cv.pdf} download>{cv.ui.downloadCv}</a>
     </nav>
 
     <!-- Mobile hero (link-in-bio style) -->
     <div class="sm:hidden">
-      <section class="rise relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-amber-50 via-rose-50 to-teal-100 p-5 pb-6 dark:from-zinc-900 dark:via-zinc-900 dark:to-teal-950">
-        <BgArt id="bgm" class="absolute inset-0 -z-10 h-full w-full" />
+      <section class="rise relative isolate overflow-hidden glass rounded-3xl p-5 pb-6">
         <div class="relative flex h-40 items-center justify-center">
           <OrbitArt class="absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 text-[#1e2a5a]/70 dark:text-teal-300/70" />
           <div class="flex h-32 w-32 items-center justify-center rounded-full bg-white/70 text-4xl font-bold text-[#1e2a5a] ring-8 ring-white/60 dark:bg-zinc-800 dark:text-white dark:ring-zinc-700/60">NP</div>
@@ -56,7 +54,7 @@ const btn = 'lift rounded-md border border-zinc-300 dark:border-zinc-700 px-3 py
 
       <div class="mt-3 grid grid-cols-3 gap-2">
         {cv.ui.stats.map((st, i) => (
-          <div style={`--d:${i * 80}ms`} class="reveal rounded-2xl border border-zinc-200 bg-white/70 p-3 dark:border-zinc-800 dark:bg-zinc-900">
+          <div style={`--d:${i * 80}ms`} class="reveal glass rounded-2xl p-3">
             <div class="text-xl font-extrabold text-[#1e2a5a] dark:text-white">{st.value}</div>
             <div class="mt-0.5 text-[11px] leading-tight text-zinc-500">{st.label}</div>
           </div>
@@ -68,9 +66,9 @@ const btn = 'lift rounded-md border border-zinc-300 dark:border-zinc-700 px-3 py
           <span class="text-2xl font-extrabold leading-tight">{cv.ui.tiles.featured}</span>
           <span class="mt-1 text-sm text-white/80">{cv.ui.tiles.featuredSub}</span>
         </a>
-        <a href="#exp" class="lift reveal rounded-2xl border border-zinc-200 bg-white/70 p-3 text-sm font-semibold dark:border-zinc-800 dark:bg-zinc-900">{cv.ui.tiles.exp}</a>
-        <a href="#skills" style="--d:70ms" class="lift reveal rounded-2xl border border-zinc-200 bg-white/70 p-3 text-sm font-semibold dark:border-zinc-800 dark:bg-zinc-900">{cv.ui.tiles.skills}</a>
-        <a href="#others" style="--d:140ms" class="lift reveal rounded-2xl border border-zinc-200 bg-white/70 p-3 text-sm font-semibold dark:border-zinc-800 dark:bg-zinc-900">{cv.ui.tiles.others}</a>
+        <a href="#exp" class="lift reveal glass rounded-2xl p-3 text-sm font-semibold">{cv.ui.tiles.exp}</a>
+        <a href="#skills" style="--d:70ms" class="lift reveal glass rounded-2xl p-3 text-sm font-semibold">{cv.ui.tiles.skills}</a>
+        <a href="#others" style="--d:140ms" class="lift reveal glass rounded-2xl p-3 text-sm font-semibold">{cv.ui.tiles.others}</a>
       </div>
       <div class="mb-12"></div>
     </div>
@@ -125,7 +123,7 @@ const btn = 'lift rounded-md border border-zinc-300 dark:border-zinc-700 px-3 py
           <div style={`--d:${i * 60}ms`} class="reveal flex flex-col gap-1 sm:flex-row sm:gap-4">
             <dt class="font-medium sm:w-48 sm:shrink-0">{s.group}</dt>
             <dd class="flex flex-wrap gap-2">
-              {s.items.map((i) => <span class="chip rounded bg-zinc-100 px-2 py-0.5 text-sm dark:bg-zinc-800">{i}</span>)}
+              {s.items.map((i) => <span class="chip glass rounded-full px-2.5 py-0.5 text-sm">{i}</span>)}
             </dd>
           </div>
         ))}
@@ -157,7 +155,7 @@ const btn = 'lift rounded-md border border-zinc-300 dark:border-zinc-700 px-3 py
       <ul class="reveal list-disc space-y-1 pl-5 text-zinc-600 dark:text-zinc-400">
         {cv.otherProjects.map((o) => <li>{o}</li>)}
       </ul>
-      <p class="reveal mt-5 rounded-md border-l-4 border-accent bg-zinc-50 p-4 text-sm italic text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400">{cv.note}</p>
+      <p class="reveal mt-5 glass rounded-xl border-l-4 !border-l-accent p-4 text-sm italic text-zinc-600 dark:text-zinc-400">{cv.note}</p>
     </section>
     <footer class="no-print reveal relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1e2a5a] to-teal-700 p-6 text-white sm:p-8">
       <BgArt id="bgf" class="absolute inset-0 h-full w-full opacity-40" />
