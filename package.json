@@ -16,6 +16,7 @@
     "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^5.18.2",
+    "simple-icons": "^16.41.0",
     "tailwindcss": "^4.3.5"
   }
 }

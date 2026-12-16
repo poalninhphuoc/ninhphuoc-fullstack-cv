@@ -3,6 +3,7 @@ import type { CvData } from '../data/types';
 import Base from '../layouts/Base.astro';
 import OrbitArt from './OrbitArt.astro';
 import SocialIcon from './SocialIcon.astro';
+import * as si from 'simple-icons';
 interface Props { cv: CvData }
 const { cv } = Astro.props;
 // newest first by start date ("MM/YYYY – ...")
@@ -31,6 +32,20 @@ const first: Partial<Record<Lane, number>> = {}, last: Partial<Record<Lane, numb
 projects.forEach((p, i) => { first[p.lane] ??= i; last[p.lane] = i; });
 const DY = 33, DB = 30, GW = 62;
 const curveDown = (x1: number, x2: number, h: number) => `M${x1} 0C${x1} ${h / 2} ${x2} ${h / 2} ${x2} ${h}`;
+// brand logos for skill chips (simple-icons, inlined at build time); chips without a match stay text-only
+const logoOf: Record<string, string> = {
+  'Next.js': 'siNextdotjs', 'React 19': 'siReact', TypeScript: 'siTypescript', NestJS: 'siNestjs', Prisma: 'siPrisma',
+  PostgreSQL: 'siPostgresql', MongoDB: 'siMongodb', 'Tailwind · Shadcn UI': 'siTailwindcss', 'React Native · Expo': 'siExpo',
+  'MapLibre GL': 'siMaplibre', 'MCP Server': 'siModelcontextprotocol', 'Claude API': 'siClaude', UiPath: 'siUipath',
+  'Google Apps Script': 'siGoogleappsscript', 'Telegram / Zalo Bot': 'siTelegram', 'Looker Studio': 'siLooker', 'Google Workspace': 'siGoogle',
+};
+const logo = (name: string) => {
+  const ic = (si as any)[logoOf[name]];
+  if (!ic) return null;
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(ic.hex.slice(i, i + 2), 16));
+  // very dark brand colours vanish on the dark theme: use the text colour instead
+  return { path: ic.path as string, color: (0.299 * r + 0.587 * g + 0.114 * b) / 255 < 0.28 ? 'currentColor' : `#${ic.hex}` };
+};
 const dot = 'tl-dot absolute top-[7px] h-3 w-3 rounded-full bg-accent ring-4 ring-[#f3f3f1] dark:bg-blue-400 dark:ring-[#0d0f14]';
 const h2 = 'text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-4';
 const dockSocial = cv.socials.filter((x) => x.network === 'github').slice(0, 1).concat(cv.socials.filter((x) => x.network === 'facebook').slice(0, 1));
@@ -187,7 +202,10 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
           <div style={`--d:${i * 60}ms`} class="reveal flex flex-col gap-1 sm:flex-row sm:gap-4">
             <dt class="font-medium sm:w-48 sm:shrink-0">{s.group}</dt>
             <dd class="flex flex-wrap gap-2">
-              {s.items.map((i) => <span class="chip glass rounded-full px-2.5 py-0.5 text-sm">{i}</span>)}
+              {s.items.map((i) => { const lg = logo(i); return (
+                <span class="chip glass inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-sm">
+                  {lg && <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill={lg.color} aria-hidden="true"><path d={lg.path} /></svg>}{i}
+                </span>); })}
             </dd>
           </div>
         ))}
@@ -369,7 +387,7 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
       const pct = document.getElementById('toc-pct');
       if (links.length && track && fill && dotEl && svg && list && pct) {
         const targets = links.map((a) => document.getElementById(a.dataset.toc!)!);
-        let lens: number[] = [], total = 0, tops: number[] = [], active = -1;
+        let lens: number[] = [], total = 0, tops: number[] = [], active = -1, lastP = -1, samp: { x: number; y: number }[] = [];
         const xOf = (a: HTMLElement) => (a.dataset.l === '2' ? 15 : 3);
         const layout = () => {
           const pts = links.map((a) => ({ x: xOf(a), y: a.offsetTop + a.offsetHeight / 2 }));
@@ -387,8 +405,10 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
             for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (track.getPointAtLength(m).y < p.y) lo = m; else hi = m; }
             return hi;
           });
+          // sample the path once so scrolling only does array lookups (no geometry calls per frame)
+          samp = []; for (let L = 0; L <= total; L += 2) { const q = track.getPointAtLength(L); samp.push({ x: q.x, y: q.y }); }
           tops = targets.map((t) => t.getBoundingClientRect().top + scrollY);
-          update();
+          lastP = -1; update();
         };
         const update = () => {
           const max = document.documentElement.scrollHeight - innerHeight;
@@ -399,10 +419,13 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
           if (scrollY >= max - 2) { i = tops.length - 1; P = total; }
           else if (i >= 0 && i < tops.length - 1) P = lens[i] + Math.min(1, (s - tops[i]) / (tops[i + 1] - tops[i])) * (lens[i + 1] - lens[i]);
           else if (i === tops.length - 1) P = lens[i];
-          fill.style.strokeDasharray = `${P} ${total + 1}`;
-          const pt = track.getPointAtLength(P);
-          dotEl.setAttribute('cx', String(pt.x)); dotEl.setAttribute('cy', String(pt.y));
-          pct.textContent = `${Math.round((P / total) * 100)}%`;
+          if (Math.abs(P - lastP) >= .5) {
+            lastP = P;
+            fill.style.strokeDasharray = `${P} ${total + 1}`;
+            const pt = samp[Math.min(samp.length - 1, Math.round(P / 2))];
+            dotEl.setAttribute('cx', String(pt.x)); dotEl.setAttribute('cy', String(pt.y));
+            pct.textContent = `${Math.round((P / total) * 100)}%`;
+          }
           if (i !== active) {
             active = i;
             links.forEach((a, k) => {
@@ -413,13 +436,14 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
         };
         let raf = 0;
         const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); };
-        const ro = new ResizeObserver(layout);
+        let lt = 0; const relayout = () => { cancelAnimationFrame(lt); lt = requestAnimationFrame(layout); };
+        const ro = new ResizeObserver(relayout);
         ro.observe(document.querySelector('main')!);
         addEventListener('scroll', onScroll, { passive: true });
-        addEventListener('resize', layout);
-        document.fonts?.ready.then(layout);
+        addEventListener('resize', relayout);
+        document.fonts?.ready.then(relayout);
         layout();
-        cv.tocOff = () => { removeEventListener('scroll', onScroll); removeEventListener('resize', layout); ro.disconnect(); };
+        cv.tocOff = () => { removeEventListener('scroll', onScroll); removeEventListener('resize', relayout); cancelAnimationFrame(lt); ro.disconnect(); };
       }
     };
     document.addEventListener('astro:page-load', init);
