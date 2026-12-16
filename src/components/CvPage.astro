@@ -6,6 +6,12 @@ import OrbitArt from './OrbitArt.astro';
 import SocialIcon from './SocialIcon.astro';
 interface Props { cv: CvData }
 const { cv } = Astro.props;
+// newest first by start date ("MM/YYYY – ...")
+const start = (period: string) => { const [m, y] = period.split(' ')[0].split('/'); return Number(y) * 12 + Number(m); };
+const experience = [...cv.experience].sort((a, b) => start(b.period) - start(a.period));
+const projects = [...cv.projects].sort((a, b) => start(b.period) - start(a.period));
+const isNow = (period: string) => /Nay|Present/.test(period);
+const dot = 'tl-dot absolute top-[7px] h-3 w-3 rounded-full bg-accent ring-4 ring-white dark:bg-blue-400 dark:ring-zinc-950';
 const h2 = 'text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-4';
 const btn = 'lift rounded-md border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors';
 ---
@@ -95,9 +101,10 @@ const btn = 'lift rounded-md border border-zinc-300 dark:border-zinc-700 px-3 py
 
     <section class="mb-12" aria-labelledby="exp">
       <h2 id="exp" class={`reveal ${h2}`}>{cv.ui.experience}</h2>
-      <div class="space-y-6">
-        {cv.experience.map((e, i) => (
-          <article class="reveal" style={`--d:${i * 70}ms`}>
+      <div class="ml-1.5 space-y-6 border-l-2 border-zinc-200 pl-6 dark:border-zinc-800 print:pl-5">
+        {experience.map((e, i) => (
+          <article class="reveal relative" style={`--d:${i * 70}ms`}>
+            <span class={`${dot} -left-[31px] print:-left-[23px] ${isNow(e.period) ? 'tl-now' : ''}`} aria-hidden="true"></span>
             <div class="flex flex-wrap items-baseline justify-between gap-x-4">
               <h3 class="font-semibold">{e.role}</h3>
               <span class="text-sm font-medium text-accent dark:text-blue-400">{e.period}</span>
@@ -127,9 +134,10 @@ const btn = 'lift rounded-md border border-zinc-300 dark:border-zinc-700 px-3 py
 
     <section class="mb-12" aria-labelledby="proj">
       <h2 id="proj" class={`reveal ${h2}`}>{cv.ui.projects}</h2>
-      <div class="-mx-4 divide-y divide-dashed divide-zinc-200 dark:divide-zinc-800 print:mx-0">
-        {cv.projects.map((p) => (
-          <article class="card reveal rounded-xl px-4 py-5 print:px-0 print:py-3">
+      <div class="ml-1.5 border-l-2 border-zinc-200 pl-6 dark:border-zinc-800 print:pl-5">
+        {projects.map((p) => (
+          <article class="card reveal relative -ml-4 rounded-xl px-4 py-5 print:ml-0 print:px-0 print:py-3">
+            <span class={`${dot} top-[27px] -left-[15px] print:top-[19px] print:-left-[23px] ${isNow(p.period) ? 'tl-now' : ''}`} aria-hidden="true"></span>
             <div class="flex flex-wrap items-baseline justify-between gap-x-4">
               <h3 class="font-semibold">{p.name}</h3>
               <span class="text-sm font-medium text-accent dark:text-blue-400">{p.period}</span>
