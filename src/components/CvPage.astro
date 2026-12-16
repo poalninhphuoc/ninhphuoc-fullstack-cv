@@ -46,6 +46,8 @@ const logo = (name: string) => {
   // very dark brand colours vanish on the dark theme: use the text colour instead
   return { path: ic.path as string, color: (0.299 * r + 0.587 * g + 0.114 * b) / 255 < 0.28 ? 'currentColor' : `#${ic.hex}` };
 };
+const repo = 'https://github.com/poalninhphuoc/ninhphuoc-fullstack-cv';
+const srcLabel = cv.lang === 'vi' ? 'Mã nguồn' : 'Source code';
 const dot = 'tl-dot absolute top-[7px] h-3 w-3 rounded-full bg-accent ring-4 ring-[#f3f3f1] dark:bg-blue-400 dark:ring-[#0d0f14]';
 const h2 = 'text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-4';
 const dockSocial = cv.socials.filter((x) => x.network === 'github').slice(0, 1).concat(cv.socials.filter((x) => x.network === 'facebook').slice(0, 1));
@@ -79,6 +81,7 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
       <a class={rb} data-lang href={cv.ui.langHref} hreflang={cv.lang === 'vi' ? 'en' : 'vi'} title={cv.ui.switchLang} aria-label={cv.ui.switchLang}>{cv.lang === 'vi' ? 'EN' : 'VI'}</a>
       <button data-theme class={rb} type="button" title="Theme" aria-label="Toggle theme">◐</button>
       <button id="print" class={rb} type="button" title={cv.ui.print} aria-label={cv.ui.print}><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg></button>
+      <a class={rb} href={repo} target="_blank" rel="noopener" title={srcLabel} aria-label={srcLabel}><SocialIcon network="github" class="h-[18px] w-[18px]" /></a>
       <a class={`${rb} !bg-white !text-[#1e2a5a]`} href={cv.pdf} download title={cv.ui.downloadCv} aria-label={cv.ui.downloadCv}><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a>
     </nav>
 
@@ -97,9 +100,10 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
 
     <!-- Mobile orbit menu: half-hidden round button; tap and the actions fan out in an arc -->
     <div id="edge" class="no-print fixed top-[42%] z-30 h-11 w-11 -translate-y-1/2 transition-[right] duration-300 sm:hidden" style="right:-22px">
-      <a class={`${ob} orb-i`} style="--x:-40px;--y:-58px;--d:60ms" data-lang href={cv.ui.langHref} hreflang={cv.lang === 'vi' ? 'en' : 'vi'} aria-label={cv.ui.switchLang} title={cv.ui.switchLang}>{cv.lang === 'vi' ? 'EN' : 'VI'}</a>
-      <button data-theme type="button" class={`${ob} orb-i`} style="--x:-70px;--y:0px;--d:30ms" aria-label="Toggle theme" title="Theme">◐</button>
-      <a class={`${ob} orb-i`} style="--x:-40px;--y:58px;--d:0ms" href="#top" aria-label="Top" title="Top"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></a>
+      <a class={`${ob} orb-i`} style="--x:-27px;--y:-64px;--d:90ms" data-lang href={cv.ui.langHref} hreflang={cv.lang === 'vi' ? 'en' : 'vi'} aria-label={cv.ui.switchLang} title={cv.ui.switchLang}>{cv.lang === 'vi' ? 'EN' : 'VI'}</a>
+      <button data-theme type="button" class={`${ob} orb-i`} style="--x:-65px;--y:-26px;--d:60ms" aria-label="Toggle theme" title="Theme">◐</button>
+      <a class={`${ob} orb-i`} style="--x:-65px;--y:26px;--d:30ms" href={repo} target="_blank" rel="noopener" aria-label={srcLabel} title={srcLabel}><SocialIcon network="github" class="h-[18px] w-[18px]" /></a>
+      <a class={`${ob} orb-i`} style="--x:-27px;--y:64px;--d:0ms" href="#top" aria-label="Top" title="Top"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></a>
       <button id="edge-btn" type="button" class="absolute inset-0 flex items-center justify-center rounded-full bg-[#1e2a5a] text-white shadow-xl ring-2 ring-white/60" aria-expanded="false" aria-label="Menu">
         <svg id="edge-ico" class="h-5 w-5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
       </button>
