@@ -8,8 +8,7 @@ export const cv: CvData = {
     'Over 4 years building business management software, from telecom ERP, GIS maps and field apps to an AI-powered real-estate valuation platform. Beyond product development, I research new technology and bring it into real features (R&D). Used to owning the whole product lifecycle: requirements analysis, database design, web/mobile development, deployment and operations.',
   contact: { email: 'ninhphuoc203@gmail.com', phone: '0326 132 124', address: 'District 12, Ho Chi Minh City' },
   products: [
-    { label: 'Live product', host: 'pntechdev.cv' },
-    { label: 'Demo product', host: 'crm.toolapp.name.vn' },
+    { label: 'Demo product', host: 'pntechdev.cv' },
   ],
   ui: {
     experience: 'Work experience', skills: 'Skills', projects: 'Featured projects', contact: 'Contact', others: 'Other projects',

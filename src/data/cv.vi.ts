@@ -8,8 +8,7 @@ export const cv: CvData = {
     'Hơn 4 năm xây dựng phần mềm quản trị cho doanh nghiệp, từ ERP viễn thông, bản đồ GIS, ứng dụng hiện trường đến nền tảng định giá bất động sản bằng AI. Ngoài phát triển sản phẩm, tôi còn nghiên cứu và đưa công nghệ mới vào tính năng thực tế (R&D). Quen làm trọn vòng đời sản phẩm: khảo sát nghiệp vụ, thiết kế CSDL, lập trình web/mobile, triển khai và vận hành.',
   contact: { email: 'ninhphuoc203@gmail.com', phone: '0326 132 124', address: 'Quận 12, TP. Hồ Chí Minh' },
   products: [
-    { label: 'Sản phẩm đang chạy', host: 'pntechdev.cv' },
-    { label: 'Sản phẩm demo', host: 'crm.toolapp.name.vn' },
+    { label: 'Sản phẩm demo', host: 'pntechdev.cv' },
   ],
   ui: {
     experience: 'Kinh nghiệm làm việc', skills: 'Kỹ năng chuyên môn', projects: 'Dự án tiêu biểu', contact: 'Liên hệ', others: 'Một số dự án khác',
