@@ -19,7 +19,7 @@ export const cv: CvData = {
     experience: 'Work experience', skills: 'Skills', projects: 'Featured projects', contact: 'Contact', others: 'Other projects',
     downloadCv: 'Download CV (PDF)', print: 'Print', switchLang: 'Tiếng Việt', langHref: '/',
     chip: 'Full-stack · R&D', contactCta: 'Contact me',
-    stats: [{ value: '4+', label: 'Years of experience' }, { value: '9', label: 'Featured projects' }, { value: '2', label: 'Stores: Google Play & App Store' }],
+    stats: [{ value: '4+', label: 'Years of experience' }, { label: 'Featured projects' }, { value: '2', label: 'Stores: Google Play & App Store' }],
     tiles: { featured: 'Featured projects', featuredSub: 'Telecom ERP, GIS, AI, RPA.', exp: 'Experience', skills: 'Skills', others: 'Other projects' },
     lanes: { erp: 'ERP & Full-stack', low: 'Low-code & Chatbot', rpa: 'RPA' },
     metaDescription: 'Online CV of Ninh Phuoc — Full-stack · R&D & Automation: experience, skills and projects.',
@@ -28,7 +28,7 @@ export const cv: CvData = {
     { role: 'Full-stack Developer & R&D', company: 'NZ Trading and Services Co., Ltd', period: '07/2025 – Present', points: [
       'Designed and built the full NZ ERP and NZ OPS systems (API, admin web, field app) for 50–300 staff. Mobile apps are published on Google Play and the App Store.',
       'Research and development (R&D): trying new technology, evaluating it and bringing it into the product.',
-    ] },
+      'Also building the DatNgop.com platform for AV Vietnam Valuation.' ] },
     { role: 'R&D Tech Lead | Full-stack Developer', company: 'WOWS Group JSC', period: '12/2023 – 06/2025', points: [
       'Led the R&D team researching new technology, designing architecture and building systems for the group and B2B partners.',
       'Built HR, finance, English-center, cross-department task and reporting systems.' ] },
@@ -58,6 +58,10 @@ export const cv: CvData = {
       'Field engineer app: cable-pulling reports with photos and GPS; face-photo + location attendance; Offline Queue that syncs (Cloudinary, MinIO) when back online.',
       'Attendance, leave, warehouse, and AuditLog across the whole API.',
       'Mobile apps published on Google Play and the App Store.' ] },
+    { name: 'DatNgop.com · AI valuation and distressed real-estate search', lane: 'erp', org: 'Built for AV Vietnam Valuation Services Co., Ltd · 1,000+ users and customers', period: '2026 – Present',
+      tech: '3,079+ valuation records · 14k+ state land-price streets · 55k+ land-price locations · 63 old and 34 new provinces', points: [
+      'Automatic AI asset valuation; state land-price lookup; price-per-m² map; distressed property search by real location.',
+      'Built an MCP server for Claude: state price lookup, comparable-asset checks, listing intake into a review queue. Scoped, expiring API keys; every call is logged.' ] },
     { name: 'WOWS Group management system', lane: 'erp', org: 'WOWS Group JSC · R&D Tech Lead', period: '12/2023 – 06/2025', points: [
       'HR administration: recruitment, e-contracts, annual leave, social insurance setup, automatic personal income tax.',
       'Finance & revenue (partner Song Than): revenue recognition, cost control, financial reports.',

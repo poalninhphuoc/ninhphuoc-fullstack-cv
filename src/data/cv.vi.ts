@@ -19,7 +19,7 @@ export const cv: CvData = {
     experience: 'Kinh nghiệm làm việc', skills: 'Kỹ năng chuyên môn', projects: 'Dự án tiêu biểu', contact: 'Liên hệ', others: 'Một số dự án khác',
     downloadCv: 'Tải CV (PDF)', print: 'In', switchLang: 'English', langHref: '/en/',
     chip: 'Full-stack · R&D', contactCta: 'Liên hệ',
-    stats: [{ value: '4+', label: 'Năm kinh nghiệm' }, { value: '9', label: 'Dự án tiêu biểu' }, { value: '2', label: 'Nền tảng: Google Play & App Store' }],
+    stats: [{ value: '4+', label: 'Năm kinh nghiệm' }, { label: 'Dự án tiêu biểu' }, { value: '2', label: 'Nền tảng: Google Play & App Store' }],
     tiles: { featured: 'Dự án nổi bật', featuredSub: 'ERP viễn thông, GIS, AI, RPA.', exp: 'Kinh nghiệm', skills: 'Kỹ năng', others: 'Dự án khác' },
     lanes: { erp: 'ERP & Full-stack', low: 'Low-code & Chatbot', rpa: 'RPA' },
     metaDescription: 'CV trực tuyến của Ninh Phước — Full-stack · R&D & Tự động hóa: kinh nghiệm, kỹ năng và dự án.',
@@ -28,7 +28,7 @@ export const cv: CvData = {
     { role: 'Full-stack Developer & R&D', company: 'Công ty TNHH Thương mại và Dịch vụ NZ', period: '07/2025 – Nay', points: [
       'Thiết kế và phát triển trọn bộ hệ thống NZ ERP và NZ OPS (API, web quản trị, app hiện trường) cho 50 – 300 nhân sự. Các app mobile đã phát hành trên Google Play và App Store.',
       'Nghiên cứu, phát triển tính năng mới (R&D): thử nghiệm công nghệ, đánh giá và đưa vào sản phẩm.',
-    ] },
+      'Đồng thời thực hiện nền tảng DatNgop.com cho Thẩm định giá AV Việt Nam.' ] },
     { role: 'R&D Tech Lead | Full-stack Developer', company: 'Công ty Cổ phần Tập đoàn WOWS', period: '12/2023 – 06/2025', points: [
       'Dẫn dắt đội R&D nghiên cứu công nghệ mới, thiết kế kiến trúc và lập trình hệ thống cho tập đoàn và đối tác B2B.',
       'Xây dựng hệ thống nhân sự, tài chính, trung tâm anh ngữ, giao việc liên phòng ban và báo cáo.' ] },
@@ -58,6 +58,10 @@ export const cv: CvData = {
       'App kỹ sư hiện trường: báo cáo kéo cáp kèm ảnh và GPS; chấm công bằng ảnh khuôn mặt + định vị; Offline Queue tự đồng bộ (Cloudinary, MinIO) khi có mạng lại.',
       'Chấm công, nghỉ phép, quản lý kho, AuditLog toàn bộ API.',
       'App mobile đã phát hành trên Google Play và App Store.' ] },
+    { name: 'DatNgop.com · Định giá và tìm bất động sản ngộp bằng AI', lane: 'erp', org: 'Thực hiện cho Công ty TNHH Dịch vụ Thẩm định giá AV Việt Nam · hơn 1.000 người dùng và khách hàng', period: '2026 – Nay',
+      tech: '3.079+ hồ sơ định giá · 14 nghìn+ tuyến đường giá đất Nhà nước · 55 nghìn+ vị trí giá đất · 63 tỉnh cũ và 34 tỉnh mới', points: [
+      'Định giá tài sản tự động bằng AI; tra cứu bảng giá đất Nhà nước; bản đồ đơn giá/m²; tìm nhà đất ngộp theo vị trí thực.',
+      'Xây MCP server cho Claude: tra giá Nhà nước, kiểm tra tài sản so sánh, nhập tin vào hàng chờ duyệt. Khóa API giới hạn quyền, có hạn dùng, ghi nhật ký mọi lần gọi.' ] },
     { name: 'Hệ thống quản trị tập đoàn WOWS', lane: 'erp', org: 'Công ty Cổ phần Tập đoàn WOWS · R&D Tech Lead', period: '12/2023 – 06/2025', points: [
       'Quản lý Hành chính Nhân sự: tuyển dụng, hợp đồng lao động điện tử, theo dõi phép năm, cấu hình BHXH, tự tính thuế TNCN.',
       'Quản trị Tài chính & Doanh thu (đối tác Sóng Thần): ghi nhận doanh thu, kiểm soát chi phí, báo cáo tài chính.',

@@ -62,8 +62,9 @@ body { @apply text-zinc-800 antialiased dark:text-zinc-200; background-color: #f
 .nav-fade::view-transition-old(root) { animation: nav-out .28s ease both; }
 .nav-fade::view-transition-new(root) { animation: nav-in .45s cubic-bezier(.2,.7,.2,1) .12s both; }
 /* mobile dock: near-opaque so content scrolling underneath does not bleed through */
-.dock { background: rgb(255 255 255 / .9); }
-.dark .dock { background: rgb(22 24 31 / .9); }
+/* two classes so it wins over .glass, which is declared further down */
+.glass.dock { background: rgb(255 255 255 / .94); }
+.dark .glass.dock { background: rgb(22 24 31 / .94); }
 /* orbit menu items (mobile) */
 .orb-i { opacity: 0; pointer-events: none; transform: translate(0,0) scale(.4); transition: transform .35s cubic-bezier(.34,1.56,.64,1), opacity .2s ease; transition-delay: var(--d, 0ms); }
 #edge.open .orb-i { opacity: 1; pointer-events: auto; transform: translate(var(--x), var(--y)) scale(1); }
@@ -127,13 +128,10 @@ body { @apply text-zinc-800 antialiased dark:text-zinc-200; background-color: #f
 .lift { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease; }
 .lift:hover { transform: translateY(-2px); }
 .lift:active { transform: translateY(0) scale(.97); }
-.card { transition: background-color .25s ease, box-shadow .25s ease, transform .25s ease; }
-.card:hover { transform: translateY(-3px); background: rgb(255 255 255 / .6); @apply shadow-lg shadow-zinc-900/5; }
-.dark .card:hover { background: rgb(255 255 255 / .07); }
 .chip { transition: background-color .2s ease, transform .2s ease; }
 .chip:hover { transform: translateY(-1px); @apply bg-accent/10 dark:bg-blue-400/15; }
 @media (prefers-reduced-motion: reduce) {
-  .lift:hover, .lift:active, .card:hover, .chip:hover { transform: none; }
+  .lift:hover, .lift:active, .chip:hover { transform: none; }
 }
 
 /* ---------- Print: compact A4, everything visible ---------- */
@@ -150,5 +148,5 @@ body { @apply text-zinc-800 antialiased dark:text-zinc-200; background-color: #f
   article { break-inside: avoid; }
   h2 { break-after: avoid; }
   a { color: inherit !important; text-decoration: none; }
-  .card:hover, .chip:hover { background: transparent !important; transform: none !important; }
+  .chip:hover { background: transparent !important; transform: none !important; }
 }

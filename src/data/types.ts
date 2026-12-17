@@ -11,7 +11,7 @@ export interface CvData {
     downloadCv: string; print: string; switchLang: string; langHref: string;
     metaDescription: string;
     lanes: Record<'erp' | 'low' | 'rpa', string>;
-    chip: string; contactCta: string; stats: { value: string; label: string }[];
+    chip: string; contactCta: string; stats: { value?: string; label: string }[]; // no value = project count
     tiles: { featured: string; featuredSub: string; exp: string; skills: string; others: string };
   };
   experience: { role: string; company: string; period: string; points: string[] }[];
