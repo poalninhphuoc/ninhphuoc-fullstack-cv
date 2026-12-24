@@ -1,0 +1,183 @@
+---
+import type { Slide } from '../data/media';
+interface Props { slides: Slide[]; lang: 'vi' | 'en'; label: string; portrait?: boolean }
+const { slides, lang, label, portrait = false } = Astro.props;
+const vi = lang === 'vi';
+const many = slides.length > 1;
+---
+<div class:list={['vs', portrait && 'vs-portrait']} role="region" aria-roledescription="carousel" aria-label={label}>
+  <div class="vs-track" tabindex="0">
+    {slides.map((s, i) => (
+      <figure class="vs-slide" role="group" aria-label={`${i + 1} / ${slides.length}: ${s.title}`}>
+        <div class="vp">
+        <div class="vs-screen">
+          {/* chỉ slide đầu có poster sẵn, còn lại gắn khi sắp xem; file video chỉ tải khi bấm phát */}
+          <video controls preload="none" playsinline poster={i === 0 ? s.poster : undefined} data-poster={s.poster}><source src={s.src} type="video/mp4" /></video>
+          <button type="button" class="vs-play" hidden aria-label={`${vi ? 'Phát video' : 'Play video'}: ${s.title}`}>
+            <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg></span>
+          </button>
+        </div>
+          {/* thanh điều khiển riêng, nằm dưới video để không che phụ đề; không có JS thì dùng thanh của trình duyệt */}
+          <div class="vp-bar" hidden>
+            <button type="button" class="vp-btn vp-toggle" aria-label={vi ? 'Phát hoặc tạm dừng' : 'Play or pause'}>
+              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+            </button>
+            <input type="range" class="vp-seek" min="0" max="1000" step="1" value="0" disabled aria-label={vi ? 'Tua video' : 'Seek'} />
+            <span class="vp-time">0:00</span>
+            <button type="button" class="vp-btn vp-mute" aria-label={vi ? 'Tắt hoặc bật tiếng' : 'Mute or unmute'} aria-pressed="false">
+              <svg class="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19zM15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" /></svg>
+              <svg class="i-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19zM16 9.5l5 5M21 9.5l-5 5" /></svg>
+            </button>
+            {many && !portrait && i < slides.length - 1 && (
+              <button type="button" class="vp-btn vp-next" aria-label={vi ? 'Xem video tiếp theo' : 'Play next video'} title={vi ? 'Video tiếp theo' : 'Next video'}>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5.5v13l9-6.5zM16 5h2.5v14H16z" /></svg>
+              </button>
+            )}
+            <button type="button" class="vp-btn vp-full" aria-label={vi ? 'Toàn màn hình' : 'Full screen'}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>
+            </button>
+          </div>
+        </div>
+        <figcaption class="vs-cap">
+          {s.badge && <span class="vs-badge">{s.badge}</span>}
+          <span class="vs-title">{s.title}</span>
+          {s.text && <span class="vs-text">{s.text}</span>}
+          {s.href && <a class="vs-more" href={s.href}>{vi ? 'Xem chi tiết' : 'Details'} →</a>}
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+  {many && (
+    <div class="vs-bar">
+      <div class="vs-tabs">
+        {slides.map((s, i) => <button type="button" class="vs-tab" aria-current={i === 0 ? 'true' : undefined}>{s.tab}</button>)}
+      </div>
+      <div class="vs-nav">
+        <span class="vs-count" aria-live="polite"><b>1</b>/{slides.length}</span>
+        <button type="button" class="vs-arrow" data-dir="-1" aria-label={vi ? 'Video trước' : 'Previous video'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg></button>
+        <button type="button" class="vs-arrow" data-dir="1" aria-label={vi ? 'Video sau' : 'Next video'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></button>
+      </div>
+    </div>
+  )}
+</div>
+
+<script>
+  // phát một video thì dừng các video khác
+  document.addEventListener('play', (e) => {
+    document.querySelectorAll('video').forEach((v) => { if (v !== e.target) v.pause(); });
+  }, true);
+
+  const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  const player = (slide: HTMLElement) => {
+    const box = slide.querySelector<HTMLElement>('.vp')!;
+    const v = box.querySelector('video')!;
+    const big = box.querySelector<HTMLButtonElement>('.vs-play')!;
+    const seek = box.querySelector<HTMLInputElement>('.vp-seek')!;
+    const time = box.querySelector('.vp-time')!;
+    const mute = box.querySelector<HTMLButtonElement>('.vp-mute')!;
+    const toggle = () => { if (v.paused) v.play(); else v.pause(); };
+    const paint = () => {
+      const d = v.duration || 0, p = d ? v.currentTime / d : 0;
+      seek.value = String(Math.round(p * 1000));
+      seek.style.setProperty('--p', `${p * 100}%`);
+      seek.setAttribute('aria-valuetext', `${clock(v.currentTime)} / ${clock(d)}`);
+      time.textContent = d ? `${clock(v.currentTime)} / ${clock(d)}` : '0:00';
+    };
+    v.controls = false; big.hidden = false;
+    box.querySelector<HTMLElement>('.vp-bar')!.hidden = false;
+    big.addEventListener('click', () => v.play());
+    box.querySelector('.vp-toggle')!.addEventListener('click', toggle);
+    v.addEventListener('click', () => { if (!v.controls) toggle(); });
+    v.addEventListener('play', () => { big.hidden = true; box.classList.add('is-playing'); });
+    v.addEventListener('pause', () => box.classList.remove('is-playing'));
+    v.addEventListener('loadedmetadata', () => { seek.disabled = false; paint(); });
+    v.addEventListener('timeupdate', paint);
+    seek.addEventListener('input', () => { v.currentTime = (Number(seek.value) / 1000) * v.duration; paint(); });
+    mute.addEventListener('click', () => { v.muted = !v.muted; });
+    v.addEventListener('volumechange', () => { box.classList.toggle('is-muted', v.muted); mute.setAttribute('aria-pressed', String(v.muted)); });
+    box.querySelector('.vp-full')!.addEventListener('click', () => {
+      if (v.requestFullscreen) v.requestFullscreen();
+      else { v.play(); (v as HTMLVideoElement & { webkitEnterFullscreen?: () => void }).webkitEnterFullscreen?.(); } // iPhone
+    });
+    // toàn màn hình thì trả lại thanh điều khiển của trình duyệt
+    v.addEventListener('fullscreenchange', () => { v.controls = document.fullscreenElement === v; });
+  };
+
+  const setup = (root: HTMLElement) => {
+    const portrait = root.classList.contains('vs-portrait');
+    const track = root.querySelector<HTMLElement>('.vs-track')!;
+    const slides = [...root.querySelectorAll<HTMLElement>('.vs-slide')];
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('.vs-tab')];
+    const arrows = [...root.querySelectorAll<HTMLButtonElement>('.vs-arrow')];
+    const bar = root.querySelector<HTMLElement>('.vs-bar');
+    const count = root.querySelector('.vs-count b');
+    const videos = slides.map((s) => s.querySelector('video')!);
+    let current = -1, near = false;
+
+    // vị trí cuộn để slide i nằm giữa (ngang) hoặc sát mép trái (dọc)
+    const leftOf = (i: number) => portrait
+      ? slides[i].offsetLeft - slides[0].offsetLeft
+      : slides[i].offsetLeft - (track.clientWidth - slides[i].offsetWidth) / 2;
+    const posters = () => {
+      if (!near) return;
+      videos.forEach((v, i) => { if (!v.poster && (portrait || Math.abs(i - current) <= 1)) v.poster = v.dataset.poster!; });
+    };
+    const show = (i: number) => {
+      if (i === current) return;
+      current = i;
+      slides.forEach((s, k) => {
+        s.classList.toggle('is-on', k === i);
+        if (!portrait) {
+          s.querySelector<HTMLElement>('.vp')!.inert = k !== i;
+          s.querySelector<HTMLElement>('.vs-cap')!.inert = k !== i;
+          if (k !== i) videos[k].pause();
+        }
+      });
+      tabs.forEach((t, k) => t.toggleAttribute('aria-current', k === i));
+      const tab = tabs[i];
+      if (tab) tab.parentElement!.scrollTo({ left: tab.offsetLeft - (tab.parentElement!.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
+      if (count) count.textContent = String(i + 1);
+      posters();
+    };
+    const ends = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      if (bar) bar.hidden = portrait && max < 2; // đủ chỗ thì khỏi cần nút
+      arrows.forEach((a) => { a.disabled = a.dataset.dir === '-1' ? current === 0 : current === slides.length - 1 || (portrait && track.scrollLeft >= max - 2); });
+    };
+    const update = () => {
+      let best = 0, d = Infinity;
+      slides.forEach((_, i) => { const x = Math.abs(leftOf(i) - track.scrollLeft); if (x < d) { d = x; best = i; } });
+      show(best); ends();
+    };
+    const go = (i: number) => {
+      const k = Math.max(0, Math.min(slides.length - 1, i));
+      const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollTo({ left: leftOf(k), behavior: smooth ? 'smooth' : 'instant' });
+    };
+
+    let raf = 0;
+    track.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
+    track.addEventListener('keydown', (e) => {
+      if (e.target !== track || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      e.preventDefault(); go(current + (e.key === 'ArrowLeft' ? -1 : 1));
+    });
+    arrows.forEach((a) => a.addEventListener('click', () => go(current + Number(a.dataset.dir))));
+    tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+    slides.forEach((s, i) => {
+      // bấm vào slide đang ló ở hai bên thì kéo nó vào giữa
+      s.addEventListener('click', () => { if (!portrait && i !== current) go(i); });
+      player(s);
+      s.querySelector('.vp-next')?.addEventListener('click', () => { videos[i + 1].play(); go(i + 1); });
+    });
+    new IntersectionObserver((en, io) => {
+      if (en.some((x) => x.isIntersecting)) { near = true; posters(); io.disconnect(); }
+    }, { rootMargin: '300px' }).observe(root);
+    new ResizeObserver(() => { if (current > 0) track.scrollTo({ left: leftOf(current), behavior: 'instant' }); update(); }).observe(track);
+    root.classList.add('vs-ready');
+    update();
+  };
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('.vs:not(.vs-ready)').forEach(setup);
+  });
+</script>

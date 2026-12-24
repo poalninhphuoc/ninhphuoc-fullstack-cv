@@ -1,8 +1,10 @@
 ---
 import type { CvData } from '../data/types';
 import Base from '../layouts/Base.astro';
-import OrbitArt from './OrbitArt.astro';
+import FiberArt from './FiberArt.astro';
 import SocialIcon from './SocialIcon.astro';
+import VideoSlider from './VideoSlider.astro';
+import { introSlides } from '../data/media';
 import * as si from 'simple-icons';
 interface Props { cv: CvData }
 const { cv } = Astro.props;
@@ -12,7 +14,9 @@ const start = (period: string) => { const [y, m = 1] = period.split(' ')[0].spli
 const experience = [...cv.experience].sort((a, b) => start(b.period) - start(a.period));
 const projects = [...cv.projects].sort((a, b) => start(b.period) - start(a.period));
 const isNow = (period: string) => /Nay|Present/.test(period);
+const demoPage = cv.lang === 'vi' ? '/demo/' : '/en/demo/';
 const toc = [
+  { id: 'gallery', label: 'Video demo', l: 1 },
   { id: 'exp', label: cv.ui.experience, l: 1 },
   ...experience.map((e, i) => ({ id: `exp-${i}`, label: e.role, l: 2 })),
   { id: 'skills', label: cv.ui.skills, l: 1 },
@@ -24,9 +28,9 @@ const toc = [
 // git-graph style lanes for projects: each lane is a "branch"; erp is the trunk
 type Lane = 'erp' | 'low' | 'rpa';
 const laneDef: Record<Lane, { x: number; color: string; parent?: Lane; merge?: boolean }> = {
-  erp: { x: 10, color: '#3b82f6' },
-  low: { x: 30, color: '#16a34a', parent: 'erp', merge: false },
-  rpa: { x: 50, color: '#a855f7', parent: 'low', merge: true },
+  erp: { x: 10, color: '#2563eb' },
+  low: { x: 30, color: '#ea580c', parent: 'erp', merge: false },
+  rpa: { x: 50, color: '#16a34a', parent: 'low', merge: true },
 };
 const laneKeys = Object.keys(laneDef) as Lane[];
 const first: Partial<Record<Lane, number>> = {}, last: Partial<Record<Lane, number>> = {};
@@ -36,7 +40,7 @@ const curveDown = (x1: number, x2: number, h: number) => `M${x1} 0C${x1} ${h / 2
 // brand logos for skill chips (simple-icons, inlined at build time); chips without a match stay text-only
 const logoOf: Record<string, string> = {
   'Next.js': 'siNextdotjs', 'React 19': 'siReact', TypeScript: 'siTypescript', NestJS: 'siNestjs', Prisma: 'siPrisma',
-  PostgreSQL: 'siPostgresql', MongoDB: 'siMongodb', 'Tailwind · Shadcn UI': 'siTailwindcss', 'React Native · Expo': 'siExpo',
+  PostgreSQL: 'siPostgresql', MongoDB: 'siMongodb', 'Tailwind · Shadcn UI': 'siTailwindcss', 'React Native · Expo': 'siExpo', 'TanStack Query': 'siReactquery', Tauri: 'siTauri', Rust: 'siRust', 'Chatbot Zalo': 'siZalo', 'Zalo chatbot': 'siZalo',
   'MapLibre GL': 'siMaplibre', 'MCP Server': 'siModelcontextprotocol', 'Claude API': 'siClaude', UiPath: 'siUipath',
   'Google Apps Script': 'siGoogleappsscript', 'Telegram / Zalo Bot': 'siTelegram', 'Looker Studio': 'siLooker', 'Google Workspace': 'siGoogle',
 };
@@ -49,11 +53,11 @@ const logo = (name: string) => {
 };
 const repo = 'https://github.com/poalninhphuoc/ninhphuoc-fullstack-cv';
 const srcLabel = cv.lang === 'vi' ? 'Mã nguồn' : 'Source code';
-const dot = 'tl-dot absolute top-[7px] h-3 w-3 rounded-full bg-accent ring-4 ring-[#f3f3f1] dark:bg-blue-400 dark:ring-[#0d0f14]';
-const h2 = 'text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-4';
+const dot = 'tl-dot absolute top-[7px] h-3 w-3 rounded-full bg-accent ring-4 ring-paper dark:bg-blue-400 dark:ring-night';
+const h2 = 'sec text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-5';
 const dockSocial = cv.socials.filter((x) => x.network === 'github').slice(0, 1).concat(cv.socials.filter((x) => x.network === 'facebook').slice(0, 1));
-const dk = 'lift flex flex-col whitespace-nowrap items-center gap-0.5 rounded-2xl py-1 hover:text-[#1e2a5a] dark:hover:text-white';
-const ob = 'absolute left-0 top-0 flex h-11 w-11 items-center justify-center rounded-full bg-[#1e2a5a] text-[13px] font-semibold text-white shadow-lg ring-2 ring-white/60';
+const dk = 'lift flex flex-col whitespace-nowrap items-center gap-0.5 rounded-2xl py-1 hover:text-ink dark:hover:text-white';
+const ob = 'absolute left-0 top-0 flex h-11 w-11 items-center justify-center rounded-full bg-ink text-[13px] font-semibold text-white shadow-lg ring-2 ring-white/60';
 const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[13px] font-semibold text-white hover:bg-white/25';
 ---
 <Base cv={cv}>
@@ -68,7 +72,7 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
         <svg id="toc-svg" class="pointer-events-none absolute left-0 top-0 overflow-visible" width="24" height="10" aria-hidden="true">
           <path id="toc-track" fill="none" stroke-width="2" stroke-linecap="round" class="stroke-zinc-300 dark:stroke-zinc-700"></path>
           <path id="toc-fill" fill="none" stroke-width="2" stroke-linecap="round" class="stroke-accent dark:stroke-blue-400"></path>
-          <circle id="toc-dot" r="4.5" class="fill-accent stroke-[#f3f3f1] dark:fill-blue-400 dark:stroke-[#0d0f14]" stroke-width="2.5"></circle>
+          <circle id="toc-dot" r="4.5" class="fill-accent stroke-paper dark:fill-blue-400 dark:stroke-night" stroke-width="2.5"></circle>
         </svg>
         <ul id="toc-list" class="relative">
           {toc.map((t) => (
@@ -78,24 +82,24 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
       </div>
     </nav>
 
-    <nav class="no-print fixed right-2 top-1/2 z-30 hidden -translate-y-1/2 sm:flex flex-col items-center gap-1.5 rounded-full bg-[#1e2a5a] p-1.5 shadow-xl ring-1 ring-white/20 sm:right-5" aria-label="Tools">
+    <nav class="no-print fixed right-2 top-1/2 z-30 hidden -translate-y-1/2 sm:flex flex-col items-center gap-1.5 rounded-full bg-ink p-1.5 shadow-xl ring-1 ring-white/20 sm:right-5" aria-label="Tools">
       <a class={rb} data-lang href={cv.ui.langHref} hreflang={cv.lang === 'vi' ? 'en' : 'vi'} title={cv.ui.switchLang} aria-label={cv.ui.switchLang}>{cv.lang === 'vi' ? 'EN' : 'VI'}</a>
       <button data-theme class={rb} type="button" title="Theme" aria-label="Toggle theme">◐</button>
       <button id="print" class={rb} type="button" title={cv.ui.print} aria-label={cv.ui.print}><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg></button>
       <a class={rb} href={repo} target="_blank" rel="noopener" title={srcLabel} aria-label={srcLabel}><SocialIcon network="github" class="h-[18px] w-[18px]" /></a>
-      <a class={`${rb} !bg-white !text-[#1e2a5a]`} href={cv.pdf} download title={cv.ui.downloadCv} aria-label={cv.ui.downloadCv}><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a>
+      <a class={`${rb} !bg-white !text-ink`} href={cv.pdf} download title={cv.ui.downloadCv} aria-label={cv.ui.downloadCv}><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a>
     </nav>
 
     <!-- Mobile bottom dock: 5 equal slots, the middle one holds the raised round button -->
     <nav class="no-print fixed inset-x-3 bottom-3 z-30 sm:hidden" aria-label="Dock">
-      <div class="glass dock relative grid h-16 grid-cols-5 items-end rounded-3xl pb-1.5 text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">
+      <div class="glass dock relative grid h-16 grid-cols-5 items-end rounded-2xl pb-1.5 text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">
         {dockSocial.map((so) => (
           <a class={dk} href={so.href} target="_blank" rel="me noopener" aria-label={so.label}><SocialIcon network={so.network} class="h-5 w-5" />{so.network === 'github' ? 'GitHub' : 'Facebook'}</a>
         ))}
         <span aria-hidden="true"></span>
         <a class={dk} href={`tel:${cv.contact.phone.replace(/\s/g, '')}`}><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>{cv.lang === 'vi' ? 'Gọi' : 'Call'}</a>
         <a class={dk} href={cv.pdf} download><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>CV</a>
-        <a class="lift absolute -top-5 left-1/2 flex h-14 w-14 -translate-x-1/2 items-center justify-center rounded-full bg-[#1e2a5a] text-white shadow-xl ring-4 ring-[#f3f3f1] dark:ring-[#0d0f14]" href={`mailto:${cv.contact.email}`} aria-label="Email"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.5l7 3 3 7z"/></svg></a>
+        <a class="lift absolute -top-5 left-1/2 flex h-14 w-14 -translate-x-1/2 items-center justify-center rounded-full bg-ink text-white shadow-xl ring-4 ring-paper dark:ring-night" href={`mailto:${cv.contact.email}`} aria-label="Email"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.5l7 3 3 7z"/></svg></a>
       </div>
     </nav>
 
@@ -105,20 +109,20 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
       <button data-theme type="button" class={`${ob} orb-i`} style="--x:-65px;--y:-26px;--d:60ms" aria-label="Toggle theme" title="Theme">◐</button>
       <a class={`${ob} orb-i`} style="--x:-65px;--y:26px;--d:30ms" href={repo} target="_blank" rel="noopener" aria-label={srcLabel} title={srcLabel}><SocialIcon network="github" class="h-[18px] w-[18px]" /></a>
       <a class={`${ob} orb-i`} style="--x:-27px;--y:64px;--d:0ms" href="#top" aria-label="Top" title="Top"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></a>
-      <button id="edge-btn" type="button" class="absolute inset-0 flex items-center justify-center rounded-full bg-[#1e2a5a] text-white shadow-xl ring-2 ring-white/60" aria-expanded="false" aria-label="Menu">
+      <button id="edge-btn" type="button" class="absolute inset-0 flex items-center justify-center rounded-full bg-ink text-white shadow-xl ring-2 ring-white/60" aria-expanded="false" aria-label="Menu">
         <svg id="edge-ico" class="h-5 w-5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
       </button>
     </div>
 
     <!-- Mobile hero (link-in-bio style) -->
     <div class="sm:hidden">
-      <section class="rise relative isolate overflow-hidden glass rounded-3xl p-5 pb-6">
+      <section class="rise relative isolate overflow-x-clip pb-6">
         <div class="relative flex h-40 items-center justify-center">
-          <OrbitArt class="absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 text-[#1e2a5a]/70 dark:text-teal-300/70" />
-          <div class="flex h-32 w-32 items-center justify-center rounded-full bg-white/70 text-4xl font-bold text-[#1e2a5a] ring-8 ring-white/60 dark:bg-zinc-800 dark:text-white dark:ring-zinc-700/60">NP</div>
-          <span class="absolute left-0 top-6 rounded-2xl bg-white/80 px-3 py-2 text-sm font-semibold leading-tight text-[#1e2a5a] shadow-sm dark:bg-zinc-800/90 dark:text-white">{cv.ui.chip}</span>
+          <FiberArt class="absolute inset-x-[-1rem] top-1/2 h-28 w-[calc(100%+2rem)] -translate-y-1/2 opacity-60" />
+          <div class="relative flex h-28 w-28 items-center justify-center rounded-2xl border-2 border-ink bg-paper font-mono text-4xl font-bold text-ink shadow-[6px_6px_0_var(--color-accent)] dark:border-white dark:bg-night dark:text-white">NP</div>
+          <span class="absolute left-0 top-6 rounded-2xl bg-white/80 px-3 py-2 text-sm font-semibold leading-tight text-ink shadow-sm dark:bg-zinc-800/90 dark:text-white">{cv.ui.chip}</span>
         </div>
-        <nav class="absolute right-3 top-5 grid grid-cols-2 items-center justify-items-center gap-x-3 gap-y-3.5 rounded-3xl bg-[#1e2a5a] px-3 py-3.5 text-white shadow-lg" aria-label={cv.ui.contact}>
+        <nav class="absolute right-3 top-5 grid grid-cols-2 items-center justify-items-center gap-x-3 gap-y-3.5 rounded-2xl bg-ink px-3 py-3.5 text-white shadow-lg" aria-label={cv.ui.contact}>
           <a class="lift" href={`mailto:${cv.contact.email}`} aria-label="Email"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
           <a class="lift" href={`tel:${cv.contact.phone.replace(/\s/g, '')}`} aria-label="Tel"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
           {cv.products.map((p) => (
@@ -128,44 +132,20 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
             <a class="lift" href={so.href} target="_blank" rel="me noopener" aria-label={so.label} title={so.label}><SocialIcon network={so.network} class="h-5 w-5" /></a>
           ))}
         </nav>
-        <h1 class="mt-3 text-4xl font-extrabold tracking-tight text-[#1e2a5a] dark:text-white">{cv.name}</h1>
+        <h1 class="mt-3 text-4xl font-extrabold tracking-tight text-ink dark:text-white">{cv.name}</h1>
         <p class="mt-1 text-zinc-500 dark:text-zinc-400" data-type>{cv.title}</p>
         <p class="mt-3 text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-300">{cv.summary.split('. ')[0]}.</p>
         <div class="no-print mt-5 flex gap-3">
-          <a href={`mailto:${cv.contact.email}`} class="lift mr-14 flex-1 rounded-full bg-[#1e2a5a] px-5 py-3 text-center font-semibold text-white">{cv.ui.contactCta} →</a>
+          <a href={`mailto:${cv.contact.email}`} class="lift mr-14 flex-1 rounded-full bg-ink px-5 py-3 text-center font-semibold text-white">{cv.ui.contactCta} →</a>
         </div>
       </section>
-
-      <div class="mt-3 grid grid-cols-3 gap-2">
-        {cv.ui.stats.map((st, i) => (
-          <div style={`--d:${i * 80}ms`} class="reveal glass rounded-2xl p-3">
-            <div class="text-xl font-extrabold text-[#1e2a5a] dark:text-white">{st.value ?? projects.length}</div>
-            <div class="mt-0.5 text-[11px] leading-tight text-zinc-500">{st.label}</div>
-          </div>
-        ))}
-      </div>
-
-      <div class="no-print mt-3 grid grid-cols-3 gap-2">
-        <a href="#proj" class="lift reveal col-span-3 flex h-36 flex-col justify-end rounded-3xl bg-gradient-to-br from-[#1e2a5a] to-teal-700 p-5 text-white">
-          <span class="text-2xl font-extrabold leading-tight">{cv.ui.tiles.featured}</span>
-          <span class="mt-1 text-sm text-white/80">{cv.ui.tiles.featuredSub}</span>
-        </a>
-        <a href="#exp" class="lift reveal glass rounded-2xl p-3 text-sm font-semibold">{cv.ui.tiles.exp}</a>
-        <a href="#skills" style="--d:70ms" class="lift reveal glass rounded-2xl p-3 text-sm font-semibold">{cv.ui.tiles.skills}</a>
-        <a href="#others" style="--d:140ms" class="lift reveal glass rounded-2xl p-3 text-sm font-semibold">{cv.ui.tiles.others}</a>
-      </div>
-      <div class="mb-12"></div>
     </div>
 
     <header class="rise mb-12 hidden sm:block">
-      <div class="flex items-center justify-between gap-4">
-        <div>
-          <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{cv.name.toUpperCase()}</h1>
-          <p class="mt-2 text-lg font-medium text-accent dark:text-blue-400" data-type>{cv.title}</p>
-        </div>
-        <OrbitArt class="-my-6 h-36 w-36 shrink-0 text-accent/70 dark:text-blue-300/70" />
-      </div>
-      <p class="mt-4 border-l-4 border-accent pl-4 text-zinc-600 dark:text-zinc-400">{cv.summary}</p>
+      <p class="font-mono text-sm font-medium text-accent dark:text-blue-400" data-type>{cv.title}</p>
+      <h1 class="mt-2 text-7xl font-extrabold uppercase leading-[1.05] tracking-tight [word-spacing:.12em]">{cv.name}</h1>
+      <FiberArt class="mt-4 h-20 w-full" />
+      <p class="mt-4 text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">{cv.summary}</p>
       <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-zinc-600 dark:text-zinc-400">
         <li><a class="hover:underline" href={`mailto:${cv.contact.email}`}>{cv.contact.email}</a></li>
         <li><a class="hover:underline" href={`tel:${cv.contact.phone.replace(/\s/g, '')}`}>{cv.contact.phone}</a></li>
@@ -175,11 +155,43 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
         ))}
       </ul>
       <ul class="mt-4 flex flex-wrap gap-2 print:mt-2 print:gap-x-4" aria-label="Social">
+        <li class="no-print"><a class="lift inline-flex items-center gap-1.5 rounded-full border border-accent bg-accent px-3.5 py-1 text-sm font-semibold text-white" href="#gallery"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>{cv.lang === 'vi' ? 'Xem video demo' : 'Watch demos'}</a></li>
         {cv.socials.map((so) => (
           <li><a class="lift inline-flex items-center gap-1.5 rounded-full border border-zinc-300 px-3 py-1 text-sm text-zinc-700 hover:border-accent hover:text-accent dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-blue-400 dark:hover:text-blue-400 print:border-0 print:p-0" href={so.href} target="_blank" rel="me noopener"><SocialIcon network={so.network} class="h-4 w-4 print:hidden" />{so.label}</a></li>
         ))}
       </ul>
     </header>
+
+    <section class="no-print stage rise mb-3 mt-3 sm:mb-14 sm:mt-0" style="--d:150ms" aria-labelledby="gallery">
+      <div class="mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+        <h2 id="gallery" class="text-xl font-extrabold tracking-tight sm:text-2xl">{cv.lang === 'vi' ? 'Video demo sản phẩm' : 'Product demo videos'}</h2>
+        <a class="py-1 text-sm font-semibold text-accent hover:underline dark:text-blue-400" href={demoPage}>{cv.lang === 'vi' ? 'Tất cả giải pháp & ảnh' : 'All solutions & screenshots'} →</a>
+      </div>
+      <VideoSlider slides={introSlides(cv.lang, demoPage)} lang={cv.lang} label={cv.lang === 'vi' ? 'Video demo sản phẩm' : 'Product demo videos'} />
+    </section>
+
+    <div class="sm:hidden">
+      <div class="grid grid-cols-3 gap-3 border-y border-zinc-300 dark:border-zinc-800 py-3">
+        {cv.ui.stats.map((st, i) => (
+          <div style={`--d:${i * 80}ms`} class="reveal">
+            <div class="text-xl font-extrabold text-ink dark:text-white">{st.value ?? projects.length}</div>
+            <div class="mt-0.5 text-[11px] leading-tight text-zinc-500">{st.label}</div>
+          </div>
+        ))}
+      </div>
+
+      <div class="no-print grid grid-cols-3 gap-x-3">
+        <a href="#proj" class="reveal col-span-3 flex flex-col border-b border-zinc-300 dark:border-zinc-800 py-4">
+          <span class="text-2xl font-extrabold leading-tight text-accent dark:text-blue-400">{cv.ui.tiles.featured} →</span>
+          <span class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{cv.ui.tiles.featuredSub}</span>
+        </a>
+        <a href="#exp" class="reveal border-b border-zinc-300 dark:border-zinc-800 py-3 text-sm font-semibold">{cv.ui.tiles.exp}</a>
+        <a href="#skills" style="--d:70ms" class="reveal border-b border-zinc-300 dark:border-zinc-800 py-3 text-sm font-semibold">{cv.ui.tiles.skills}</a>
+        <a href="#others" style="--d:140ms" class="reveal border-b border-zinc-300 dark:border-zinc-800 py-3 text-sm font-semibold">{cv.ui.tiles.others}</a>
+      </div>
+      <div class="mb-12"></div>
+    </div>
+
 
     <section class="mb-12" aria-labelledby="exp">
       <h2 id="exp" class={`reveal ${h2}`}>{cv.ui.experience}</h2>
@@ -189,7 +201,7 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
             <span class={`${dot} -left-[31px] print:-left-[23px] ${isNow(e.period) ? 'tl-now' : ''}`} aria-hidden="true"></span>
             <div class="flex flex-wrap items-baseline justify-between gap-x-4">
               <h3 class="font-semibold">{e.role}</h3>
-              <span class="text-sm font-medium text-accent dark:text-blue-400">{e.period}</span>
+              <span class="font-mono text-xs text-accent dark:text-blue-400">{e.period}</span>
             </div>
             <p class="text-sm italic text-zinc-500">{e.company}</p>
             <ul class="mt-2 list-disc space-y-1 pl-5 text-zinc-600 dark:text-zinc-400">
@@ -239,15 +251,15 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
                   </>
                 );
               })}
-              <i class={`${isNow(p.period) ? 'tl-now' : ''} absolute h-3.5 w-3.5 rounded-full ring-4 ring-[#f3f3f1] dark:ring-[#0d0f14]`} style={`left:${laneDef[p.lane].x - 7}px;top:${DY - 7}px;background:${laneDef[p.lane].color}`}></i>
+              <i class={`${isNow(p.period) ? 'tl-now' : ''} absolute h-3.5 w-3.5 rounded-full ring-4 ring-paper dark:ring-night`} style={`left:${laneDef[p.lane].x - 7}px;top:${DY - 7}px;background:${laneDef[p.lane].color}`}></i>
             </div>
             <article id={`proj-${i}`} class="reveal relative py-5 pr-4 print:px-0 print:py-3">
               <div class="flex flex-wrap items-baseline justify-between gap-x-4">
                 <h3 class="font-semibold">{p.name}</h3>
-                <span class="text-sm font-medium text-accent dark:text-blue-400">{p.period}</span>
+                <span class="font-mono text-xs text-accent dark:text-blue-400">{p.period}</span>
               </div>
               <p class="text-sm italic text-zinc-500">{p.org}</p>
-              {p.tech && <p class="mt-1 text-sm text-teal-700 dark:text-teal-400">{p.tech}</p>}
+              {p.tech && <p class="mt-1 text-sm font-mono !text-xs text-zinc-500 dark:text-zinc-400">{p.tech}</p>}
               <ul class="mt-2 list-disc space-y-1 pl-5 text-zinc-600 dark:text-zinc-400">
                 {p.points.map((x) => <li>{x}</li>)}
               </ul>
@@ -262,24 +274,24 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
       <ul class="reveal list-disc space-y-1 pl-5 text-zinc-600 dark:text-zinc-400">
         {cv.otherProjects.map((o) => <li>{o}</li>)}
       </ul>
-      <p class="reveal mt-5 glass rounded-xl border-l-4 !border-l-accent p-4 text-sm italic text-zinc-600 dark:text-zinc-400">{cv.note}</p>
+      <p class="reveal mt-5 border-l-2 border-accent pl-4 text-sm italic text-zinc-600 dark:text-zinc-400">{cv.note}</p>
     </section>
-    <footer id="contact" class="no-print reveal relative overflow-hidden glass rounded-3xl p-6 text-[#1e2a5a] dark:text-white sm:p-8">
+    <footer id="contact" class="no-print reveal relative border-t border-zinc-300 dark:border-zinc-800 pt-8 text-ink dark:text-white">
       <div class="relative">
         <h2 class="text-2xl font-extrabold sm:text-3xl">{cv.ui.contact}</h2>
         <p class="mt-1 text-zinc-600 dark:text-white/70">{cv.contact.address}</p>
         <div class="mt-5 flex flex-wrap gap-3">
-          <a class="lift rounded-full bg-[#1e2a5a] px-5 py-2.5 font-semibold text-white dark:bg-white dark:text-[#1e2a5a]" href={`mailto:${cv.contact.email}`}>{cv.contact.email}</a>
-          <a class="lift rounded-full border border-[#1e2a5a]/30 px-5 py-2.5 font-semibold dark:border-white/40" href={`tel:${cv.contact.phone.replace(/\s/g, '')}`}>{cv.contact.phone}</a>
+          <a class="lift rounded-full bg-ink px-5 py-2.5 font-semibold text-white dark:bg-white dark:text-ink" href={`mailto:${cv.contact.email}`}>{cv.contact.email}</a>
+          <a class="lift rounded-full border border-ink/30 px-5 py-2.5 font-semibold dark:border-white/40" href={`tel:${cv.contact.phone.replace(/\s/g, '')}`}>{cv.contact.phone}</a>
         </div>
         <ul class="mt-5 flex flex-wrap gap-3" aria-label="Social">
           {cv.socials.map((so) => (
-            <li><a class="lift inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1e2a5a]/10 hover:bg-[#1e2a5a]/20 dark:bg-white/15 dark:hover:bg-white/30" href={so.href} target="_blank" rel="me noopener" aria-label={so.label} title={so.label}><SocialIcon network={so.network} class="h-5 w-5" /></a></li>
+            <li><a class="lift inline-flex h-10 w-10 items-center justify-center rounded-full bg-ink/10 hover:bg-ink/20 dark:bg-white/15 dark:hover:bg-white/30" href={so.href} target="_blank" rel="me noopener" aria-label={so.label} title={so.label}><SocialIcon network={so.network} class="h-5 w-5" /></a></li>
           ))}
         </ul>
-        <div class="mt-6 flex items-center justify-between border-t border-[#1e2a5a]/15 pt-4 text-sm text-zinc-500 dark:border-white/20 dark:text-white/70">
+        <div class="mt-6 flex items-center justify-between border-t border-ink/15 pt-4 text-sm text-zinc-500 dark:border-white/20 dark:text-white/70">
           <span>© {new Date().getFullYear()} {cv.name}</span>
-          <a class="hover:text-[#1e2a5a] dark:hover:text-white" href="#top">↑</a>
+          <a class="hover:text-ink dark:hover:text-white" href="#top">↑</a>
         </div>
       </div>
     </footer>

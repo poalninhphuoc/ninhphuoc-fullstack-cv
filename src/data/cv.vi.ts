@@ -37,31 +37,35 @@ export const cv: CvData = {
       'Triển khai cho 100 – 300 nhân sự thi công hiện trường, giảm 70% thời gian xử lý thủ tục hành chính.' ] },
   ],
   skills: [
-    { group: 'Full-stack Web & Mobile', items: ['Next.js', 'React 19', 'TypeScript', 'NestJS', 'Prisma', 'PostgreSQL', 'MongoDB', 'Tailwind · Shadcn UI', 'React Native · Expo'] },
+    { group: 'Full-stack Web & Mobile', items: ['Next.js', 'React 19', 'TypeScript', 'NestJS', 'Prisma', 'PostgreSQL', 'MongoDB', 'Tailwind · Shadcn UI', 'TanStack Query', 'React Native · Expo'] },
+    { group: 'Desktop', items: ['Tauri', 'Rust'] },
     { group: 'Bản đồ & GIS', items: ['MapLibre GL', 'GeoJSON / KML', 'React Flow'] },
-    { group: 'Nghiên cứu & AI (R&D)', items: ['MCP Server', 'Claude API', 'Thử nghiệm công nghệ mới'] },
+    { group: 'Nghiên cứu & AI (R&D)', items: ['MCP Server', 'Claude API', 'Chatbot Zalo', 'Thử nghiệm công nghệ mới'] },
     { group: 'Tự động hóa & RPA', items: ['UiPath', 'Google Apps Script', 'Telegram / Zalo Bot'] },
     { group: 'Dữ liệu & Low-code', items: ['Looker Studio', 'Recharts', 'AppSheet', 'Google Workspace'] },
   ],
   projects: [
     { name: 'NZ OPS · Quản lý vận hành viễn thông', lane: 'erp', org: 'Công ty TNHH Thương mại và Dịch vụ NZ · 50 – 300 nhân sự sử dụng', period: '08/2026 – Nay',
-      tech: 'NestJS · Prisma · PostgreSQL · Next.js 16 · MapLibre GL · React Flow · Expo SDK 54', points: [
-      'Thiết kế và phát triển trọn bộ API + Web quản trị + App hiện trường (3 dự án tách rời, thống nhất hợp đồng API).',
+      tech: 'NestJS · Prisma · PostgreSQL · Next.js 16 · MapLibre GL · React Flow · Expo SDK 58', points: [
+      'Thiết kế và phát triển trọn bộ API, web quản trị, app hiện trường và bản desktop (Tauri); có cổng MCP cho AI.',
       'Quản lý hạ tầng cáp quang trên bản đồ số; sơ đồ core hàn nối trực quan; quản lý kho vật tư (nhập – xuất – tồn).',
       'Phân quyền theo vai trò, ghi nhật ký toàn bộ thao tác thay đổi dữ liệu.',
       'App hiện trường đã phát hành trên Google Play và App Store.' ] },
     { name: 'NZ ERP · Hệ thống ERP viễn thông (Web + Mobile)', lane: 'erp', org: 'Công ty TNHH Thương mại và Dịch vụ NZ · 50 – 300 nhân sự sử dụng', period: '07/2025 – Nay',
-      tech: 'Next.js 16 · React 19 · TypeScript · PostgreSQL · Prisma · MapLibre GL · React Flow · Expo SDK 54 · TanStack Query', points: [
-      'Quản lý dự án thi công cáp quang; kiểm soát kho vật tư (nhập – xuất – tồn, đề xuất mượn/cấp thiết bị).',
-      'Số hóa và định vị tuyến cáp trên bản đồ GIS (GeoJSON/KML); tự động vẽ sơ đồ hàn nối bằng React Flow.',
-      'Tự động tính lương sản phẩm, phụ cấp, phạt cho các tổ đội (kéo cáp, hàn) theo khối lượng nghiệm thu thực tế.',
-      'App kỹ sư hiện trường: báo cáo kéo cáp kèm ảnh và GPS; chấm công bằng ảnh khuôn mặt + định vị; Offline Queue tự đồng bộ (Cloudinary, MinIO) khi có mạng lại.',
-      'Chấm công, nghỉ phép, quản lý kho, AuditLog toàn bộ API.',
-      'App mobile đã phát hành trên Google Play và App Store.' ] },
+      tech: 'Next.js 16 · React 19 · TypeScript · PostgreSQL · Prisma · MapLibre GL · React Flow · Expo SDK 58 · TanStack Query', points: [
+      'Quản lý dự án thi công cáp quang, kho vật tư, tài sản, thu chi; AuditLog toàn bộ API.',
+      'Số hóa tuyến cáp trên bản đồ GIS (GeoJSON/KML); tự động vẽ sơ đồ hàn nối bằng React Flow.',
+      'Chấm công bằng khuôn mặt + GPS, nghỉ phép; tự tính lương sản phẩm, phụ cấp, phạt theo khối lượng nghiệm thu.',
+      'App hiện trường làm việc offline và tự đồng bộ khi có mạng; đã phát hành trên Google Play và App Store.' ] },
     { name: 'DatNgop.com · Định giá và tìm bất động sản ngộp bằng AI', lane: 'erp', org: 'Thực hiện cho Công ty TNHH Dịch vụ Thẩm định giá AV Việt Nam · hơn 1.000 người dùng và khách hàng', period: '2026 – Nay',
       tech: '3.079+ hồ sơ định giá · 14 nghìn+ tuyến đường giá đất Nhà nước · 55 nghìn+ vị trí giá đất · 63 tỉnh cũ và 34 tỉnh mới', points: [
-      'Định giá tài sản tự động bằng AI; tra cứu bảng giá đất Nhà nước; bản đồ đơn giá/m²; tìm nhà đất ngộp theo vị trí thực.',
-      'Xây MCP server cho Claude: tra giá Nhà nước, kiểm tra tài sản so sánh, nhập tin vào hàng chờ duyệt. Khóa API giới hạn quyền, có hạn dùng, ghi nhật ký mọi lần gọi.' ] },
+      'Nền tảng NestJS + Next.js: định giá tài sản tự động bằng AI; tra cứu bảng giá đất Nhà nước; bản đồ đơn giá/m²; tìm nhà đất ngộp theo vị trí thực.',
+      'Xây MCP server cho Claude: tra giá Nhà nước, kiểm tra tài sản so sánh, nhập tin vào hàng chờ duyệt. Khóa API giới hạn quyền, có hạn dùng, ghi nhật ký mọi lần gọi.',
+      'Nhân viên AI tư vấn, khảo sát khách qua Zalo, Telegram: báo phí tạm tính, hỏi nốt thông tin còn thiếu, ghi hồ sơ cho nhân viên.' ] },
+    { name: 'GB · Hệ thống quản trị doanh nghiệp', lane: 'erp', org: 'Sản phẩm tự phát triển', period: '10/2026 – Nay',
+      tech: 'NestJS 12 · Prisma 7 · PostgreSQL · Next.js 16 · PWA', points: [
+      'Quản lý nhân sự, chấm công, đơn hàng, thu chi, kho, thầu, hợp đồng và tài sản trên một hệ thống.',
+      'Hơn 120 màn hình web, cài được như ứng dụng (PWA).' ] },
     { name: 'Hệ thống quản trị tập đoàn WOWS', lane: 'erp', org: 'Công ty Cổ phần Tập đoàn WOWS · R&D Tech Lead', period: '12/2023 – 06/2025', points: [
       'Quản lý Hành chính Nhân sự: tuyển dụng, hợp đồng lao động điện tử, theo dõi phép năm, cấu hình BHXH, tự tính thuế TNCN.',
       'Quản trị Tài chính & Doanh thu (đối tác Sóng Thần): ghi nhận doanh thu, kiểm soát chi phí, báo cáo tài chính.',
@@ -95,6 +99,12 @@ export const cv: CvData = {
       'Phân quyền ma trận (RBAC) từ giao diện đến API Middleware; bảng dữ liệu lớn có lọc, phân trang, xuất/nhập Excel.' ] },
   ],
   otherProjects: [
+    'SeedMint (10/2026): công cụ mã nguồn mở tạo dữ liệu mẫu từ schema Prisma/SQL/Zod; seedmint.vercel.app.',
+    'LiteDB Studio (11/2026): ứng dụng macOS quản trị SQLite (Rust, Tauri, React), đang phát triển giai đoạn đầu.',
+    'NZ MAP (10/2026): PWA vẽ bản đồ và sơ đồ đấu nối, không cần máy chủ.',
+    'DinhgiaAV (09–12/2026): làm lại website tin đăng, giữ nguyên URL đã được Google index.',
+    'App báo giá phần mềm (07/2026): quản lý khách hàng, báo giá, đơn hàng, xuất PDF.',
+    'AP ERP, quản lý lệnh sản xuất, app quản lý xe nâng, cổng việc làm Job Qualified World.',
     'Hệ thống quản lý kho và kiểm kê cho chuỗi Mỳ cay Yagami, triển khai tại các chi nhánh Rạch Sỏi, Mỹ Phước, Ô Môn, Cao Lãnh, Cái Tắc.',
     'CRM chăm sóc khách hàng cho Công ty TNHH Thương mại Tân Loan, đại lý ủy nhiệm chính thức thứ 16 của Honda Việt Nam (thương hiệu Honda Ôtô Đắk Lắk – Buôn Ma Thuột).',
     'Quản lý sản xuất cho Công ty HGPT Steel (hgptsteel.com).',

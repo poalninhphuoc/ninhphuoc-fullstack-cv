@@ -37,31 +37,35 @@ export const cv: CvData = {
       'Rolled out to 100–300 field construction staff, cutting administrative processing time by 70%.' ] },
   ],
   skills: [
-    { group: 'Full-stack Web & Mobile', items: ['Next.js', 'React 19', 'TypeScript', 'NestJS', 'Prisma', 'PostgreSQL', 'MongoDB', 'Tailwind · Shadcn UI', 'React Native · Expo'] },
+    { group: 'Full-stack Web & Mobile', items: ['Next.js', 'React 19', 'TypeScript', 'NestJS', 'Prisma', 'PostgreSQL', 'MongoDB', 'Tailwind · Shadcn UI', 'TanStack Query', 'React Native · Expo'] },
+    { group: 'Desktop', items: ['Tauri', 'Rust'] },
     { group: 'Maps & GIS', items: ['MapLibre GL', 'GeoJSON / KML', 'React Flow'] },
-    { group: 'Research & AI (R&D)', items: ['MCP Server', 'Claude API', 'Experimenting with new tech'] },
+    { group: 'Research & AI (R&D)', items: ['MCP Server', 'Claude API', 'Zalo chatbot', 'Experimenting with new tech'] },
     { group: 'Automation & RPA', items: ['UiPath', 'Google Apps Script', 'Telegram / Zalo Bot'] },
     { group: 'Data & Low-code', items: ['Looker Studio', 'Recharts', 'AppSheet', 'Google Workspace'] },
   ],
   projects: [
     { name: 'NZ OPS · Telecom operations management', lane: 'erp', org: 'NZ Trading and Services Co., Ltd · 50–300 users', period: '08/2026 – Present',
-      tech: 'NestJS · Prisma · PostgreSQL · Next.js 16 · MapLibre GL · React Flow · Expo SDK 54', points: [
-      'Designed and built the full API + admin web + field app (3 separate projects sharing one API contract).',
+      tech: 'NestJS · Prisma · PostgreSQL · Next.js 16 · MapLibre GL · React Flow · Expo SDK 58', points: [
+      'Designed and built the API, admin web, field app and desktop app (Tauri), plus an MCP gateway for AI.',
       'Fiber-optic infrastructure on a digital map; visual splice/core diagrams; warehouse management (in – out – stock).',
       'Role-based permissions; every data change is logged.',
       'Field app published on Google Play and the App Store.' ] },
     { name: 'NZ ERP · Telecom ERP system (Web + Mobile)', lane: 'erp', org: 'NZ Trading and Services Co., Ltd · 50–300 users', period: '07/2025 – Present',
-      tech: 'Next.js 16 · React 19 · TypeScript · PostgreSQL · Prisma · MapLibre GL · React Flow · Expo SDK 54 · TanStack Query', points: [
-      'Fiber-optic construction project management; warehouse control (in – out – stock, equipment borrow/issue requests).',
-      'Digitized and located cable routes on a GIS map (GeoJSON/KML); splice diagrams drawn automatically with React Flow.',
-      'Automatic piece-rate pay, allowances and penalties for crews (cable pulling, splicing) based on accepted work volume.',
-      'Field engineer app: cable-pulling reports with photos and GPS; face-photo + location attendance; Offline Queue that syncs (Cloudinary, MinIO) when back online.',
-      'Attendance, leave, warehouse, and AuditLog across the whole API.',
-      'Mobile apps published on Google Play and the App Store.' ] },
+      tech: 'Next.js 16 · React 19 · TypeScript · PostgreSQL · Prisma · MapLibre GL · React Flow · Expo SDK 58 · TanStack Query', points: [
+      'Fiber-optic construction projects, warehouse, assets, income and expenses; AuditLog across the whole API.',
+      'Cable routes digitized on a GIS map (GeoJSON/KML); splice diagrams drawn automatically with React Flow.',
+      'Face + GPS attendance and leave; automatic piece-rate pay, allowances and penalties from accepted work volume.',
+      'Field app works offline and syncs when back online; published on Google Play and the App Store.' ] },
     { name: 'DatNgop.com · AI valuation and distressed real-estate search', lane: 'erp', org: 'Built for AV Vietnam Valuation Services Co., Ltd · 1,000+ users and customers', period: '2026 – Present',
       tech: '3,079+ valuation records · 14k+ state land-price streets · 55k+ land-price locations · 63 old and 34 new provinces', points: [
-      'Automatic AI asset valuation; state land-price lookup; price-per-m² map; distressed property search by real location.',
-      'Built an MCP server for Claude: state price lookup, comparable-asset checks, listing intake into a review queue. Scoped, expiring API keys; every call is logged.' ] },
+      'NestJS + Next.js platform: automatic AI asset valuation; state land-price lookup; price-per-m² map; distressed property search by real location.',
+      'Built an MCP server for Claude: state price lookup, comparable-asset checks, listing intake into a review queue. Scoped, expiring API keys; every call is logged.',
+      'AI employee that advises and surveys customers on Zalo and Telegram: quotes an estimated fee, collects missing details and records the file for staff.' ] },
+    { name: 'GB · Business management system', lane: 'erp', org: 'Self-developed product', period: '10/2026 – Present',
+      tech: 'NestJS 12 · Prisma 7 · PostgreSQL · Next.js 16 · PWA', points: [
+      'HR, attendance, orders, income and expenses, warehouse, bidding, contracts and assets in one system.',
+      'Over 120 web screens, installable as an app (PWA).' ] },
     { name: 'WOWS Group management system', lane: 'erp', org: 'WOWS Group JSC · R&D Tech Lead', period: '12/2023 – 06/2025', points: [
       'HR administration: recruitment, e-contracts, annual leave, social insurance setup, automatic personal income tax.',
       'Finance & revenue (partner Song Than): revenue recognition, cost control, financial reports.',
@@ -95,6 +99,12 @@ export const cv: CvData = {
       'Matrix RBAC from UI to API middleware; large data tables with filtering, pagination, Excel import/export.' ] },
   ],
   otherProjects: [
+    'SeedMint (10/2026): open-source mock data generator from Prisma/SQL/Zod schemas; seedmint.vercel.app.',
+    'LiteDB Studio (11/2026): macOS SQLite manager (Rust, Tauri, React), in early development.',
+    'NZ MAP (10/2026): PWA for drawing maps and connection diagrams, no server required.',
+    'DinhgiaAV (09–12/2026): rebuilt a listings website while keeping the Google-indexed URLs.',
+    'Software quotation app (07/2026): customers, quotes, orders, PDF export.',
+    'AP ERP, production order management, forklift management app, Job Qualified World job portal.',
     'Warehouse and inventory system for the Mỳ cay Yagami chain, deployed at Rạch Sỏi, Mỹ Phước, Ô Môn, Cao Lãnh and Cái Tắc branches.',
     'Customer-care CRM for Tan Loan Trading Co., Ltd, the 16th official Honda Vietnam dealer (Honda Ôtô Đắk Lắk – Buôn Ma Thuột).',
     'Production management for HGPT Steel (hgptsteel.com).',

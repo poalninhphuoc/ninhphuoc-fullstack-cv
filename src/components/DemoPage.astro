@@ -1,0 +1,27 @@
+---
+import type { CvData } from '../data/types';
+import Base from '../layouts/Base.astro';
+import Gallery from './Gallery.astro';
+import VideoSlider from './VideoSlider.astro';
+import { introSlides } from '../data/media';
+interface Props { cv: CvData }
+const { cv } = Astro.props;
+const vi = cv.lang === 'vi';
+const heading = vi ? 'Giải pháp & demo' : 'Solutions & demos';
+const btn = 'lift rounded-full border border-zinc-300 px-4 py-1.5 text-sm font-medium dark:border-zinc-700';
+---
+<Base cv={cv} page="demo/" heading={heading}>
+  <main class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-14">
+    <nav class="mb-10 flex justify-between gap-3">
+      <a class={btn} href={vi ? '/' : '/en/'}>← CV</a>
+      <a class={btn} href={vi ? '/en/demo/' : '/demo/'}>{cv.ui.switchLang}</a>
+    </nav>
+    <h1 class="rise mb-3 text-5xl font-extrabold tracking-tight">{heading}</h1>
+    <p class="rise mb-10 max-w-2xl text-zinc-600 dark:text-zinc-400">{vi ? 'Mỗi dự án: vấn đề gì, giải quyết thế nào. Vuốt hoặc bấm mũi tên để đổi video, bấm ảnh để xem lớn.' : 'What each project solves and how. Swipe or use the arrows to switch videos, tap a screenshot to enlarge.'}</p>
+    <div class="stage rise mb-12">
+      <VideoSlider slides={introSlides(cv.lang, '')} lang={cv.lang} label={vi ? 'Video giới thiệu dự án' : 'Project intro videos'} />
+    </div>
+    <Gallery lang={cv.lang} />
+    <p class="text-sm text-zinc-500">{vi ? 'Muốn dùng thử bản demo? Liên hệ' : 'Want to try the demo? Contact'} <a class="text-accent underline dark:text-blue-400" href={`mailto:${cv.contact.email}`}>{cv.contact.email}</a></p>
+  </main>
+</Base>

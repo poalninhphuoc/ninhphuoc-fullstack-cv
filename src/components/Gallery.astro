@@ -1,0 +1,75 @@
+---
+import { existsSync } from 'node:fs';
+import { media, type MediaGroup, type Slide } from '../data/media';
+import VideoSlider from './VideoSlider.astro';
+import Shots from './Shots.astro';
+interface Props { lang: 'vi' | 'en' }
+const { lang } = Astro.props;
+const cap = 'mt-1 text-xs text-zinc-500 dark:text-zinc-400';
+// video hướng dẫn tiếng Anh chưa dựng thì dùng tạm bản tiếng Việt
+const hd = (id: string) => (lang === 'en' && existsSync(`public/video/hd-${id}-mobile-en.mp4`) ? '-en' : '');
+const vi = lang === 'vi';
+const phone = vi ? 'trên điện thoại' : 'on a phone';
+const guideSlide = (h: NonNullable<MediaGroup['guides']>[number], mobile: boolean): Slide => {
+  const file = `/video/hd-${h.id}${mobile ? '-mobile' : ''}${hd(h.id)}`;
+  const title = h.title[lang] + (lang === 'en' && !hd(h.id) ? ' (in Vietnamese)' : '');
+  return { src: `${file}.mp4`, poster: `${file}.jpg`, title, tab: h.title[lang].replace(/^(Hướng dẫn|How to) /, '') };
+};
+const clips = (g: MediaGroup): Slide[] => [
+  ...(g.guides ?? []).map((h) => guideSlide(h, false)),
+  ...(g.videos ?? []).map((v) => ({ src: v.src, poster: v.poster!, title: v.label[lang], tab: vi ? 'Quay màn hình' : 'Screen recording' })),
+];
+---
+<section class="mb-12" aria-labelledby="gallery">
+  <h2 id="gallery" class="sec mb-3 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">{lang === 'vi' ? 'Sản phẩm & demo' : 'Products & demos'}</h2>
+  <p class="mb-5 text-sm text-zinc-500 dark:text-zinc-400">{lang === 'vi' ? 'Ảnh và video dùng dữ liệu mẫu hoặc hình vẽ minh hoạ.' : 'Sample data and illustrations only. Interfaces are in their original language.'}</p>
+  <div class="space-y-12">
+    {media.map((g) => (
+      <article id={g.id} class="rise border-t border-zinc-300 pt-6 dark:border-zinc-800">
+        {g.featured && <p class="mb-2 inline-block rounded bg-accent px-2 py-0.5 font-mono text-xs font-bold uppercase text-white">{lang === 'vi' ? 'Demo nổi bật' : 'Featured demo'}</p>}
+        <h3 class={g.featured ? 'text-3xl font-extrabold' : 'font-semibold'}>{g.title[lang]}</h3>
+        <p class={`mb-3 ${cap}`}>{g.note?.[lang]}</p>
+        {g.solution && (
+          <ul class="mb-4 grid gap-2 sm:grid-cols-3">
+            {g.solution.map((x) => <li class="border-t border-accent pt-2 text-sm">{x[lang]}</li>)}
+          </ul>
+        )}
+        {g.chat && (
+          <div class="mb-4 border-l-2 border-zinc-300 pl-4 dark:border-zinc-700">
+            <p class="mb-3 text-sm font-semibold">{lang === 'vi' ? 'Cách hoạt động (hội thoại mẫu, dữ liệu giả)' : 'How it works (sample conversation, made-up data)'}</p>
+            <ol class="flex flex-col gap-2">
+              {g.chat.map((c) => (
+                <li class={`max-w-[85%] ${c.ai ? 'self-end text-right' : 'self-start'}`}>
+                  {c.step && <span class="mb-0.5 block font-mono text-[11px] uppercase text-accent dark:text-blue-400">{c.step[lang]}</span>}
+                  <span class={`inline-block rounded-2xl px-4 py-2 text-left text-sm ${c.ai ? 'bg-accent text-white' : 'bg-zinc-200 dark:bg-zinc-700'}`}>{c.text[lang]}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+        {clips(g).length > 0 && (
+          <div class="stage mb-4">
+            <p class="mb-3 text-sm font-semibold">{vi ? 'Video hướng dẫn trên máy tính (dữ liệu mẫu)' : 'Desktop walkthroughs (sample data)'}</p>
+            <VideoSlider slides={clips(g)} lang={lang} label={`${g.title[lang]}: ${vi ? 'video hướng dẫn' : 'walkthroughs'}`} />
+          </div>
+        )}
+        {g.guides && (
+          <div class="stage mb-4">
+            <p class="mb-3 text-sm font-semibold">{vi ? 'Cùng thao tác' : 'Same tasks'} {phone}</p>
+            <VideoSlider portrait slides={g.guides.map((h) => guideSlide(h, true))} lang={lang} label={`${g.title[lang]}: ${phone}`} />
+          </div>
+        )}
+        {(g.web || g.mobile) && (
+          <Shots lang={lang} items={[...(g.web ?? []), ...(g.mobile ?? [])].map((m) => ({ src: m.src, label: m.label[lang] }))} />
+        )}
+      </article>
+    ))}
+  </div>
+  <dialog class="lightbox" id="lightbox" aria-label={vi ? 'Xem ảnh lớn' : 'Full-size image'}>
+    <img alt="" />
+    <button type="button" class="lb-btn lb-close" data-close aria-label={vi ? 'Đóng' : 'Close'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+    <button type="button" class="lb-btn lb-prev" data-step="-1" aria-label={vi ? 'Ảnh trước' : 'Previous image'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg></button>
+    <button type="button" class="lb-btn lb-next" data-step="1" aria-label={vi ? 'Ảnh sau' : 'Next image'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></button>
+    <p class="lb-cap" data-lb-cap aria-live="polite"></p>
+  </dialog>
+</section>

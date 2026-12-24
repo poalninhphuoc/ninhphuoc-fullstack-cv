@@ -1,0 +1,93 @@
+---
+interface Props { items: { src: string; label: string }[]; lang: 'vi' | 'en' }
+const { items, lang } = Astro.props;
+const vi = lang === 'vi';
+const [first] = items;
+const many = items.length > 1;
+---
+<div class="shots" data-shots>
+  <div class="shots-main">
+    <a class="shot shots-big" data-shot href={first.src} title={vi ? 'Xem lớn' : 'Enlarge'}><img src={first.src} alt={first.label} loading="lazy" /></a>
+    {many && (
+      <>
+        <button type="button" class="shots-arrow left-2" data-step="-1" aria-label={vi ? 'Ảnh trước' : 'Previous image'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg></button>
+        <button type="button" class="shots-arrow right-2" data-step="1" aria-label={vi ? 'Ảnh sau' : 'Next image'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></button>
+      </>
+    )}
+  </div>
+  <p class="shots-cap"><span data-cap aria-live="polite">{first.label}</span>{many && <span class="font-mono tabular-nums"><b data-n>1</b>/{items.length}</span>}</p>
+  {many && (
+    <div class="shots-thumbs">
+      {items.map((m, i) => <a class="shots-thumb" data-thumb href={m.src} title={m.label} aria-current={i === 0 ? 'true' : undefined}><img src={m.src} alt={m.label} loading="lazy" /></a>)}
+    </div>
+  )}
+</div>
+
+<script>
+  // một bộ lắng nghe cho mọi gallery và khung xem lớn; chạy ở pha capture để trước ClientRouter
+  let open: HTMLElement | null = null; // gallery đang được xem lớn
+  const thumbs = (g: HTMLElement) => [...g.querySelectorAll<HTMLAnchorElement>('[data-thumb]')];
+  const index = (g: HTMLElement) => Math.max(0, thumbs(g).findIndex((t) => t.hasAttribute('aria-current')));
+  const dialog = () => document.getElementById('lightbox') as HTMLDialogElement | null;
+
+  const fill = (g: HTMLElement) => {
+    const box = dialog()!;
+    const big = g.querySelector<HTMLImageElement>('.shots-big img')!;
+    const img = box.querySelector('img')!;
+    img.src = g.querySelector<HTMLAnchorElement>('.shots-big')!.href; img.alt = big.alt;
+    const n = thumbs(g).length;
+    box.querySelector('[data-lb-cap]')!.textContent = n ? `${big.alt} · ${index(g) + 1}/${n}` : big.alt;
+    box.querySelectorAll<HTMLElement>('[data-step]').forEach((b) => (b.hidden = !n));
+  };
+  const select = (g: HTMLElement, i: number) => {
+    const list = thumbs(g);
+    if (!list.length) return;
+    const k = (i + list.length) % list.length, t = list[k];
+    const big = g.querySelector<HTMLAnchorElement>('.shots-big')!;
+    big.href = t.href;
+    const img = big.querySelector('img')!;
+    img.src = t.href; img.alt = t.title;
+    g.querySelector('[data-cap]')!.textContent = t.title;
+    g.querySelector('[data-n]')!.textContent = String(k + 1);
+    list.forEach((x, j) => x.toggleAttribute('aria-current', j === k));
+    const rail = t.parentElement!;
+    rail.scrollTo({ left: t.offsetLeft - (rail.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+    if (open === g) fill(g);
+  };
+
+  document.addEventListener('click', (e) => {
+    const el = e.target as HTMLElement, box = dialog();
+    if (!box || e.metaKey || e.ctrlKey) return;
+    const g = el.closest<HTMLElement>('[data-shots]') ?? (box.open ? open : null);
+    const step = el.closest<HTMLElement>('[data-step]');
+    const thumb = el.closest<HTMLAnchorElement>('[data-thumb]');
+    if (box.open) {
+      // bấm ảnh lớn thì qua ảnh sau, bấm nền hoặc nút đóng thì thoát
+      if (step) select(g!, index(g!) + Number(step.dataset.step));
+      else if (el.tagName === 'IMG' && thumbs(g!).length) select(g!, index(g!) + 1);
+      else { box.close(); open = null; }
+      return;
+    }
+    if (!g) return;
+    if (step) select(g, index(g) + Number(step.dataset.step));
+    else if (thumb) { e.preventDefault(); select(g, thumbs(g).indexOf(thumb)); }
+    else if (el.closest('[data-shot]')) { e.preventDefault(); open = g; fill(g); box.showModal(); }
+  }, true);
+
+  document.addEventListener('keydown', (e) => {
+    if (!open || !dialog()?.open || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    e.preventDefault(); select(open, index(open) + (e.key === 'ArrowLeft' ? -1 : 1));
+  });
+
+  // vuốt ngang để đổi ảnh, cả ở khung nhỏ lẫn khung xem lớn
+  let x0: number | null = null;
+  document.addEventListener('touchstart', (e) => {
+    x0 = e.touches.length === 1 && (e.target as HTMLElement).closest('.shots-main, #lightbox') ? e.touches[0].clientX : null;
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    const g = dialog()?.open ? open : (e.target as HTMLElement).closest<HTMLElement>('[data-shots]');
+    if (g && Math.abs(dx) > 45) { e.preventDefault(); select(g, index(g) + (dx < 0 ? 1 : -1)); }
+  });
+</script>
