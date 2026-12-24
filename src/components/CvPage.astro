@@ -52,51 +52,13 @@ const logo = (name: string) => {
   // very dark brand colours vanish on the dark theme: use the text colour instead
   return { path: ic.path as string, color: (0.299 * r + 0.587 * g + 0.114 * b) / 255 < 0.28 ? 'currentColor' : `#${ic.hex}` };
 };
-const repo = 'https://github.com/poalninhphuoc/ninhphuoc-fullstack-cv';
-const srcLabel = cv.lang === 'vi' ? 'Mã nguồn' : 'Source code';
 const dot = 'tl-dot absolute top-[7px] h-3 w-3 rounded-full bg-accent ring-4 ring-paper dark:bg-blue-400 dark:ring-night';
 const h2 = 'sec text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-5';
-const dockSocial = cv.socials.filter((x) => x.network === 'github').slice(0, 1).concat(cv.socials.filter((x) => x.network === 'facebook').slice(0, 1));
-const dk = 'lift flex flex-col whitespace-nowrap items-center gap-0.5 rounded-2xl py-1 hover:text-ink dark:hover:text-white';
-const ob = 'absolute left-0 top-0 flex h-11 w-11 items-center justify-center rounded-full bg-ink text-[13px] font-semibold text-white shadow-lg ring-2 ring-white/60';
-const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[13px] font-semibold text-white hover:bg-white/25';
 ---
 <Base cv={cv}>
   <div class="relative isolate overflow-x-clip">
-  <main id="top" class="mx-auto max-w-3xl px-4 py-6 pb-28 sm:px-6 sm:py-20 sm:pr-28 sm:pb-20 min-[880px]:pr-6">
+  <main id="top" class="mx-auto max-w-3xl px-4 py-6 pb-28 sm:px-6 sm:py-20 sm:pr-28 sm:pb-20 min-[1000px]:pr-6">
     <Toc items={toc} lang={cv.lang} half={24.5} />
-
-    <nav class="no-print fixed top-1/2 z-30 hidden -translate-y-1/2 sm:flex flex-col items-center gap-1.5 rounded-full bg-ink p-1.5 shadow-xl ring-1 ring-white/20 sm:right-12" aria-label="Tools">
-      <a class={rb} data-lang href={cv.ui.langHref} hreflang={cv.lang === 'vi' ? 'en' : 'vi'} title={cv.ui.switchLang} aria-label={cv.ui.switchLang}>{cv.lang === 'vi' ? 'EN' : 'VI'}</a>
-      <button data-theme class={rb} type="button" title="Theme" aria-label="Toggle theme">◐</button>
-      <button id="print" class={rb} type="button" title={cv.ui.print} aria-label={cv.ui.print}><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg></button>
-      <a class={rb} href={repo} target="_blank" rel="noopener" title={srcLabel} aria-label={srcLabel}><SocialIcon network="github" class="h-[18px] w-[18px]" /></a>
-      <a class={`${rb} !bg-white !text-ink`} href={cv.pdf} download title={cv.ui.downloadCv} aria-label={cv.ui.downloadCv}><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a>
-    </nav>
-
-    <!-- Mobile bottom dock: 5 equal slots, the middle one holds the raised round button -->
-    <nav class="no-print fixed inset-x-3 bottom-3 z-30 sm:hidden" aria-label="Dock">
-      <div class="glass dock relative grid h-16 grid-cols-5 items-end rounded-2xl pb-1.5 text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">
-        {dockSocial.map((so) => (
-          <a class={dk} href={so.href} target="_blank" rel="me noopener" aria-label={so.label}><SocialIcon network={so.network} class="h-5 w-5" />{so.network === 'github' ? 'GitHub' : 'Facebook'}</a>
-        ))}
-        <span aria-hidden="true"></span>
-        <a class={dk} href={`tel:${cv.contact.phone.replace(/\s/g, '')}`}><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>{cv.lang === 'vi' ? 'Gọi' : 'Call'}</a>
-        <a class={dk} href={cv.pdf} download><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>CV</a>
-        <a class="lift absolute -top-5 left-1/2 flex h-14 w-14 -translate-x-1/2 items-center justify-center rounded-full bg-ink text-white shadow-xl ring-4 ring-paper dark:ring-night" href={`mailto:${cv.contact.email}`} aria-label="Email"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.5l7 3 3 7z"/></svg></a>
-      </div>
-    </nav>
-
-    <!-- Mobile orbit menu: half-hidden round button; tap and the actions fan out in an arc -->
-    <div id="edge" class="no-print fixed top-[42%] z-30 h-11 w-11 -translate-y-1/2 transition-[right] duration-300 sm:hidden" style="right:-22px">
-      <a class={`${ob} orb-i`} style="--x:-27px;--y:-64px;--d:90ms" data-lang href={cv.ui.langHref} hreflang={cv.lang === 'vi' ? 'en' : 'vi'} aria-label={cv.ui.switchLang} title={cv.ui.switchLang}>{cv.lang === 'vi' ? 'EN' : 'VI'}</a>
-      <button data-theme type="button" class={`${ob} orb-i`} style="--x:-65px;--y:-26px;--d:60ms" aria-label="Toggle theme" title="Theme">◐</button>
-      <a class={`${ob} orb-i`} style="--x:-65px;--y:26px;--d:30ms" href={repo} target="_blank" rel="noopener" aria-label={srcLabel} title={srcLabel}><SocialIcon network="github" class="h-[18px] w-[18px]" /></a>
-      <a class={`${ob} orb-i`} style="--x:-27px;--y:64px;--d:0ms" href="#top" aria-label="Top" title="Top"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></a>
-      <button id="edge-btn" type="button" class="absolute inset-0 flex items-center justify-center rounded-full bg-ink text-white shadow-xl ring-2 ring-white/60" aria-expanded="false" aria-label="Menu">
-        <svg id="edge-ico" class="h-5 w-5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
-      </button>
-    </div>
 
     <!-- Mobile hero (link-in-bio style) -->
     <div class="sm:hidden">
@@ -287,61 +249,9 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cv: { finishers: (() => void)[]; revealAll: () => void } = { finishers: [], revealAll: () => {} };
     // global listeners are bound once; page content is re-initialised on every (client-side) page load
-    document.addEventListener('click', (e) => {
-      const edge = document.getElementById('edge');
-      if (!edge) return;
-      if (!edge.contains(e.target as Node) || (e.target as HTMLElement).closest('.orb-i')) {
-        edge.style.right = '-22px'; edge.classList.remove('open');
-        const ei = document.getElementById('edge-ico'); if (ei) ei.style.transform = '';
-        document.getElementById('edge-btn')?.setAttribute('aria-expanded', 'false');
-      }
-    });
     addEventListener('beforeprint', () => { cv.revealAll(); cv.finishers.forEach((f) => f()); });
     const init = () => {
       if (reduce) document.querySelectorAll('svg').forEach((v) => v.pauseAnimations?.());
-
-      // theme toggle: circular reveal growing from the clicked button (View Transitions), plain fade fallback
-      const applyTheme = () => {
-        const dark = root.classList.toggle('dark');
-        localStorage.setItem('theme', dark ? 'dark' : 'light');
-      };
-      document.querySelectorAll<HTMLElement>('[data-theme]').forEach((b) => b.addEventListener('click', () => {
-        if (reduce || !document.startViewTransition) {
-          root.classList.add('theme-anim'); applyTheme();
-          setTimeout(() => root.classList.remove('theme-anim'), 600);
-          return;
-        }
-        const r = b.getBoundingClientRect();
-        const x = r.left + r.width / 2, y = r.top + r.height / 2;
-        const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-        const vt = document.startViewTransition(applyTheme);
-        vt.ready.then(() => root.animate(
-          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
-          { duration: 650, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' },
-        ));
-      }));
-      document.getElementById('print')?.addEventListener('click', () => window.print());
-
-      // mobile edge handle
-      const edge = document.getElementById('edge'), eb = document.getElementById('edge-btn'), ei = document.getElementById('edge-ico');
-      const setEdge = (open: boolean) => {
-        if (!edge || !eb || !ei) return;
-        edge.style.right = open ? '12px' : '-22px';
-        edge.classList.toggle('open', open);
-        ei.style.transform = open ? 'rotate(180deg)' : ''; eb.setAttribute('aria-expanded', String(open));
-      };
-      eb?.addEventListener('click', (e) => { e.stopPropagation(); setEdge(eb.getAttribute('aria-expanded') !== 'true'); });
-
-      // language switch: keep scroll position and skip the intro replay on the next page
-      document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach((a) => a.addEventListener('click', () => {
-        sessionStorage.setItem('keep', String(scrollY));
-      }));
-      const keepY = sessionStorage.getItem('keep');
-      if (keepY !== null) {
-        sessionStorage.removeItem('keep');
-        root.classList.add('keep');
-        scrollTo({ top: Number(keepY), behavior: 'instant' });
-      }
 
       // reveal on scroll
       const revealAll = () => document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
@@ -359,7 +269,7 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
 
       // typing effect (layout stays stable: untyped rest is transparent, not removed)
       const finishers: (() => void)[] = [];
-      if (!reduce && keepY === null) {
+      if (!reduce && !root.classList.contains('keep')) {
         document.querySelectorAll<HTMLElement>('[data-type]').forEach((el, n) => {
           const full = el.textContent ?? '';
           const shown = document.createElement('span'); shown.className = 'typing';

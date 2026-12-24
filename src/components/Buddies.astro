@@ -64,6 +64,8 @@ const buddies = [
   :global(html.has-rope #rope) { display: block; }
   :global(html.has-rope) { scrollbar-width: none; }
   :global(html.has-rope::-webkit-scrollbar) { display: none; }
+  /* thu cửa sổ xuống cỡ điện thoại thì cất dây */
+  @media (max-width: 639px) { :global(html.has-rope #rope) { display: none; } }
   .line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: currentColor; opacity: .25; }
   .man { position: absolute; top: 0; left: 0; width: 40px; height: 66px; transform-origin: 50% 0; }
   .man svg { width: 100%; height: 100%; overflow: visible; }

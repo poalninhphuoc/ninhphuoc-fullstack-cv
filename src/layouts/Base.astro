@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Tools from '../components/Tools.astro';
 import Buddies from '../components/Buddies.astro';
 import { ClientRouter } from 'astro:transitions';
 import type { CvData } from '../data/types';
@@ -58,5 +59,6 @@ const jsonLd = {
     <div class="paper" aria-hidden="true"></div>
     <Buddies />
     <slot />
+    <Tools cv={cv} page={page} />
   </body>
 </html>
