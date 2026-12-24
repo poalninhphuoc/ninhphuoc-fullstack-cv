@@ -24,8 +24,8 @@ const clips = (g: MediaGroup): Slide[] => [
   <h2 id="gallery" class="sec mb-3 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">{lang === 'vi' ? 'Sản phẩm & demo' : 'Products & demos'}</h2>
   <p class="mb-5 text-sm text-zinc-500 dark:text-zinc-400">{lang === 'vi' ? 'Ảnh và video dùng dữ liệu mẫu hoặc hình vẽ minh hoạ.' : 'Sample data and illustrations only. Interfaces are in their original language.'}</p>
   <div class="space-y-12">
-    {media.map((g) => (
-      <article id={g.id} class="rise border-t border-zinc-300 pt-6 dark:border-zinc-800">
+    {media.map((g, i) => (
+      <article id={g.id ?? `sp-${i}`} class="rise border-t border-zinc-300 pt-6 dark:border-zinc-800">
         {g.featured && <p class="mb-2 inline-block rounded bg-accent px-2 py-0.5 font-mono text-xs font-bold uppercase text-white">{lang === 'vi' ? 'Demo nổi bật' : 'Featured demo'}</p>}
         <h3 class={g.featured ? 'text-3xl font-extrabold' : 'font-semibold'}>{g.title[lang]}</h3>
         <p class={`mb-3 ${cap}`}>{g.note?.[lang]}</p>

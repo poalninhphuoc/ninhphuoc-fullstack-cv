@@ -1,0 +1,299 @@
+---
+// Nhân vật SVG sống ở lớp nền (dưới nội dung): tự làm việc, chụp kéo quăng được, ngã rồi tự đứng dậy.
+const buddies = [
+  { id: 'dev', shirt: '#2563eb', job: 'type' },
+  { id: 'tech', shirt: '#4a8c82', job: 'splice' },
+  { id: 'bot', shirt: '#64748b', job: 'scan' },
+];
+---
+<!-- thằng đu dây thay cho thanh cuộn (chỉ máy tính có chuột) -->
+<div id="rope" class="no-print text-ink dark:text-zinc-200" aria-hidden="true">
+  <i class="line"></i>
+  <div class="man">
+    <svg viewBox="0 0 40 66" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 2 8 14M20 2l5 26M17 45 8 52l9 5M22 45l10 5-8 10" />
+      <path d="M13 27q7-4 14 0l-4 19h-6z" fill="#4a8c82" />
+      <circle cx="16" cy="19" r="8" class="fill-paper dark:fill-night" />
+      <path d="M8 17a8 8 0 0 1 16 0z" fill="#f59e0b" />
+      <path d="M13 20v1M18 20v1M14 24q2 1.500 4 0" />
+      <path d="M25 30 20 12" />
+    </svg>
+  </div>
+</div>
+<div id="buddies" class="no-print text-ink dark:text-zinc-200" aria-hidden="true">
+  {buddies.map((b) => (
+    <div class="bd" data-job={b.job}>
+      <span class="bd-say"></span>
+      <svg viewBox="0 0 60 90" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <g data-body>
+          <g data-p="legL"><path d="M30 58v28h8" /></g>
+          <g data-p="legR"><path d="M30 58v28h8" /></g>
+          <g data-p="armL"><path d="M30 38v22" /></g>
+          {b.id === 'bot' ? (
+            <>
+              <rect x="19" y="34" width="22" height="26" rx="7" class="fill-paper dark:fill-night" />
+              <circle cx="30" cy="47" r="4" fill="#2563eb" stroke="none" />
+              <path d="M30 12V5" /><circle cx="30" cy="4" r="2.5" fill="#f59e0b" />
+              <rect x="16" y="12" width="28" height="21" rx="8" class="fill-paper dark:fill-night" />
+              <rect x="21" y="17" width="20" height="10" rx="5" fill="#2563eb" stroke="none" />
+              <path data-eyes d="M27 21v2M35 21v2" stroke="#fff" />
+            </>
+          ) : (
+            <>
+              <path d="M22 35q8-5 16 0l-2 25H24z" fill={b.shirt} />
+              <circle cx="30" cy="21" r="12" class="fill-paper dark:fill-night" />
+              {b.id === 'dev'
+                ? <path d="M18 19q3-14 20-8l5 6q-12 1-25 2z" fill="currentColor" />
+                : <path d="M17 18a13 13 0 0 1 26 0zM40 18h7" fill="#f59e0b" />}
+              <path data-eyes d="M33 22v1.5M39 22v1.5" />
+              <path data-mouth d="M32 27q3 2.5 6 0" />
+            </>
+          )}
+          <g data-p="armR"><path d="M30 38v22" /></g>
+        </g>
+        {b.job === 'type' && <g data-prop><path d="M40 78h17M55 78l4-15" /><path d="M46 71h.01" stroke="#2563eb" /></g>}
+        {b.job === 'splice' && <g data-prop><path d="M2 86q14 4 20-10t22-12q10 1 14 8" stroke="#f59e0b" /><path data-spark d="M46 57l2-6M51 60l6-3M48 67l6 3" stroke="#f59e0b" /></g>}
+        {b.job === 'scan' && <g data-prop><path d="M45 25l14-9M45 25l15 2M45 25l13 13" stroke="#2563eb" stroke-dasharray="2 5" /></g>}
+      </svg>
+    </div>
+  ))}
+</div>
+
+<style>
+  #rope { display: none; position: fixed; top: 0; bottom: 0; right: 0; width: 40px; z-index: 40; cursor: grab; touch-action: none; }
+  :global(html.has-rope #rope) { display: block; }
+  :global(html.has-rope) { scrollbar-width: none; }
+  :global(html.has-rope::-webkit-scrollbar) { display: none; }
+  .line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: currentColor; opacity: .25; }
+  .man { position: absolute; top: 0; left: 0; width: 40px; height: 66px; transform-origin: 50% 0; }
+  .man svg { width: 100%; height: 100%; overflow: visible; }
+  .bd { position: fixed; left: 0; top: 0; width: 56px; height: 84px; z-index: -1; opacity: .55; will-change: transform; }
+  @media (min-width: 640px) { .bd { width: 100px; height: 150px; } }
+  .bd.front { z-index: 60; opacity: 1; }
+  .bd svg { width: 100%; height: 100%; overflow: visible; }
+  .bd-say { position: absolute; bottom: 100%; left: 50%; translate: -50% 0; white-space: nowrap; border: 2px solid currentColor; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+  .bd-say:empty { display: none; }
+  :global(html.bd-grab), :global(html.bd-grab *) { cursor: grabbing !important; user-select: none !important; }
+  :global(html.bd-hover body) { cursor: grab; }
+</style>
+
+<script>
+  let off: (() => void) | undefined;
+  const lines = {
+    vi: { grab: ['Á á á!', 'Thả tui ra!', 'Đang làm mà!', 'Cao quá!'], fly: ['Aaaaa~', 'Bay nè!'], hit: ['Ui da!', 'Gãy lưng rồi…', 'Sao đầy trời…'], mad: ['Ai quăng tui?!', 'Mách sếp nha!', 'Tính lương thêm đó!'], trip: ['Ối!', 'Vấp cáp rồi!'],
+      type: ['Chạy rồi nè!', 'Lại bug…', 'Deploy thôi'], splice: ['Hàn sợi 24…', 'Thông tín hiệu!'], scan: ['Đang quét…', 'Có khách nhắn!'], nap: ['Zzz…'], hi: ['Chào bạn!', 'Thuê tụi này đi!'] },
+    en: { grab: ['Whoa!', 'Put me down!', 'I was working!', 'Too high!'], fly: ['Aaaaa~', 'Wheee!'], hit: ['Ouch!', 'My back…', 'So many stars…'], mad: ['Who threw me?!', 'I am telling the boss!', 'That is overtime!'], trip: ['Oops!', 'Tripped on a cable!'],
+      type: ['It works!', 'Another bug…', 'Ship it'], splice: ['Splicing core 24…', 'Signal is up!'], scan: ['Scanning…', 'New message!'], nap: ['Zzz…'], hi: ['Hi there!', 'Hire us!'] },
+  };
+  const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+
+  const init = () => {
+    off?.(); off = undefined;
+    const box = document.getElementById('buddies');
+    if (!box) return;
+    const root = document.documentElement;
+    const say = lines[root.lang === 'en' ? 'en' : 'vi'];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const W = () => root.clientWidth;
+    // sàn: đáy màn hình, trên điện thoại thì đứng trên thanh nút
+    const floor = () => innerHeight - (W() < 640 && document.querySelector('.dock') ? 78 : 4);
+
+    const all = [...box.querySelectorAll<HTMLElement>('.bd')].map((el, i) => ({
+      el, job: el.dataset.job as 'type' | 'splice' | 'scan',
+      bubble: el.querySelector<HTMLElement>('.bd-say')!,
+      svg: el.querySelector('svg')!,
+      prop: el.querySelector<SVGElement>('[data-prop]')!,
+      spark: el.querySelector<SVGElement>('[data-spark]'),
+      part: Object.fromEntries([...el.querySelectorAll<SVGGElement>('[data-p]')].map((g) => [g.dataset.p!, g])),
+      body: el.querySelector<SVGGElement>('[data-body]')!,
+      // y = độ cao so với sàn
+      x: W() * [.03, .8, .9][i], y: 0, vx: 0, vy: 0, a: 0, va: 0, dir: i ? -1 : 1, to: 0,
+      state: 'idle', t: 0, dur: 1 + i, talk: 0,
+    }));
+    type B = (typeof all)[number];
+
+    const talk = (b: B, list: string[], sec = 1.8) => { b.bubble.textContent = pick(list); b.talk = sec; };
+    const go = (b: B, state: string, dur = 3) => { b.state = state; b.t = 0; b.dur = dur; };
+    const next = (b: B) => {
+      b.el.classList.remove('front');
+      if (still) return go(b, 'idle', 60);
+      const r = Math.random();
+      if (r < .38) { b.to = Math.random() * (W() - b.el.offsetWidth); b.dir = b.to > b.x ? 1 : -1; go(b, 'walk', 30); }
+      else if (r < .68) { go(b, 'work', 5 + Math.random() * 5); talk(b, say[b.job]); }
+      else if (r < .78) { go(b, 'wave', 2.5); talk(b, say.hi); }
+      else if (r < .86) go(b, 'dance', 3);
+      else if (r < .93) { go(b, 'nap', 5); talk(b, say.nap, 5); }
+      else go(b, 'idle', 2);
+    };
+
+    const step = (b: B, dt: number) => {
+      const w = b.el.offsetWidth, h = b.el.offsetHeight, max = W() - w;
+      b.t += dt;
+      if (b.talk > 0 && (b.talk -= dt) <= 0) b.bubble.textContent = '';
+      const s = Math.sin(b.t * 9);
+      // góc: chân trái, chân phải, tay trái, tay phải; sit = hạ người xuống
+      let legL = 0, legR = 0, armL = 8, armR = -8, sit = 0, hop = 0;
+
+      if (b.state === 'walk') {
+        b.x += b.dir * w * .7 * dt;
+        legL = s * 28; legR = -s * 28; armL = -s * 30; armR = s * 30; hop = Math.abs(s) * 3;
+        // thỉnh thoảng vấp té
+        if (Math.random() < dt * .035) { b.vx = b.dir * w * 2; b.vy = h * 2; b.va = b.dir * 260; go(b, 'fly'); talk(b, say.trip); }
+        else if ((b.to - b.x) * b.dir <= 0 || b.t > b.dur) next(b);
+      } else if (b.state === 'work') {
+        const tap = Math.sin(b.t * 18);
+        if (b.job === 'type') { sit = 20; legL = -88; legR = -70; armL = -62 + tap * 8; armR = -62 - tap * 8; }
+        else if (b.job === 'splice') { sit = 14; legL = -55; legR = 40; armL = -70 + tap * 4; armR = -55 - tap * 4; }
+        else { armR = -100 + Math.sin(b.t * 2) * 25; hop = 4 + Math.sin(b.t * 3) * 4; }
+        if (b.t > b.dur) next(b);
+      } else if (b.state === 'wave') {
+        armR = -150 + s * 22; if (b.t > b.dur) next(b);
+      } else if (b.state === 'dance') {
+        armL = 130 + s * 30; armR = -130 + s * 30; legL = Math.max(0, s) * 35; legR = Math.min(0, s) * 35; hop = Math.abs(s) * 14;
+        if (b.t > b.dur) next(b);
+      } else if (b.state === 'nap') {
+        sit = 24; legL = -90; legR = -80; armL = 25; armR = -25; hop = Math.sin(b.t * 2);
+        if (b.t > b.dur) next(b);
+      } else if (b.state === 'held') {
+        legL = s * 45; legR = -s * 45; armL = 120 + s * 45; armR = -120 + s * 45;
+        b.a += (Math.max(-70, Math.min(70, -b.vx * .05)) - b.a) * Math.min(1, dt * 8);
+        b.vx *= Math.pow(.02, dt);
+      } else if (b.state === 'fly') {
+        legL = s * 50; legR = -s * 50; armL = 110 + s * 60; armR = -110 + s * 60;
+        b.vy -= 2200 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.va * dt;
+        if (b.x < 0 || b.x > max) { b.x = Math.max(0, Math.min(max, b.x)); b.vx *= -.7; b.va *= -.8; }
+        const ceil = floor() - h;
+        if (b.y > ceil) { b.y = ceil; b.vy = -Math.abs(b.vy) * .5; }
+        if (b.y <= 0) {
+          b.y = 0;
+          const speed = -b.vy;
+          if (speed > 700) { b.vy = speed * .35; b.vx *= .6; b.va *= .6; talk(b, say.hit, 1); }
+          else {
+            b.a = ((b.a + 180) % 360 + 360) % 360 - 180;
+            if (speed > 350 || Math.abs(b.a) > 40) { b.a = b.a < 0 ? -90 : 90; go(b, 'splat', 1.6 + Math.random()); talk(b, say.hit, b.dur); }
+            else { b.a = 0; next(b); }
+          }
+        }
+      } else if (b.state === 'splat') {
+        armL = 70; armR = -100; legL = 20 + Math.max(0, Math.sin(b.t * 14)) * (b.t < .8 ? 25 : 0); legR = -25;
+        if (b.t > b.dur) { go(b, 'getup', 1.1); b.va = b.a; }
+      } else if (b.state === 'getup') {
+        // chống tay, lắc lư hai cái rồi mới đứng vững
+        const k = Math.min(1, b.t / b.dur);
+        b.a = b.va * (1 - k) + Math.sin(k * 14) * 14 * (1 - k);
+        armL = -80 * (1 - k); armR = -100 * (1 - k); legL = -40 * (1 - k);
+        if (k === 1) { b.a = 0; go(b, 'mad', 1.8); talk(b, say.mad); }
+      } else if (b.state === 'mad') {
+        armR = -135 + Math.sin(b.t * 25) * 20; armL = 30; legR = Math.max(0, s) * -25;
+        if (b.t > b.dur) next(b);
+      } else if (b.t > b.dur) next(b);
+
+      if (b.state !== 'held' && b.state !== 'fly') b.x = Math.max(0, Math.min(max, b.x));
+      // nằm thì hạ xuống sát sàn
+      const low = b.state === 'held' || b.state === 'fly' ? 0 : Math.abs(Math.sin(b.a * Math.PI / 180)) * (h / 2 - w * .2);
+      b.el.style.transform = `translate(${b.x}px, ${floor() - h - b.y - hop + low}px) rotate(${b.a}deg)`;
+      b.svg.style.transform = `scaleX(${b.dir})`;
+      b.part.legL.setAttribute('transform', `rotate(${legL} 30 58)`);
+      b.part.legR.setAttribute('transform', `rotate(${legR} 30 58)`);
+      b.part.armL.setAttribute('transform', `rotate(${armL} 30 38)`);
+      b.part.armR.setAttribute('transform', `rotate(${armR} 30 38)`);
+      b.body.setAttribute('transform', `translate(0 ${sit})`);
+      b.prop.style.display = b.state === 'work' ? '' : 'none';
+      if (b.spark) b.spark.style.opacity = Math.sin(b.t * 30) > 0 ? '1' : '0';
+    };
+
+    let raf = 0, last = performance.now();
+    const loop = (now: number) => {
+      const dt = Math.min(.04, (now - last) / 1000); last = now;
+      all.forEach((b) => step(b, dt));
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+
+    // kéo thả: nhân vật nằm dưới nội dung nên tự dò toạ độ, chừa link, nút, ảnh, video
+    let held: B | undefined, gx = 0, gy = 0, px = 0, py = 0, pt = 0;
+    const at = (e: { clientX: number; clientY: number; target: EventTarget | null }) => {
+      if ((e.target as Element)?.closest?.('a,button,input,video,img,dialog,.vs,.dock')) return;
+      return all.find((b) => {
+        const r = b.el.getBoundingClientRect();
+        return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      });
+    };
+    const down = (e: PointerEvent) => {
+      const b = e.button === 0 ? at(e) : undefined;
+      if (!b) return;
+      e.preventDefault();
+      held = b; gx = e.clientX - b.x; gy = e.clientY - (floor() - b.el.offsetHeight - b.y);
+      px = e.clientX; py = e.clientY; pt = e.timeStamp; b.vx = b.vy = b.va = 0;
+      b.el.classList.add('front'); root.classList.add('bd-grab');
+      go(b, 'held'); talk(b, say.grab);
+    };
+    const move = (e: PointerEvent) => {
+      if (!held) { root.classList.toggle('bd-hover', !!at(e)); return; }
+      const dt = Math.max(8, e.timeStamp - pt) / 1000;
+      held.vx = (e.clientX - px) / dt; held.vy = -(e.clientY - py) / dt;
+      held.x = e.clientX - gx; held.y = floor() - held.el.offsetHeight - (e.clientY - gy);
+      px = e.clientX; py = e.clientY; pt = e.timeStamp;
+    };
+    const up = (e: PointerEvent) => {
+      if (!held) return;
+      const b = held, cap = (v: number) => Math.max(-2600, Math.min(2600, v));
+      // giữ yên rồi mới thả thì rơi thẳng
+      if (e.timeStamp - pt > 120) b.vx = b.vy = 0;
+      b.vx = cap(b.vx); b.vy = cap(b.vy); b.va = b.vx * .35; b.y = Math.max(0, b.y);
+      held = undefined; root.classList.remove('bd-grab', 'bd-hover');
+      go(b, 'fly'); if (Math.hypot(b.vx, b.vy) > 500) talk(b, say.fly);
+    };
+    // điện thoại: đang chụp nhân vật thì không cuộn trang
+    const touch = (e: TouchEvent) => { const t = e.touches[0]; if (at({ clientX: t.clientX, clientY: t.clientY, target: e.target })) e.preventDefault(); };
+    addEventListener('pointerdown', down);
+    addEventListener('pointermove', move);
+    addEventListener('pointerup', up);
+    addEventListener('pointercancel', up);
+    addEventListener('touchstart', touch, { passive: false });
+    off = () => {
+      cancelAnimationFrame(raf); root.classList.remove('bd-grab', 'bd-hover');
+      removeEventListener('pointerdown', down); removeEventListener('pointermove', move);
+      removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+      removeEventListener('touchstart', touch);
+    };
+  };
+  let ropeOff: (() => void) | undefined;
+  const rope = () => {
+    ropeOff?.(); ropeOff = undefined;
+    const el = document.getElementById('rope');
+    const man = el?.querySelector<HTMLElement>('.man');
+    const root = document.documentElement;
+    if (!el || !man || !matchMedia('(min-width: 640px) and (pointer: fine)').matches) return;
+    root.classList.add('has-rope');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const max = () => Math.max(1, root.scrollHeight - innerHeight);
+    const track = () => innerHeight - man.offsetHeight;
+    let last = scrollY, swing = 0, raf = 0, grab: number | undefined;
+    const draw = () => {
+      // cuộn nhanh thì đung đưa mạnh, dừng thì lắc dần rồi yên
+      const v = scrollY - last; last = scrollY;
+      swing = still ? 0 : Math.max(-28, Math.min(28, swing * .93 + v * .12));
+      man.style.transform = `translateY(${(scrollY / max()) * track()}px) rotate(${Math.sin(performance.now() / 110) * swing}deg)`;
+      raf = Math.abs(swing) > .4 || v ? requestAnimationFrame(draw) : 0;
+    };
+    const wake = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    const drag = (y: number) => scrollTo({ top: ((y - grab!) / track()) * max(), behavior: 'instant' });
+    el.onpointerdown = (e) => {
+      if (e.button) return;
+      e.preventDefault(); el.setPointerCapture(e.pointerId);
+      const r = man.getBoundingClientRect();
+      // nắm trúng người thì giữ nguyên chỗ nắm, bấm vào dây thì nhảy tới đó
+      grab = e.clientY >= r.top && e.clientY <= r.bottom ? e.clientY - (scrollY / max()) * track() : man.offsetHeight / 2;
+      drag(e.clientY);
+    };
+    el.onpointermove = (e) => { if (grab !== undefined) drag(e.clientY); };
+    el.onpointerup = el.onpointercancel = () => { grab = undefined; };
+    addEventListener('scroll', wake, { passive: true });
+    addEventListener('resize', wake);
+    draw();
+    ropeOff = () => { removeEventListener('scroll', wake); removeEventListener('resize', wake); cancelAnimationFrame(raf); root.classList.remove('has-rope'); };
+  };
+  document.addEventListener('astro:page-load', rope);
+  document.addEventListener('astro:page-load', init);
+</script>

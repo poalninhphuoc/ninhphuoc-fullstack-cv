@@ -3,6 +3,7 @@ import type { CvData } from '../data/types';
 import Base from '../layouts/Base.astro';
 import FiberArt from './FiberArt.astro';
 import SocialIcon from './SocialIcon.astro';
+import Toc from './Toc.astro';
 import VideoSlider from './VideoSlider.astro';
 import { introSlides } from '../data/media';
 import * as si from 'simple-icons';
@@ -62,27 +63,10 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
 ---
 <Base cv={cv}>
   <div class="relative isolate overflow-x-clip">
-  <main id="top" class="mx-auto max-w-3xl px-4 py-6 pb-28 sm:px-6 sm:py-20 sm:pr-20 sm:pb-20 min-[880px]:pr-6">
-    <!-- Desktop table of contents: a line bends through the headings, fills as you scroll, a marker rides to the current one -->
-    <nav id="toc" class="no-print fixed top-1/2 z-20 hidden w-52 -translate-y-1/2 xl:block" style="left:calc(50% - 39rem)" aria-label={cv.lang === 'vi' ? 'Mục lục' : 'On this page'}>
-      <div class="mb-3 flex items-baseline justify-between pl-1 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-        <span>{cv.lang === 'vi' ? 'Mục lục' : 'On this page'}</span><span id="toc-pct" class="tabular-nums">0%</span>
-      </div>
-      <div class="relative">
-        <svg id="toc-svg" class="pointer-events-none absolute left-0 top-0 overflow-visible" width="24" height="10" aria-hidden="true">
-          <path id="toc-track" fill="none" stroke-width="2" stroke-linecap="round" class="stroke-zinc-300 dark:stroke-zinc-700"></path>
-          <path id="toc-fill" fill="none" stroke-width="2" stroke-linecap="round" class="stroke-accent dark:stroke-blue-400"></path>
-          <circle id="toc-dot" r="4.5" class="fill-accent stroke-paper dark:fill-blue-400 dark:stroke-night" stroke-width="2.5"></circle>
-        </svg>
-        <ul id="toc-list" class="relative">
-          {toc.map((t) => (
-            <li><a href={`#${t.id}`} title={t.label} data-toc={t.id} data-l={t.l} class={`toc-a flex h-[26px] items-center truncate text-[13px] text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-200 ${t.l === 2 ? 'pl-[38px]' : 'pl-[26px]'}`}>{t.label}</a></li>
-          ))}
-        </ul>
-      </div>
-    </nav>
+  <main id="top" class="mx-auto max-w-3xl px-4 py-6 pb-28 sm:px-6 sm:py-20 sm:pr-28 sm:pb-20 min-[880px]:pr-6">
+    <Toc items={toc} lang={cv.lang} half={24.5} />
 
-    <nav class="no-print fixed right-2 top-1/2 z-30 hidden -translate-y-1/2 sm:flex flex-col items-center gap-1.5 rounded-full bg-ink p-1.5 shadow-xl ring-1 ring-white/20 sm:right-5" aria-label="Tools">
+    <nav class="no-print fixed top-1/2 z-30 hidden -translate-y-1/2 sm:flex flex-col items-center gap-1.5 rounded-full bg-ink p-1.5 shadow-xl ring-1 ring-white/20 sm:right-12" aria-label="Tools">
       <a class={rb} data-lang href={cv.ui.langHref} hreflang={cv.lang === 'vi' ? 'en' : 'vi'} title={cv.ui.switchLang} aria-label={cv.ui.switchLang}>{cv.lang === 'vi' ? 'EN' : 'VI'}</a>
       <button data-theme class={rb} type="button" title="Theme" aria-label="Toggle theme">◐</button>
       <button id="print" class={rb} type="button" title={cv.ui.print} aria-label={cv.ui.print}><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg></button>
@@ -301,7 +285,7 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
   <script>
     const root = document.documentElement;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const cv: { finishers: (() => void)[]; revealAll: () => void; tocOff?: () => void } = { finishers: [], revealAll: () => {} };
+    const cv: { finishers: (() => void)[]; revealAll: () => void } = { finishers: [], revealAll: () => {} };
     // global listeners are bound once; page content is re-initialised on every (client-side) page load
     document.addEventListener('click', (e) => {
       const edge = document.getElementById('edge');
@@ -392,76 +376,6 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
         });
       }
       cv.finishers = finishers; cv.revealAll = revealAll;
-
-      // table of contents progress: bent line through the headings, filled up to the scroll position
-      cv.tocOff?.(); cv.tocOff = undefined;
-      const links = [...document.querySelectorAll<HTMLAnchorElement>('#toc [data-toc]')];
-      const track = document.getElementById('toc-track') as SVGPathElement | null;
-      const fill = document.getElementById('toc-fill') as SVGPathElement | null;
-      const dotEl = document.getElementById('toc-dot') as unknown as SVGCircleElement | null;
-      const svg = document.getElementById('toc-svg');
-      const list = document.getElementById('toc-list');
-      const pct = document.getElementById('toc-pct');
-      if (links.length && track && fill && dotEl && svg && list && pct) {
-        const targets = links.map((a) => document.getElementById(a.dataset.toc!)!);
-        let lens: number[] = [], total = 0, tops: number[] = [], active = -1, lastP = -1, samp: { x: number; y: number }[] = [];
-        const xOf = (a: HTMLElement) => (a.dataset.l === '2' ? 15 : 3);
-        const layout = () => {
-          const pts = links.map((a) => ({ x: xOf(a), y: a.offsetTop + a.offsetHeight / 2 }));
-          let d = `M${pts[0].x} ${pts[0].y}`;
-          for (let i = 1; i < pts.length; i++) {
-            const a = pts[i - 1], b = pts[i];
-            d += a.x === b.x ? `L${b.x} ${b.y}` : `L${a.x} ${a.y + 4}C${a.x} ${a.y + (b.y - a.y) * .6} ${b.x} ${a.y + (b.y - a.y) * .4} ${b.x} ${b.y - 4}L${b.x} ${b.y}`;
-          }
-          track.setAttribute('d', d); fill.setAttribute('d', d);
-          svg.setAttribute('height', String(list.offsetHeight));
-          total = track.getTotalLength();
-          // path length at each heading: y grows monotonically along the path, so bisect on y
-          lens = pts.map((p) => {
-            let lo = 0, hi = total;
-            for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (track.getPointAtLength(m).y < p.y) lo = m; else hi = m; }
-            return hi;
-          });
-          // sample the path once so scrolling only does array lookups (no geometry calls per frame)
-          samp = []; for (let L = 0; L <= total; L += 2) { const q = track.getPointAtLength(L); samp.push({ x: q.x, y: q.y }); }
-          tops = targets.map((t) => t.getBoundingClientRect().top + scrollY);
-          lastP = -1; update();
-        };
-        const update = () => {
-          const max = document.documentElement.scrollHeight - innerHeight;
-          const s = scrollY + innerHeight * .3;
-          let i = -1;
-          for (let k = 0; k < tops.length; k++) if (tops[k] <= s) i = k;
-          let P = 0;
-          if (scrollY >= max - 2) { i = tops.length - 1; P = total; }
-          else if (i >= 0 && i < tops.length - 1) P = lens[i] + Math.min(1, (s - tops[i]) / (tops[i + 1] - tops[i])) * (lens[i + 1] - lens[i]);
-          else if (i === tops.length - 1) P = lens[i];
-          if (Math.abs(P - lastP) >= .5) {
-            lastP = P;
-            fill.style.strokeDasharray = `${P} ${total + 1}`;
-            const pt = samp[Math.min(samp.length - 1, Math.round(P / 2))];
-            dotEl.setAttribute('cx', String(pt.x)); dotEl.setAttribute('cy', String(pt.y));
-            pct.textContent = `${Math.round((P / total) * 100)}%`;
-          }
-          if (i !== active) {
-            active = i;
-            links.forEach((a, k) => {
-              a.classList.toggle('toc-on', k === i);
-              a.classList.toggle('toc-done', k < i);
-            });
-          }
-        };
-        let raf = 0;
-        const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); };
-        let lt = 0; const relayout = () => { cancelAnimationFrame(lt); lt = requestAnimationFrame(layout); };
-        const ro = new ResizeObserver(relayout);
-        ro.observe(document.querySelector('main')!);
-        addEventListener('scroll', onScroll, { passive: true });
-        addEventListener('resize', relayout);
-        document.fonts?.ready.then(relayout);
-        layout();
-        cv.tocOff = () => { removeEventListener('scroll', onScroll); removeEventListener('resize', relayout); cancelAnimationFrame(lt); ro.disconnect(); };
-      }
     };
     document.addEventListener('astro:page-load', init);
   </script>
