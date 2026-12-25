@@ -1,0 +1,182 @@
+{
+ "nhap-kho": {
+  "title": "How to receive stock",
+  "lines": [
+   [
+    "phuoc",
+    "To receive goods, open Warehouse, choose Stock in and out, then tap Receive."
+   ],
+   [
+    "phuoc",
+    "Step one, pick the warehouse and the supplier, then continue."
+   ],
+   [
+    "phuoc",
+    "Step two, tick the items you are receiving."
+   ],
+   [
+    "phuoc",
+    "Step three, enter quantities, check prices, then submit for approval."
+   ],
+   [
+    "phuoc",
+    "The storekeeper approves first, then accounting confirms."
+   ],
+   [
+    "phuoc",
+    "Once approved, stock goes up automatically."
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    15,
+    15
+   ]
+  ],
+  "notes": [
+   null,
+   null,
+   null,
+   null,
+   "A stock receipt is waiting for your approval",
+   "Received: trowel +50, anchor bolt +200"
+  ]
+ },
+ "xuat-kho": {
+  "title": "How to issue stock",
+  "lines": [
+   [
+    "phuoc",
+    "Issuing stock uses the same screen. Create a slip, then choose Other issue."
+   ],
+   [
+    "phuoc",
+    "Pick the warehouse, write the reason, then continue."
+   ],
+   [
+    "phuoc",
+    "Choose the items. The system shows what is in stock."
+   ],
+   [
+    "phuoc",
+    "Enter the quantities, then submit for approval."
+   ],
+   [
+    "phuoc",
+    "The approver checks, then taps Approve."
+   ],
+   [
+    "phuoc",
+    "Once approved, stock goes down automatically."
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    12,
+    12
+   ]
+  ],
+  "notes": [
+   null,
+   null,
+   null,
+   null,
+   "A stock issue is waiting for your approval",
+   "Issued: trowel −10, anchor bolt −40"
+  ]
+ },
+ "cham-cong": {
+  "title": "How to clock in",
+  "lines": [
+   [
+    "phuoc",
+    "When you get to work, open Attendance and tap Clock in."
+   ],
+   [
+    "phuoc",
+    "Write what you will do. The app records your location and a photo."
+   ],
+   [
+    "phuoc",
+    "Your start time is saved. At the end of the day, tap Clock out."
+   ],
+   [
+    "phuoc",
+    "Confirm once more and the shift is done."
+   ],
+   [
+    "phuoc",
+    "Managers see the whole month for each person."
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7,
+    7
+   ]
+  ],
+  "notes": [
+   null,
+   null,
+   "Clocked in successfully",
+   "Clock-out time saved",
+   "A shift is waiting for your approval"
+  ]
+ }
+}

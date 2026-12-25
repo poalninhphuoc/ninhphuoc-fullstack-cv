@@ -1,0 +1,148 @@
+{
+ "ai": {
+  "title": "AI employee for businesses",
+  "solution": [
+   "Advises customers on Zalo and Telegram",
+   "Surveys and asks for missing details",
+   "Records the file for staff"
+  ],
+  "lines": [
+   [
+    "dan",
+    "A customer messages at ten p.m., and nobody answers until morning. That's how you lose them."
+   ],
+   [
+    "phuoc",
+    "So I built an AI employee that handles messages on Zalo and Telegram. It's live on DatNgop.",
+    "So I built an AI employee that handles messages on Zalo and Telegram. It's live on Dat Ngop."
+   ],
+   [
+    "dan",
+    "Does it only repeat canned answers?"
+   ],
+   [
+    "phuoc",
+    "No. It advises, asks survey questions one by one, and records a file. If something is missing, it asks again."
+   ],
+   [
+    "dan",
+    "What about the hard cases?"
+   ],
+   [
+    "phuoc",
+    "A real person picks up the recorded file, so the customer never has to repeat the story."
+   ]
+  ]
+ },
+ "gb": {
+  "title": "GB · Business management",
+  "solution": [
+   "One system for HR, stock and cash",
+   "Orders follow an approval flow",
+   "Works on phones"
+  ],
+  "lines": [
+   [
+    "dan",
+    "Attendance in one place, stock in another, money in a separate file. Sound familiar?"
+   ],
+   [
+    "phuoc",
+    "Very. GB brings HR, attendance, orders, stock and cash into one place.",
+    "Very. G B brings H R, attendance, orders, stock and cash into one place."
+   ],
+   [
+    "dan",
+    "So how does an order get approved?"
+   ],
+   [
+    "phuoc",
+    "Each order moves through its approval steps, and you can see who is holding it. It works on phones too."
+   ],
+   [
+    "dan",
+    "The demo uses sample data only. Have a look."
+   ]
+  ]
+ },
+ "nz-erp": {
+  "title": "NZ ERP · Telecom ERP",
+  "solution": [
+   "Face and GPS attendance",
+   "Works offline, syncs later",
+   "Piece-rate pay from accepted work"
+  ],
+  "lines": [
+   [
+    "dan",
+    "Crews are out on the road, and the office needs to know how far they got today."
+   ],
+   [
+    "phuoc",
+    "They take photos and check in with face and location, right on their phones."
+   ],
+   [
+    "dan",
+    "What if there's no signal?"
+   ],
+   [
+    "phuoc",
+    "The app keeps everything on the device and sends it when the network returns. Piece-rate pay follows the accepted work."
+   ]
+  ]
+ },
+ "nz-ops": {
+  "title": "NZ OPS · Fiber infrastructure",
+  "solution": [
+   "Cable routes on a digital map",
+   "Core-by-core splice diagrams",
+   "Stock, permissions and audit log"
+  ],
+  "lines": [
+   [
+    "dan",
+    "Hundreds of fibers. How do you know which one connects to which?"
+   ],
+   [
+    "phuoc",
+    "NZ OPS draws the cable routes on a map. Open a point and you see the splice diagram, core by core.",
+    "N Z Ops draws the cable routes on a map. Open a point and you see the splice diagram, core by core."
+   ],
+   [
+    "dan",
+    "And materials, and who can edit data?"
+   ],
+   [
+    "phuoc",
+    "Stock in, out and on hand is tracked. Everyone has their own permissions, and every change is logged."
+   ]
+  ]
+ },
+ "datngop": {
+  "title": "DatNgop · Property valuation",
+  "solution": [
+   "Price map and state land prices",
+   "Automatic AI estimates",
+   "Zalo chatbot for quick questions"
+  ],
+  "lines": [
+   [
+    "dan",
+    "Want to buy land but don't know what price is fair?"
+   ],
+   [
+    "phuoc",
+    "DatNgop shows a price map and lets you look up the official state land prices.",
+    "Dat Ngop shows a price map and lets you look up the official state land prices."
+   ],
+   [
+    "dan",
+    "And valuation?"
+   ],
+   [
+    "phuoc",
+    "The system estimates prices automatically with AI, and a Zalo chatbot answers quick questions."
+   ]
+  ]
+ }
+}

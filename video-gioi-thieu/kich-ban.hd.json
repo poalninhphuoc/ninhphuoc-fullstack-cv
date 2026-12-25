@@ -1,0 +1,182 @@
+{
+ "nhap-kho": {
+  "title": "Hướng dẫn nhập kho",
+  "lines": [
+   [
+    "phuoc",
+    "Muốn nhập hàng, bạn vào Kho, chọn Nhập xuất kho, rồi bấm Nhập hàng."
+   ],
+   [
+    "phuoc",
+    "Bước một, chọn kho nhận và nhà cung cấp, rồi bấm Tiếp tục."
+   ],
+   [
+    "phuoc",
+    "Bước hai, đánh dấu những vật tư cần nhập."
+   ],
+   [
+    "phuoc",
+    "Bước ba, nhập số lượng, kiểm tra đơn giá, rồi gửi duyệt."
+   ],
+   [
+    "phuoc",
+    "Thủ kho duyệt trước, sau đó kế toán xác nhận."
+   ],
+   [
+    "phuoc",
+    "Duyệt xong, tồn kho tự tăng theo phiếu."
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    15,
+    15
+   ]
+  ],
+  "notes": [
+   null,
+   null,
+   null,
+   null,
+   "Có phiếu nhập kho đang chờ bạn duyệt",
+   "Đã nhập kho: Bay xây thép +50, Bulong nở +200"
+  ]
+ },
+ "xuat-kho": {
+  "title": "Hướng dẫn xuất kho",
+  "lines": [
+   [
+    "phuoc",
+    "Xuất kho cũng làm ở màn này. Bấm tạo phiếu, rồi chọn Xuất khác."
+   ],
+   [
+    "phuoc",
+    "Chọn kho xuất, ghi rõ lý do, rồi bấm Tiếp tục."
+   ],
+   [
+    "phuoc",
+    "Chọn vật tư. Hệ thống hiện luôn số đang tồn."
+   ],
+   [
+    "phuoc",
+    "Nhập số lượng cần xuất, rồi gửi duyệt."
+   ],
+   [
+    "phuoc",
+    "Người duyệt kiểm tra, rồi bấm Duyệt."
+   ],
+   [
+    "phuoc",
+    "Duyệt xong, tồn kho tự giảm."
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    12,
+    12
+   ]
+  ],
+  "notes": [
+   null,
+   null,
+   null,
+   null,
+   "Có phiếu xuất kho đang chờ bạn duyệt",
+   "Đã xuất kho: Bay xây thép −10, Bulong nở −40"
+  ]
+ },
+ "cham-cong": {
+  "title": "Hướng dẫn chấm công",
+  "lines": [
+   [
+    "phuoc",
+    "Đến chỗ làm, bạn mở Chấm công và bấm Vào ca."
+   ],
+   [
+    "phuoc",
+    "Ghi nội dung công việc. Hệ thống lấy vị trí và ảnh xác nhận."
+   ],
+   [
+    "phuoc",
+    "Giờ vào đã được ghi. Hết giờ thì bấm Ra ca."
+   ],
+   [
+    "phuoc",
+    "Chụp xác nhận lần nữa là xong ca."
+   ],
+   [
+    "phuoc",
+    "Quản lý xem được công cả tháng của từng người."
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7,
+    7
+   ]
+  ],
+  "notes": [
+   null,
+   null,
+   "Chấm công vào ca thành công",
+   "Đã ghi giờ ra ca",
+   "Có ca chấm công đang chờ bạn duyệt"
+  ]
+ }
+}

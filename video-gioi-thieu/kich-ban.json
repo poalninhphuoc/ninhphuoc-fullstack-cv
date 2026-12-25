@@ -1,0 +1,149 @@
+{
+ "ai": {
+  "title": "Nhân viên AI cho doanh nghiệp",
+  "solution": [
+   "Tư vấn khách qua Zalo, Telegram",
+   "Khảo sát, hỏi nốt thông tin còn thiếu",
+   "Ghi hồ sơ để nhân viên làm tiếp"
+  ],
+  "lines": [
+   [
+    "dan",
+    "Khách nhắn lúc mười giờ đêm, sáng mai mới có người trả lời. Mất khách như chơi."
+   ],
+   [
+    "phuoc",
+    "Nên mình làm một nhân viên AI trực tin nhắn trên Zalo và Telegram, đang chạy ở DatNgop.",
+    "Nên mình làm một nhân viên ây ai trực tin nhắn trên Za Lô và Tê lê gờ ram, đang chạy ở Đất Ngộp."
+   ],
+   [
+    "dan",
+    "Nó chỉ trả lời câu có sẵn thôi à?"
+   ],
+   [
+    "phuoc",
+    "Không. Nó tư vấn, hỏi khảo sát từng ý, ghi thành hồ sơ. Thiếu thông tin nào thì hỏi lại cho đủ."
+   ],
+   [
+    "dan",
+    "Còn việc khó thì sao?"
+   ],
+   [
+    "phuoc",
+    "Nhân viên thật nhận hồ sơ đã ghi sẵn để làm tiếp, khách khỏi phải kể lại."
+   ]
+  ]
+ },
+ "gb": {
+  "title": "GB · Quản trị doanh nghiệp",
+  "solution": [
+   "Một hệ thống cho nhân sự, kho, thu chi",
+   "Đơn hàng duyệt theo quy trình",
+   "Dùng được trên điện thoại"
+  ],
+  "lines": [
+   [
+    "dan",
+    "Một công ty mà chấm công một nơi, kho một nơi, tiền bạc lại nằm trong file riêng. Nghe quen không?"
+   ],
+   [
+    "phuoc",
+    "Quen lắm. GB gom nhân sự, chấm công, đơn hàng, kho và thu chi về một chỗ.",
+    "Quen lắm. Gi Bi gom nhân sự, chấm công, đơn hàng, kho và thu chi về một chỗ."
+   ],
+   [
+    "dan",
+    "Vậy muốn duyệt một đơn hàng thì sao?"
+   ],
+   [
+    "phuoc",
+    "Đơn đi đúng từng bước duyệt, ai đang giữ là thấy ngay. Trên điện thoại cũng làm được."
+   ],
+   [
+    "dan",
+    "Bản demo dùng dữ liệu mẫu, mời bạn xem thử."
+   ]
+  ]
+ },
+ "nz-erp": {
+  "title": "NZ ERP · ERP viễn thông",
+  "solution": [
+   "Chấm công khuôn mặt và định vị",
+   "Làm việc khi mất sóng, tự gửi sau",
+   "Lương sản phẩm theo khối lượng nghiệm thu"
+  ],
+  "lines": [
+   [
+    "dan",
+    "Đội thi công ở ngoài đường, văn phòng thì cần biết hôm nay làm tới đâu."
+   ],
+   [
+    "phuoc",
+    "Anh em chụp ảnh, chấm công bằng khuôn mặt và định vị ngay trên điện thoại."
+   ],
+   [
+    "dan",
+    "Lỡ mất sóng thì sao?"
+   ],
+   [
+    "phuoc",
+    "App lưu lại trên máy, có mạng là tự gửi lên. Lương sản phẩm tính theo khối lượng đã nghiệm thu."
+   ]
+  ]
+ },
+ "nz-ops": {
+  "title": "NZ OPS · Hạ tầng cáp quang",
+  "solution": [
+   "Tuyến cáp trên bản đồ số",
+   "Sơ đồ hàn nối từng sợi",
+   "Kho vật tư, phân quyền, nhật ký"
+  ],
+  "lines": [
+   [
+    "dan",
+    "Hàng trăm sợi cáp, làm sao biết sợi nào nối với sợi nào?"
+   ],
+   [
+    "phuoc",
+    "NZ OPS vẽ tuyến cáp lên bản đồ, mở một điểm là thấy sơ đồ hàn nối từng sợi.",
+    "En Dét Ốp vẽ tuyến cáp lên bản đồ, mở một điểm là thấy sơ đồ hàn nối từng sợi."
+   ],
+   [
+    "dan",
+    "Vật tư và quyền sửa dữ liệu thì quản thế nào?"
+   ],
+   [
+    "phuoc",
+    "Kho theo dõi nhập, xuất, tồn. Mỗi người một quyền, ai sửa gì đều có nhật ký."
+   ]
+  ]
+ },
+ "datngop": {
+  "title": "DatNgop · Định giá bất động sản",
+  "solution": [
+   "Bản đồ đơn giá và bảng giá đất Nhà nước",
+   "Ước giá tự động bằng AI",
+   "Chatbot Zalo hỗ trợ hỏi nhanh"
+  ],
+  "lines": [
+   [
+    "dan",
+    "Muốn mua đất mà không biết giá nào là hợp lý?"
+   ],
+   [
+    "phuoc",
+    "DatNgop cho xem bản đồ đơn giá và tra bảng giá đất Nhà nước.",
+    "Đất Ngộp cho xem bản đồ đơn giá và tra bảng giá đất Nhà nước."
+   ],
+   [
+    "dan",
+    "Còn định giá?"
+   ],
+   [
+    "phuoc",
+    "Hệ thống ước giá tự động bằng AI, có cả chatbot Zalo hỗ trợ hỏi nhanh.",
+    "Hệ thống ước giá tự động bằng ây ai, có cả chát bót Za Lô hỗ trợ hỏi nhanh."
+   ]
+  ]
+ }
+}
