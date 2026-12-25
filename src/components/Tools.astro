@@ -8,12 +8,15 @@ const langHref = (cv.lang === 'vi' ? '/en/' : '/') + page;
 const topLabel = cv.lang === 'vi' ? 'Lên đầu trang' : 'Back to top';
 const repo = 'https://github.com/poalninhphuoc/ninhphuoc-fullstack-cv';
 const srcLabel = cv.lang === 'vi' ? 'Mã nguồn' : 'Source code';
-const dockSocial = cv.socials.filter((x) => x.network === 'github').slice(0, 1).concat(cv.socials.filter((x) => x.network === 'facebook').slice(0, 1));
-const dk = 'lift flex flex-col whitespace-nowrap items-center gap-0.5 rounded-2xl py-1 hover:text-ink dark:hover:text-white';
+const tel = `tel:${cv.contact.phone.replace(/\s/g, '')}`;
+const callLabel = `${cv.ui.call} ${cv.contact.phone}`;
+const dk = 'lift flex h-12 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-xl';
 const ob = 'absolute left-0 top-0 flex h-11 w-11 items-center justify-center rounded-full bg-ink text-[13px] font-semibold text-white shadow-lg ring-2 ring-white/60';
 const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[13px] font-semibold text-white hover:bg-white/25';
 ---
 <nav class="no-print fixed top-1/2 z-30 hidden -translate-y-1/2 sm:flex flex-col items-center gap-1.5 rounded-full bg-ink p-1.5 shadow-xl ring-1 ring-white/20 sm:right-12" aria-label="Tools">
+  <a class={`${rb} !bg-accent`} href={tel} title={callLabel} aria-label={callLabel}><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
+  <a class={`${rb} !bg-accent text-[11px]`} href={cv.contact.zalo} target="_blank" rel="noopener" title="Zalo" aria-label="Zalo">Zalo</a>
   <a class={rb} data-lang href={langHref} hreflang={cv.lang === 'vi' ? 'en' : 'vi'} title={cv.ui.switchLang} aria-label={cv.ui.switchLang}>{cv.lang === 'vi' ? 'EN' : 'VI'}</a>
   <button data-theme class={rb} type="button" title="Theme" aria-label="Toggle theme">◐</button>
   <button id="print" class={rb} type="button" title={cv.ui.print} aria-label={cv.ui.print}><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg></button>
@@ -22,16 +25,13 @@ const rb = 'lift flex h-10 w-10 items-center justify-center rounded-full bg-whit
   <a class={`${rb} !bg-white !text-ink`} href={cv.pdf} download title={cv.ui.downloadCv} aria-label={cv.ui.downloadCv}><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a>
 </nav>
 
-<!-- Mobile bottom dock: 5 equal slots, the middle one holds the raised round button -->
+<!-- Mobile bottom dock: Gọi và Zalo to nhất -->
 <nav class="no-print fixed inset-x-3 bottom-3 z-30 sm:hidden" aria-label="Dock">
-  <div class="glass dock relative grid h-16 grid-cols-5 items-end rounded-2xl pb-1.5 text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">
-    {dockSocial.map((so) => (
-      <a class={dk} href={so.href} target="_blank" rel="me noopener" aria-label={so.label}><SocialIcon network={so.network} class="h-5 w-5" />{so.network === 'github' ? 'GitHub' : 'Facebook'}</a>
-    ))}
-    <span aria-hidden="true"></span>
-    <a class={dk} href={`tel:${cv.contact.phone.replace(/\s/g, '')}`}><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>{cv.lang === 'vi' ? 'Gọi' : 'Call'}</a>
-    <a class={dk} href={cv.pdf} download><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>CV</a>
-    <a class="lift absolute -top-5 left-1/2 flex h-14 w-14 -translate-x-1/2 items-center justify-center rounded-full bg-ink text-white shadow-xl ring-4 ring-paper dark:ring-night" href={`mailto:${cv.contact.email}`} aria-label="Email"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.5l7 3 3 7z"/></svg></a>
+  <div class="glass dock grid grid-cols-[1fr_1fr_1.6fr_1.6fr] gap-1.5 rounded-2xl p-1.5 text-[11px] font-semibold text-zinc-600 dark:text-zinc-300">
+    <a class={dk} href={cv.pdf} download><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>CV</a>
+    <a class={dk} href={`mailto:${cv.contact.email}`}><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+    <a class={`${dk} bg-ink text-white dark:bg-white dark:text-ink`} href={tel}><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>{cv.ui.call}</a>
+    <a class={`${dk} bg-accent text-white`} href={cv.contact.zalo} target="_blank" rel="noopener"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Zalo</a>
   </div>
 </nav>
 

@@ -79,7 +79,7 @@ for (const [lang, name] of [['vi', ['Ninh', 'Phước']], ['en', ['Ninh', 'Phuoc
   ${cloud(505, 92, 0.9)}${cloud(1090, 290, 0.7)}${cloud(470, 340, 0.55)}
   ${spark(652, 112, 1, '#ffd43b')}${spark(978, 250, 0.8, '#ff8fa3')}${spark(590, 290, 0.7, '#63e6be')}${spark(1160, 58, 0.9, '#fff')}
   ${words(`fill="none" stroke="#fff" stroke-width="18" stroke-linejoin="round"`)}${words(`fill="${INK}"`)}
-  <g transform="rotate(-3 224 368)"><rect x="66" y="338" width="316" height="62" rx="31" fill="#ffd43b" ${line()}/><text x="224" y="380" text-anchor="middle" font-size="32" font-weight="700" fill="${INK}">Full-stack · R&amp;D</text></g>
+  <g transform="rotate(-3 250 368)"><rect x="56" y="338" width="388" height="62" rx="31" fill="#ffd43b" ${line()}/><text x="250" y="379" text-anchor="middle" font-size="27" font-weight="700" fill="${INK}">${lang === 'vi' ? 'Phần mềm quản lý' : 'Business software'}</text></g>
   ${at(812, 344, dev)}
   ${at(560, 205, web, -7)}${at(818, 96, star)}${at(1078, 128, phone, 7)}${at(1095, 376, pin, 5)}${at(545, 408, robot, -5)}
   <rect x="-20" y="506" width="1240" height="140" fill="#e8a15f" ${line(6)}/><path d="M0 532H1200" stroke="#fff" stroke-width="6" opacity=".35"/>

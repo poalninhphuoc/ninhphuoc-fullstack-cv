@@ -10,7 +10,7 @@ const site = Astro.site!;
 const path = (cv.lang === 'vi' ? '/' : '/en/') + page;
 const url = new URL(path, site).href;
 const title = `${cv.name} — ${heading ?? cv.title}`;
-const ogImage = new URL(`/og-${cv.lang}.png?v=2`, site).href;
+const ogImage = new URL(`/og-${cv.lang}.png?v=3`, site).href;
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'Person', name: cv.name, jobTitle: cv.title,
   url, email: cv.contact.email, telephone: cv.contact.phone,
