@@ -13,7 +13,7 @@ for (const [id, v] of Object.entries(all)) {
     const mp3 = `${w}/seg${i}.mp3`, wav = `${w}/seg${i}.wav`;
     if (!fs.existsSync(mp3)) {
       const r = await fetch('http://127.0.0.1:3900/v1/audio/speech', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: 'omnivoice', voice: VOICES[who], language: en ? 'en' : 'vi', response_format: 'mp3', speed: 1.08, input: say ?? text }) });
+        body: JSON.stringify({ model: 'omnivoice', voice: VOICES[who], language: en ? 'en' : 'vi', response_format: 'mp3', speed: who === 'phuoc' ? 1.3 : 1.08, input: say ?? text }) });
       if (!r.ok) throw new Error(`${id} ${i}: ${r.status} ${await r.text()}`);
       fs.writeFileSync(mp3, Buffer.from(await r.arrayBuffer()));
     }
