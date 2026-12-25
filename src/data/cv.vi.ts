@@ -52,9 +52,9 @@ export const cv: CvData = {
       name: 'Quản lý xưởng nội thất',
       org: 'Một công ty nội thất · Tôi làm một mình',
       period: '08/2024 – 12/2024',
-      problem: '[CẦN BỔ SUNG: trước đó làm thủ công thế nào]',
+      problem: '',
       work: 'Đưa hợp đồng, tiến độ sản xuất đồ gỗ, thu chi vào phần mềm; tự soát đơn giá dự toán trước khi báo giá.',
-      result: 'Hợp đồng được xuất tự động, báo cáo tự gửi định kỳ. [CẦN BỔ SUNG: giảm bao nhiêu giờ, lỗi, chi phí]',
+      result: 'Hợp đồng được xuất tự động, báo cáo tự gửi định kỳ.',
     },
     {
       name: 'Quản lý thi công, chấm công và lương',
@@ -129,7 +129,6 @@ export const cv: CvData = {
     },
   ],
   education: [
-    '[CẦN BỔ SUNG: trường, ngành, năm, chứng chỉ]',
   ],
   skills: [
     {

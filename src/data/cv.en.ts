@@ -52,9 +52,9 @@ export const cv: CvData = {
       name: 'Furniture workshop management',
       org: 'An interior furniture company · Solo',
       period: '08/2024 – 12/2024',
-      problem: '[TO BE ADDED: how this was done by hand before]',
+      problem: '',
       work: 'Moved contracts, wood-furniture production progress and income/expense into software; automatic unit-price checks before quoting.',
-      result: 'Contracts are generated and reports sent automatically. [TO BE ADDED: hours, errors, cost saved]',
+      result: 'Contracts are generated and reports sent automatically.',
     },
     {
       name: 'Construction, attendance and payroll',
@@ -129,7 +129,6 @@ export const cv: CvData = {
     },
   ],
   education: [
-    '[TO BE ADDED: school, major, years, certificates]',
   ],
   skills: [
     {

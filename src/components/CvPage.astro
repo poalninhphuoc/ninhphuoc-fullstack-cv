@@ -18,7 +18,7 @@ const toc = [
   { id: 'gallery', label: 'Video demo', l: 1 },
   { id: 'others', label: cv.ui.others, l: 1 },
   { id: 'exp', label: cv.ui.experience, l: 1 },
-  { id: 'edu', label: cv.ui.education, l: 1 },
+  ...(cv.education.length ? [{ id: 'edu', label: cv.ui.education, l: 1 }] : []),
   { id: 'tech', label: cv.ui.tech, l: 1 },
   { id: 'contact', label: cv.ui.contact, l: 1 },
 ];
@@ -77,7 +77,7 @@ const line = `${btn} border border-ink/30 dark:border-white/40`;
             </div>
             <p class="text-sm italic text-zinc-500">{p.org}</p>
             <dl class={`mt-2 space-y-1 print:mt-0.5 print:space-y-0 ${muted}`}>
-              {([['problem', p.problem], ['work', p.work], ['result', p.result]] as const).map(([k, text]) => (
+              {([['problem', p.problem], ['work', p.work], ['result', p.result]] as const).filter(([, text]) => text).map(([k, text]) => (
                 <div><dt class="inline font-medium text-ink dark:text-white">{cv.ui[k]}: </dt><dd class="inline">{text}</dd></div>
               ))}
             </dl>
@@ -120,10 +120,12 @@ const line = `${btn} border border-ink/30 dark:border-white/40`;
       </div>
     </section>
 
-    <section class="mb-12" aria-labelledby="edu">
-      <h2 id="edu" class={`reveal ${h2}`}>{cv.ui.education}</h2>
-      <ul class={`reveal ${muted}`}>{cv.education.map((x) => <li>{x}</li>)}</ul>
-    </section>
+    {cv.education.length > 0 && (
+      <section class="mb-12" aria-labelledby="edu">
+        <h2 id="edu" class={`reveal ${h2}`}>{cv.ui.education}</h2>
+        <ul class={`reveal ${muted}`}>{cv.education.map((x) => <li>{x}</li>)}</ul>
+      </section>
+    )}
 
     <section class="mb-12" aria-labelledby="tech">
       <h2 id="tech" class={`reveal ${h2}`}>{cv.ui.tech}</h2>
